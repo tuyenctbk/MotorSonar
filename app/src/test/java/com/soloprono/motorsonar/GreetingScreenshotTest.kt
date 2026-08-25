@@ -23,7 +23,7 @@ import org.robolectric.annotation.GraphicsMode
 
 @RunWith(RobolectricTestRunner::class)
 @GraphicsMode(GraphicsMode.Mode.NATIVE)
-@Config(qualifiers = RobolectricDeviceQualifiers.Pixel8, sdk = [36])
+@Config(qualifiers = RobolectricDeviceQualifiers.Pixel7, sdk = [34])
 class GreetingScreenshotTest {
 
     @get:Rule 
@@ -37,7 +37,11 @@ class GreetingScreenshotTest {
         database = Room.inMemoryDatabaseBuilder(context, AppDatabase::class.java)
             .allowMainThreadQueries()
             .build()
-        repository = EngineScanRepository(database.engineScanDao(), database.maintenanceActivityDao())
+        repository = EngineScanRepository(
+            database.engineScanDao(),
+            database.maintenanceActivityDao(),
+            database.diagnosticRecordDao()
+        )
     }
 
     @After

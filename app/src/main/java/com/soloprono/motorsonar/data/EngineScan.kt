@@ -21,5 +21,7 @@ data class EngineScan(
     val symptomNotes: String = "", // Symptom notes entered or observed during diagnostic
     val rawAudioAnalysisSummary: String = "", // Raw audio spectrum, peak frequencies, dB, & estimated RPM summary
     val voiceNotePath: String? = null, // Voice note recorded for mechanic context
-    val voiceNoteDurationMs: Long = 0L
+    val voiceNoteDurationMs: Long = 0L,
+    val customTag: String = "", // e.g. "Cold start", "Idling", "Accelerating", "High RPM", "Warm engine"
+    val userNotes: String = "" // Custom notes entered by user for context
 )

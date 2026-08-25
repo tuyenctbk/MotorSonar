@@ -5,7 +5,7 @@
     <string name="tab_diagnose">Diagnose</string>
     <string name="tab_baseline">Baseline</string>
     <string name="tab_history">History</string>
-    <string name="check_sound">START DIAGNOSIS</string>
+    <string name="check_sound">START AUDIO ANALYSIS</string>
     <string name="stop_scan">STOP SCAN</string>
     <string name="remaining_seconds">%1$ds remaining</string>
     <string name="est_idle_speed">EST. IDLE SPEED</string>
@@ -299,4 +299,48 @@
     <string name="share_app_desc">Help fellow motorists and riders keep their engines healthy with instant acoustic AI diagnostics.</string>
     <string name="share_app_btn">Share App</string>
     <string name="toast_thank_you_rating">Thank you for rating MotorAI!</string>
+    <string name="compare_noise_title">Compare Engine Noise &amp; Scans</string>
+    <string name="compare_noise_subtitle">Track acoustic divergence, decibel shifts, and health variation between checkups</string>
+    <string name="compare_scans_button">Compare Noise</string>
+    <string name="select_scan_1">Reference / Baseline Scan</string>
+    <string name="select_scan_2">Comparison Scan</string>
+    <string name="noise_delta_title">Sound Output Level Shift</string>
+    <string name="rpm_delta_title">Engine Speed Variation</string>
+    <string name="health_delta_title">Health Score Differential</string>
+    <string name="frequency_shift_title">Acoustic Spectrum &amp; Harmonics</string>
+    <string name="mechanic_recommendations_title">Maintenance Recommendation</string>
+
+    <!-- Additional UI & Mechanics Strings -->
+    <string name="camera_permission_required">Camera Permission Required</string>
+    <string name="camera_permission_desc">Engine Visual Inspection scanner requires access to your camera to scan belts, hoses, and engine components.</string>
+    <string name="grant_camera_access">Grant Camera Access</string>
+    <string name="use_inspection_notes">Use Inspection Notes</string>
+    <string name="detected_component_inspection">Detected Component Inspection:</string>
+    <string name="nearby_certified_mechanics">Nearby Certified Mechanics</string>
+    <string name="find_repair_shops_desc">Find repair shops for your diagnostic report</string>
+    <string name="search_mechanics_placeholder">Search mechanics, engine repair, belts...</string>
+    <string name="search_on_google_maps">Search on Google Maps</string>
+    <string name="locate_mechanics_gps">Locate mechanics near your current GPS location</string>
+    <string name="open_in_maps">Open in Maps</string>
+    <string name="call">Call</string>
+    <string name="directions">Directions</string>
+    <string name="share_scan">Share Scan</string>
+    <string name="status_open">OPEN</string>
+    <string name="status_closed">CLOSED</string>
+    <string name="filter_open_now">Open Now</string>
+    <string name="filter_4_5_star">4.5+ ★</string>
+    <string name="filter_engine_specialists">Engine Specialists</string>
+    <string name="scan_context_conditions">Scan Context &amp; Conditions</string>
+    <string name="add_notes">Add Notes</string>
+    <string name="hide_notes">Hide Notes</string>
+    <string name="diagnostic_context_notes">Diagnostic Context Notes</string>
+    <string name="scan_context_placeholder">Add specific notes e.g., \'Rattle near belt at 2000 RPM\'...</string>
+    <string name="tag_cold_start">Cold start</string>
+    <string name="tag_idling">Idling</string>
+    <string name="tag_accelerating">Accelerating</string>
+    <string name="tag_high_rpm">High RPM</string>
+    <string name="tag_warm_engine">Warm engine</string>
+    <string name="tag_custom">Custom</string>
+    <string name="km_away">%1$.1f km away</string>
+    <string name="reviews_count">%1$.1f (%2$d reviews)</string>
 </resources>

@@ -347,23 +347,28 @@ class EngineSoundViewModel(private val repository: EngineScanRepository) : ViewM
             vehicleName = _vehicleName.value,
             vehicleType = _vehicleType.value,
             isBaseline = isBaseline,
-            onComplete = { completedScan ->
+            onComplete = { completedScanRaw ->
+                val completedScan = completedScanRaw.copy(
+                    customTag = _currentRecordingTag.value,
+                    userNotes = _currentRecordingNotes.value
+                )
                 viewModelScope.launch {
-                    repository.insertScan(completedScan)
+                    val rowId = repository.insertScan(completedScan)
+                    val savedScan = completedScan.copy(id = rowId.toInt())
                     
                     // Save to Room database DiagnosticRecord
                     val diagRecord = DiagnosticRecord(
-                        vehicleName = completedScan.vehicleName,
-                        timestamp = completedScan.timestamp,
-                        soundFrequencyData = completedScan.rawAudioAnalysisSummary.ifBlank { "Peak Frequency Analysis Data" },
-                        healthStatus = completedScan.urgency,
-                        healthScore = completedScan.healthScore,
-                        aiDiagnosticSummary = completedScan.issueName
+                        vehicleName = savedScan.vehicleName,
+                        timestamp = savedScan.timestamp,
+                        soundFrequencyData = savedScan.rawAudioAnalysisSummary.ifBlank { "Peak Frequency Analysis Data" },
+                        healthStatus = savedScan.urgency,
+                        healthScore = savedScan.healthScore,
+                        aiDiagnosticSummary = savedScan.issueName
                     )
                     repository.insertDiagnosticRecord(diagRecord)
 
                     refreshBaseline(_vehicleName.value)
-                    _selectedScan.value = completedScan
+                    _selectedScan.value = savedScan
                     _isCustomBaselineRequested.value = false // Reset baseline toggle
                     
                     // Sync to Firebase Firestore in background on IO dispatcher
@@ -613,6 +618,31 @@ class EngineSoundViewModel(private val repository: EngineScanRepository) : ViewM
             repository.clearAll()
             _selectedScan.value = null
             _currentVehicleBaseline.value = null
+        }
+    }
+
+    // Custom tag and notes for engine scans
+    private val _currentRecordingTag = MutableStateFlow("Cold start")
+    val currentRecordingTag: StateFlow<String> = _currentRecordingTag
+
+    private val _currentRecordingNotes = MutableStateFlow("")
+    val currentRecordingNotes: StateFlow<String> = _currentRecordingNotes
+
+    fun setRecordingTag(tag: String) {
+        _currentRecordingTag.value = tag
+    }
+
+    fun setRecordingNotes(notes: String) {
+        _currentRecordingNotes.value = notes
+    }
+
+    fun updateScanNotesAndTag(scan: EngineScan, tag: String, notes: String) {
+        viewModelScope.launch {
+            val updated = scan.copy(customTag = tag, userNotes = notes)
+            repository.updateScan(updated)
+            if (_selectedScan.value?.id == scan.id) {
+                _selectedScan.value = updated
+            }
         }
     }
 

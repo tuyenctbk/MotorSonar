@@ -10,6 +10,7 @@ import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.*
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
@@ -223,7 +224,7 @@ fun AcousticCaptureOnboarding(
                             shape = RoundedCornerShape(12.dp),
                             modifier = Modifier.testTag("onboarding_back_button")
                         ) {
-                            Icon(Icons.Default.ArrowBack, contentDescription = "Back", modifier = Modifier.size(16.dp))
+                            Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = "Back", modifier = Modifier.size(16.dp))
                             Spacer(modifier = Modifier.width(4.dp))
                             Text("Back", fontSize = 13.sp)
                         }
@@ -256,7 +257,7 @@ fun AcousticCaptureOnboarding(
                             )
                             Spacer(modifier = Modifier.width(4.dp))
                             Icon(
-                                imageVector = if (isLast) Icons.Default.CheckCircle else Icons.Default.ArrowForward,
+                                imageVector = if (isLast) Icons.Default.CheckCircle else Icons.AutoMirrored.Filled.ArrowForward,
                                 contentDescription = if (isLast) "Complete" else "Next",
                                 modifier = Modifier.size(16.dp)
                             )

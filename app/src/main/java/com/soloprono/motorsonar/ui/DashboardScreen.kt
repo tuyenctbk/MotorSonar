@@ -18,6 +18,7 @@ import androidx.compose.foundation.lazy.items
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
 import androidx.compose.material.icons.Icons
+import androidx.compose.material.icons.automirrored.filled.*
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.*
 import androidx.compose.material.icons.outlined.*
@@ -51,14 +52,18 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.compose.ui.window.Dialog
+import androidx.compose.ui.window.DialogProperties
 import androidx.core.content.ContextCompat
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.soloprono.motorsonar.data.EngineScan
 import com.soloprono.motorsonar.data.MaintenanceActivity
 import com.soloprono.motorsonar.ui.theme.*
 import com.soloprono.motorsonar.data.TranslationManager
+import com.soloprono.motorsonar.util.PdfReportGenerator
 import java.text.SimpleDateFormat
 import java.util.*
+import kotlin.math.abs
 import kotlin.math.sin
 import kotlin.math.roundToInt
 
@@ -101,6 +106,7 @@ fun DashboardScreen(viewModel: EngineSoundViewModel) {
     var showVehicleSheet by remember { mutableStateOf(false) }
     var showThemeDialog by remember { mutableStateOf(false) }
     var showCameraScan by remember { mutableStateOf(false) }
+    var showMechanicsFinder by remember { mutableStateOf(false) }
 
     // Audio record permission state
     var hasMicPermission by remember {
@@ -146,7 +152,8 @@ fun DashboardScreen(viewModel: EngineSoundViewModel) {
                             ReportDetailsScreen(
                                 scan = selectedScan!!,
                                 viewModel = viewModel,
-                                onClose = { viewModel.selectScan(null) }
+                                onClose = { viewModel.selectScan(null) },
+                                onOpenMechanicsFinder = { showMechanicsFinder = true }
                             )
                         } else {
                             DiagnoseTab(
@@ -157,7 +164,8 @@ fun DashboardScreen(viewModel: EngineSoundViewModel) {
                                 },
                                 onOpenVehicleSelection = { showVehicleSheet = true },
                                 onOpenThemeSelection = { showThemeDialog = true },
-                                onOpenCameraScan = { showCameraScan = true }
+                                onOpenCameraScan = { showCameraScan = true },
+                                onOpenMechanicsFinder = { showMechanicsFinder = true }
                             )
                         }
                     }
@@ -173,13 +181,15 @@ fun DashboardScreen(viewModel: EngineSoundViewModel) {
                             ReportDetailsScreen(
                                 scan = selectedScan!!,
                                 viewModel = viewModel,
-                                onClose = { viewModel.selectScan(null) }
+                                onClose = { viewModel.selectScan(null) },
+                                onOpenMechanicsFinder = { showMechanicsFinder = true }
                             )
                         } else {
                             HistoryTab(
                                 viewModel = viewModel,
                                 onOpenVehicleSelection = { showVehicleSheet = true },
-                                onOpenThemeSelection = { showThemeDialog = true }
+                                onOpenThemeSelection = { showThemeDialog = true },
+                                onOpenMechanicsFinder = { showMechanicsFinder = true }
                             )
                         }
                     }
@@ -190,6 +200,16 @@ fun DashboardScreen(viewModel: EngineSoundViewModel) {
                         )
                     }
                 }
+            }
+
+            // Mechanics Finder Screen Overlay
+            if (showMechanicsFinder) {
+                val allScans by viewModel.allScans.collectAsStateWithLifecycle()
+                MechanicsFinderScreen(
+                    viewModel = viewModel,
+                    latestScan = selectedScan ?: allScans.firstOrNull(),
+                    onBackClick = { showMechanicsFinder = false }
+                )
             }
 
             // Camera Visual Component Scanner
@@ -262,7 +282,7 @@ fun DashboardScreen(viewModel: EngineSoundViewModel) {
                             },
                             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
                         ) {
-                            Text(appString(R.string.rate_now), color = Color.Black, fontWeight = FontWeight.Bold)
+                            Text(appString(R.string.rate_now), color = MaterialTheme.colorScheme.onPrimary, fontWeight = FontWeight.Bold)
                         }
                     },
                     dismissButton = {
@@ -308,7 +328,7 @@ fun DashboardScreen(viewModel: EngineSoundViewModel) {
                             },
                             colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary)
                         ) {
-                            Text(appString(R.string.share_app_btn), color = Color.Black, fontWeight = FontWeight.Bold)
+                            Text(appString(R.string.share_app_btn), color = MaterialTheme.colorScheme.onPrimary, fontWeight = FontWeight.Bold)
                         }
                     },
                     dismissButton = {
@@ -492,7 +512,8 @@ fun DiagnoseTab(
     onRequestPermission: () -> Unit,
     onOpenVehicleSelection: () -> Unit,
     onOpenThemeSelection: () -> Unit,
-    onOpenCameraScan: () -> Unit = {}
+    onOpenCameraScan: () -> Unit = {},
+    onOpenMechanicsFinder: () -> Unit = {}
 ) {
     val context = LocalContext.current
     val vehicleName by viewModel.vehicleName.collectAsStateWithLifecycle()
@@ -747,29 +768,117 @@ fun DiagnoseTab(
 
         Spacer(modifier = Modifier.height(16.dp))
 
-        // Real-time oscilloscope-style waveform
-        Box(
+        // Acoustic Real-time Signals Container
+        Card(
             modifier = Modifier
                 .fillMaxWidth()
-                .height(80.dp)
-                .background(MaterialTheme.colorScheme.surfaceContainer, RoundedCornerShape(12.dp))
-                .border(BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant), RoundedCornerShape(12.dp))
-                .padding(8.dp),
-            contentAlignment = Alignment.Center
+                .testTag("acoustic_signal_processing_card"),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+            shape = RoundedCornerShape(16.dp),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
         ) {
-            if (isScanning) {
-                LiveWaveform(amplitude = amplitude)
-            } else {
-                Text(
-                    text = stringResource(R.string.oscilloscope_offline),
-                    color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f),
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Normal
-                )
+            Column(modifier = Modifier.padding(16.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Text(
+                        text = "ACOUSTIC REAL-TIME SIGNALS",
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Black,
+                        color = MaterialTheme.colorScheme.primary,
+                        letterSpacing = 1.5.sp
+                    )
+                    Text(
+                        text = if (isScanning) "ACTIVE SCAN" else "IDLE REFERENCE",
+                        fontSize = 10.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = if (isScanning) SafeGreen else MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.6f)
+                    )
+                }
+                
+                Spacer(modifier = Modifier.height(12.dp))
+                
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(12.dp)
+                ) {
+                    // Column 1: Oscilloscope Waveform
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(100.dp)
+                            .background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(12.dp))
+                            .border(BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)), RoundedCornerShape(12.dp))
+                            .padding(8.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(
+                                text = "Oscilloscope Waveform",
+                                fontSize = 9.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                                modifier = Modifier.align(Alignment.Start)
+                            )
+                            Spacer(modifier = Modifier.height(4.dp))
+                            Box(modifier = Modifier.fillMaxSize()) {
+                                if (isScanning) {
+                                    LiveWaveform(amplitude = amplitude)
+                                } else {
+                                    // Subtle idling wave instead of dead box
+                                    LiveWaveform(amplitude = 0.05f)
+                                }
+                            }
+                        }
+                    }
+                    
+                    // Column 2: Frequency Spectrum Indicator
+                    Box(
+                        modifier = Modifier
+                            .weight(1f)
+                            .height(100.dp)
+                            .background(MaterialTheme.colorScheme.surfaceContainerHigh, RoundedCornerShape(12.dp))
+                            .border(BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f)), RoundedCornerShape(12.dp))
+                            .padding(8.dp),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            Text(
+                                text = "Frequency Spectrum",
+                                fontSize = 9.sp,
+                                fontWeight = FontWeight.SemiBold,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f),
+                                modifier = Modifier.align(Alignment.Start)
+                            )
+                            Spacer(modifier = Modifier.height(4.dp))
+                            FrequencySpectrumIndicator(
+                                isScanning = isScanning,
+                                amplitude = amplitude,
+                                modifier = Modifier.fillMaxSize()
+                            )
+                        }
+                    }
+                }
             }
         }
 
-        Spacer(modifier = Modifier.height(24.dp))
+        Spacer(modifier = Modifier.height(16.dp))
+
+        // Realtime Canvas Audio Visualizer during active recording
+        RealtimeAudioVisualizer(
+            amplitude = (amplitude * 25000f).toInt(),
+            isRecording = isScanning,
+            modifier = Modifier.fillMaxWidth()
+        )
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        // Custom condition tag and notes selector
+        TagSelectionSection(viewModel = viewModel)
+
+        Spacer(modifier = Modifier.height(16.dp))
 
         // Guidelines & Features Info Box
         if (!isScanning) {
@@ -867,6 +976,74 @@ fun DiagnoseTab(
                 }
             }
         )
+    }
+}
+
+@Composable
+fun FrequencySpectrumIndicator(
+    isScanning: Boolean,
+    amplitude: Float,
+    modifier: Modifier = Modifier
+) {
+    val barCount = 16
+    val infiniteTransition = rememberInfiniteTransition(label = "spectrum")
+    
+    // Create an animation state for each bar
+    val animations = (0 until barCount).map { index ->
+        val delayTime = index * 80
+        val duration = 500 + (index % 3) * 120
+        infiniteTransition.animateFloat(
+            initialValue = 0.1f,
+            targetValue = 0.9f,
+            animationSpec = infiniteRepeatable(
+                animation = tween(duration, delayMillis = delayTime, easing = FastOutSlowInEasing),
+                repeatMode = RepeatMode.Reverse
+            ),
+            label = "bar_$index"
+        )
+    }
+
+    Row(
+        modifier = modifier
+            .fillMaxWidth()
+            .height(80.dp)
+            .padding(vertical = 4.dp),
+        horizontalArrangement = Arrangement.spacedBy(3.dp, Alignment.CenterHorizontally),
+        verticalAlignment = Alignment.Bottom
+    ) {
+        val activeColor = MaterialTheme.colorScheme.primary
+        val baseColor = MaterialTheme.colorScheme.primary.copy(alpha = 0.25f)
+
+        for (i in 0 until barCount) {
+            val animValue = animations[i].value
+            val heightMultiplier = if (isScanning) {
+                (amplitude * 0.7f + animValue * 0.3f).coerceIn(0.15f, 1.0f)
+            } else {
+                (animValue * 0.2f + 0.05f).coerceIn(0.05f, 0.35f)
+            }
+
+            val barColor = when {
+                heightMultiplier > 0.8f -> AlertRed
+                heightMultiplier > 0.5f -> AmberOrange
+                else -> if (isScanning) activeColor else baseColor
+            }
+
+            Box(
+                modifier = Modifier
+                    .weight(1f)
+                    .fillMaxHeight(heightMultiplier)
+                    .background(
+                        brush = Brush.verticalGradient(
+                            colors = listOf(
+                                barColor,
+                                barColor.copy(alpha = 0.8f),
+                                barColor.copy(alpha = 0.4f)
+                            )
+                        ),
+                        shape = RoundedCornerShape(topStart = 2.dp, topEnd = 2.dp)
+                    )
+            )
+        }
     }
 }
 
@@ -1089,7 +1266,8 @@ fun GuidanceCard(
 fun ReportDetailsScreen(
     scan: EngineScan,
     viewModel: EngineSoundViewModel,
-    onClose: () -> Unit
+    onClose: () -> Unit,
+    onOpenMechanicsFinder: () -> Unit = {}
 ) {
     val isPlayingAudio by viewModel.isPlayingAudio.collectAsStateWithLifecycle()
     val aiInsight by viewModel.aiInsight.collectAsStateWithLifecycle()
@@ -1471,7 +1649,7 @@ fun ReportDetailsScreen(
                             modifier = Modifier.height(32.dp).testTag("play_filtered_audio")
                         ) {
                             Icon(
-                                imageVector = if (isPlayingAudio) Icons.Default.VolumeUp else Icons.Default.PlayArrow,
+                                imageVector = if (isPlayingAudio) Icons.AutoMirrored.Filled.VolumeUp else Icons.Default.PlayArrow,
                                 contentDescription = "Play Filtered",
                                 modifier = Modifier.size(16.dp)
                             )
@@ -1767,6 +1945,118 @@ fun ReportDetailsScreen(
 
         // Interactive Repair Cost Estimator Card
         RepairCostSimulatorCard(issueName = scan.issueName)
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        // Scan Context & Custom Tag Display Card
+        Card(
+            modifier = Modifier
+                .fillMaxWidth()
+                .testTag("scan_tag_notes_display_card"),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surface),
+            shape = RoundedCornerShape(16.dp),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        ) {
+            Column(modifier = Modifier.padding(18.dp)) {
+                Row(
+                    verticalAlignment = Alignment.CenterVertically,
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    modifier = Modifier.fillMaxWidth()
+                ) {
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        Icon(
+                            imageVector = Icons.Default.Tag,
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(20.dp)
+                        )
+                        Spacer(modifier = Modifier.width(8.dp))
+                        Text(
+                            text = "Diagnostic Context & User Notes",
+                            fontSize = 15.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = MaterialTheme.colorScheme.onSurface
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(10.dp))
+
+                if (!scan.customTag.isNullOrBlank()) {
+                    SuggestionChip(
+                        onClick = {},
+                        label = { Text(scan.customTag!!, fontSize = 12.sp, fontWeight = FontWeight.Bold) },
+                        icon = { Icon(Icons.Default.Label, contentDescription = null, modifier = Modifier.size(14.dp)) },
+                        colors = SuggestionChipDefaults.suggestionChipColors(
+                            containerColor = MaterialTheme.colorScheme.primaryContainer,
+                            labelColor = MaterialTheme.colorScheme.onPrimaryContainer
+                        )
+                    )
+                    Spacer(modifier = Modifier.height(8.dp))
+                }
+
+                if (!scan.userNotes.isNullOrBlank()) {
+                    Text(
+                        text = scan.userNotes!!,
+                        fontSize = 13.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                        lineHeight = 18.sp
+                    )
+                } else if (scan.customTag.isNullOrBlank()) {
+                    Text(
+                        text = "No condition tags or custom notes were logged during this recording session.",
+                        fontSize = 12.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant.copy(alpha = 0.7f)
+                    )
+                }
+            }
+        }
+
+        Spacer(modifier = Modifier.height(16.dp))
+
+        // PDF Export & Mechanics Actions Card
+        Card(
+            modifier = Modifier.fillMaxWidth().testTag("pdf_and_mechanic_actions_card"),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+            shape = RoundedCornerShape(16.dp),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.primary.copy(alpha = 0.4f))
+        ) {
+            Column(modifier = Modifier.padding(18.dp)) {
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.spacedBy(10.dp)
+                ) {
+                    Button(
+                        onClick = {
+                            val pdfFile = PdfReportGenerator.generatePdfReport(context, scan)
+                            if (pdfFile != null) {
+                                PdfReportGenerator.sharePdfReport(context, pdfFile)
+                                Toast.makeText(context, "PDF Report generated successfully", Toast.LENGTH_SHORT).show()
+                            } else {
+                                Toast.makeText(context, "Could not generate PDF report", Toast.LENGTH_SHORT).show()
+                            }
+                        },
+                        colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier.weight(1f).testTag("export_pdf_button")
+                    ) {
+                        Icon(Icons.Default.PictureAsPdf, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text("Export PDF Report", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    }
+
+                    OutlinedButton(
+                        onClick = onOpenMechanicsFinder,
+                        shape = RoundedCornerShape(12.dp),
+                        modifier = Modifier.weight(1f).testTag("find_mechanics_button")
+                    ) {
+                        Icon(Icons.Default.Build, contentDescription = null, modifier = Modifier.size(18.dp))
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text("Locate Mechanics", fontSize = 12.sp, fontWeight = FontWeight.Bold)
+                    }
+                }
+            }
+        }
 
         Spacer(modifier = Modifier.height(24.dp))
     }
@@ -3255,13 +3545,15 @@ fun MaintenancePlannerSection(viewModel: EngineSoundViewModel) {
 fun HistoryTab(
     viewModel: EngineSoundViewModel,
     onOpenVehicleSelection: () -> Unit,
-    onOpenThemeSelection: () -> Unit
+    onOpenThemeSelection: () -> Unit,
+    onOpenMechanicsFinder: () -> Unit = {}
 ) {
     val scans by viewModel.allScans.collectAsStateWithLifecycle()
     val vehicleName by viewModel.vehicleName.collectAsStateWithLifecycle()
     val vehicleType by viewModel.vehicleType.collectAsStateWithLifecycle()
     val themeMode by viewModel.themeMode.collectAsStateWithLifecycle()
     var selectedFilter by remember { mutableStateOf("All") }
+    var showComparisonDialog by remember { mutableStateOf(false) }
 
     val filteredScans = remember(scans, selectedFilter) {
         when (selectedFilter) {
@@ -3293,7 +3585,7 @@ fun HistoryTab(
             horizontalArrangement = Arrangement.SpaceBetween,
             verticalAlignment = Alignment.CenterVertically
         ) {
-            Column {
+            Column(modifier = Modifier.weight(1f, fill = false)) {
                 Text(
                     text = appString(R.string.saved_history),
                     fontSize = 22.sp,
@@ -3307,13 +3599,37 @@ fun HistoryTab(
                 )
             }
 
-            if (scans.isNotEmpty()) {
-                TextButton(
-                    onClick = { viewModel.clearHistory() },
-                    colors = ButtonDefaults.textButtonColors(contentColor = AlertRed),
-                    modifier = Modifier.testTag("clear_all_button")
-                ) {
-                    Text(appString(R.string.clear_all))
+            Row(verticalAlignment = Alignment.CenterVertically) {
+                if (scans.size >= 2) {
+                    FilledTonalButton(
+                        onClick = { showComparisonDialog = true },
+                        colors = ButtonDefaults.filledTonalButtonColors(
+                            containerColor = MaterialTheme.colorScheme.primaryContainer,
+                            contentColor = MaterialTheme.colorScheme.onPrimaryContainer
+                        ),
+                        shape = RoundedCornerShape(12.dp),
+                        contentPadding = PaddingValues(horizontal = 10.dp, vertical = 6.dp),
+                        modifier = Modifier.testTag("compare_noise_output_button")
+                    ) {
+                        Icon(
+                            imageVector = Icons.AutoMirrored.Filled.CompareArrows,
+                            contentDescription = null,
+                            modifier = Modifier.size(16.dp)
+                        )
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(appString(R.string.compare_scans_button), fontSize = 11.sp, fontWeight = FontWeight.Bold)
+                    }
+                    Spacer(modifier = Modifier.width(6.dp))
+                }
+
+                if (scans.isNotEmpty()) {
+                    TextButton(
+                        onClick = { viewModel.clearHistory() },
+                        colors = ButtonDefaults.textButtonColors(contentColor = AlertRed),
+                        modifier = Modifier.testTag("clear_all_button")
+                    ) {
+                        Text(appString(R.string.clear_all), fontSize = 12.sp)
+                    }
                 }
             }
         }
@@ -3512,6 +3828,17 @@ fun HistoryTab(
                 }
             }
         }
+    }
+
+    if (showComparisonDialog && scans.size >= 2) {
+        EngineNoiseComparisonDialog(
+            scans = scans,
+            onDismiss = { showComparisonDialog = false },
+            onSelectScan = {
+                showComparisonDialog = false
+                viewModel.selectScan(it)
+            }
+        )
     }
 }
 
@@ -4287,7 +4614,7 @@ fun HistoryItemCard(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(
-                                imageVector = Icons.Default.Send,
+                                imageVector = Icons.AutoMirrored.Filled.Send,
                                 contentDescription = null,
                                 tint = SafeGreen,
                                 modifier = Modifier.size(20.dp)
@@ -4343,7 +4670,7 @@ fun HistoryItemCard(
                             verticalAlignment = Alignment.CenterVertically
                         ) {
                             Icon(
-                                imageVector = Icons.Default.InsertDriveFile,
+                                imageVector = Icons.AutoMirrored.Filled.InsertDriveFile,
                                 contentDescription = null,
                                 tint = MaterialTheme.colorScheme.primary,
                                 modifier = Modifier.size(20.dp)
@@ -6081,5 +6408,521 @@ fun LiveFrequencySpectrum(
         }
     }
 }
+
+private fun extractNoiseDb(scan: EngineScan): Float {
+    val regex = Regex("""(\d+(\.\d+)?)\s*dB""", RegexOption.IGNORE_CASE)
+    val match = regex.find(scan.rawAudioAnalysisSummary)
+    return match?.groupValues?.get(1)?.toFloatOrNull() ?: (70f + (100 - scan.healthScore) * 0.25f)
+}
+
+private fun extractNoiseRpm(scan: EngineScan): Int {
+    val regex = Regex("""(\d+)\s*RPM""", RegexOption.IGNORE_CASE)
+    val match = regex.find(scan.rawAudioAnalysisSummary)
+    return match?.groupValues?.get(1)?.toIntOrNull() ?: 1200
+}
+
+@Composable
+fun EngineNoiseComparisonDialog(
+    scans: List<EngineScan>,
+    onDismiss: () -> Unit,
+    onSelectScan: (EngineScan) -> Unit
+) {
+    if (scans.size < 2) return
+
+    val sortedScans = remember(scans) { scans.sortedBy { it.timestamp } }
+    var scan1Index by remember { mutableIntStateOf(0) }
+    var scan2Index by remember { mutableIntStateOf(sortedScans.lastIndex) }
+
+    val scan1 = sortedScans.getOrElse(scan1Index) { sortedScans.first() }
+    val scan2 = sortedScans.getOrElse(scan2Index) { sortedScans.last() }
+
+    val scan1Db = extractNoiseDb(scan1)
+    val scan2Db = extractNoiseDb(scan2)
+    val scan1Rpm = extractNoiseRpm(scan1)
+    val scan2Rpm = extractNoiseRpm(scan2)
+
+    val dbDelta = scan2Db - scan1Db
+    val rpmDelta = scan2Rpm - scan1Rpm
+    val healthDelta = scan2.healthScore - scan1.healthScore
+
+    val dateFormatter = remember { SimpleDateFormat("MMM dd, yyyy · HH:mm", java.util.Locale.getDefault()) }
+
+    Dialog(
+        onDismissRequest = onDismiss,
+        properties = DialogProperties(usePlatformDefaultWidth = false)
+    ) {
+        Card(
+            modifier = Modifier
+                .fillMaxWidth(0.95f)
+                .fillMaxHeight(0.90f)
+                .testTag("engine_noise_comparison_dialog"),
+            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+            shape = RoundedCornerShape(24.dp),
+            border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+        ) {
+            Column(
+                modifier = Modifier
+                    .fillMaxSize()
+                    .padding(20.dp)
+            ) {
+                // Header
+                Row(
+                    modifier = Modifier.fillMaxWidth(),
+                    horizontalArrangement = Arrangement.SpaceBetween,
+                    verticalAlignment = Alignment.CenterVertically
+                ) {
+                    Column(modifier = Modifier.weight(1f)) {
+                        Row(verticalAlignment = Alignment.CenterVertically) {
+                            Icon(
+                                imageVector = Icons.AutoMirrored.Filled.CompareArrows,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.primary,
+                                modifier = Modifier.size(22.dp)
+                            )
+                            Spacer(modifier = Modifier.width(8.dp))
+                            Text(
+                                text = appString(R.string.compare_noise_title),
+                                fontSize = 18.sp,
+                                fontWeight = FontWeight.Bold,
+                                color = MaterialTheme.colorScheme.onSurface
+                            )
+                        }
+                        Text(
+                            text = appString(R.string.compare_noise_subtitle),
+                            fontSize = 11.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                    IconButton(
+                        onClick = onDismiss,
+                        modifier = Modifier.testTag("close_comparison_dialog_button")
+                    ) {
+                        Icon(
+                            imageVector = Icons.Default.Close,
+                            contentDescription = "Close",
+                            tint = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+                }
+
+                Spacer(modifier = Modifier.height(16.dp))
+
+                // Scrollable Content
+                Column(
+                    modifier = Modifier
+                        .weight(1f)
+                        .verticalScroll(rememberScrollState()),
+                    verticalArrangement = Arrangement.spacedBy(16.dp)
+                ) {
+                    // Scan Selection Controls
+                    Card(
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+                        shape = RoundedCornerShape(16.dp)
+                    ) {
+                        Column(modifier = Modifier.padding(14.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            // Scan 1 Selector
+                            Column {
+                                Text(
+                                    text = appString(R.string.select_scan_1) + " (Reference)",
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = MaterialTheme.colorScheme.primary
+                                )
+                                Spacer(modifier = Modifier.height(4.dp))
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .horizontalScroll(rememberScrollState()),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    sortedScans.forEachIndexed { index, item ->
+                                        val isSelected = index == scan1Index
+                                        FilterChip(
+                                            selected = isSelected,
+                                            onClick = { scan1Index = index },
+                                            label = {
+                                                Text(
+                                                    text = "${dateFormatter.format(java.util.Date(item.timestamp))} (${item.healthScore}%)",
+                                                    fontSize = 11.sp
+                                                )
+                                            },
+                                            leadingIcon = if (item.isBaseline) {
+                                                { Icon(Icons.Default.Star, contentDescription = null, modifier = Modifier.size(14.dp)) }
+                                            } else null
+                                        )
+                                    }
+                                }
+                            }
+
+                            HorizontalDivider(color = MaterialTheme.colorScheme.outlineVariant.copy(alpha = 0.5f))
+
+                            // Scan 2 Selector
+                            Column {
+                                Text(
+                                    text = appString(R.string.select_scan_2) + " (Compared)",
+                                    fontSize = 11.sp,
+                                    fontWeight = FontWeight.Bold,
+                                    color = AmberOrange
+                                )
+                                Spacer(modifier = Modifier.height(4.dp))
+                                Row(
+                                    modifier = Modifier
+                                        .fillMaxWidth()
+                                        .horizontalScroll(rememberScrollState()),
+                                    horizontalArrangement = Arrangement.spacedBy(8.dp)
+                                ) {
+                                    sortedScans.forEachIndexed { index, item ->
+                                        val isSelected = index == scan2Index
+                                        FilterChip(
+                                            selected = isSelected,
+                                            onClick = { scan2Index = index },
+                                            label = {
+                                                Text(
+                                                    text = "${dateFormatter.format(java.util.Date(item.timestamp))} (${item.healthScore}%)",
+                                                    fontSize = 11.sp
+                                                )
+                                            },
+                                            leadingIcon = if (item.isBaseline) {
+                                                { Icon(Icons.Default.Star, contentDescription = null, modifier = Modifier.size(14.dp)) }
+                                            } else null
+                                        )
+                                    }
+                                }
+                            }
+                        }
+                    }
+
+                    // Key Noise Metrics Delta Overview
+                    Text(
+                        text = "ACOUSTIC & HEALTH DELTA",
+                        fontSize = 11.sp,
+                        fontWeight = FontWeight.Black,
+                        color = MaterialTheme.colorScheme.primary,
+                        letterSpacing = 1.2.sp
+                    )
+
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        // Sound Power dB Shift Card
+                        Card(
+                            modifier = Modifier.weight(1f),
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+                            shape = RoundedCornerShape(14.dp)
+                        ) {
+                            Column(modifier = Modifier.padding(12.dp)) {
+                                Text(
+                                    text = appString(R.string.noise_delta_title),
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                Spacer(modifier = Modifier.height(6.dp))
+                                Text(
+                                    text = "${if (dbDelta >= 0) "+" else ""}${"%.1f".format(dbDelta)} dB",
+                                    fontSize = 18.sp,
+                                    fontWeight = FontWeight.Black,
+                                    color = if (abs(dbDelta) < 3.0f) SafeGreen else if (abs(dbDelta) < 6.0f) WarnYellow else AlertRed
+                                )
+                                Text(
+                                    text = "${"%.1f".format(scan1Db)} → ${"%.1f".format(scan2Db)} dB",
+                                    fontSize = 10.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+
+                        // RPM Delta Card
+                        Card(
+                            modifier = Modifier.weight(1f),
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+                            shape = RoundedCornerShape(14.dp)
+                        ) {
+                            Column(modifier = Modifier.padding(12.dp)) {
+                                Text(
+                                    text = appString(R.string.rpm_delta_title),
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                Spacer(modifier = Modifier.height(6.dp))
+                                Text(
+                                    text = "${if (rpmDelta >= 0) "+" else ""}$rpmDelta RPM",
+                                    fontSize = 18.sp,
+                                    fontWeight = FontWeight.Black,
+                                    color = if (abs(rpmDelta) < 150) SafeGreen else WarnYellow
+                                )
+                                Text(
+                                    text = "$scan1Rpm → $scan2Rpm RPM",
+                                    fontSize = 10.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+
+                        // Health Score Delta Card
+                        Card(
+                            modifier = Modifier.weight(1f),
+                            colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+                            shape = RoundedCornerShape(14.dp)
+                        ) {
+                            Column(modifier = Modifier.padding(12.dp)) {
+                                Text(
+                                    text = appString(R.string.health_delta_title),
+                                    fontSize = 10.sp,
+                                    fontWeight = FontWeight.SemiBold,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                                Spacer(modifier = Modifier.height(6.dp))
+                                Text(
+                                    text = "${if (healthDelta >= 0) "+" else ""}$healthDelta%",
+                                    fontSize = 18.sp,
+                                    fontWeight = FontWeight.Black,
+                                    color = if (healthDelta >= 0) SafeGreen else if (healthDelta >= -15) WarnYellow else AlertRed
+                                )
+                                Text(
+                                    text = "${scan1.healthScore}% → ${scan2.healthScore}%",
+                                    fontSize = 10.sp,
+                                    color = MaterialTheme.colorScheme.onSurfaceVariant
+                                )
+                            }
+                        }
+                    }
+
+                    // Side-by-Side Issue Comparison
+                    Card(
+                        modifier = Modifier.fillMaxWidth(),
+                        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerHigh),
+                        shape = RoundedCornerShape(16.dp)
+                    ) {
+                        Column(modifier = Modifier.padding(16.dp), verticalArrangement = Arrangement.spacedBy(12.dp)) {
+                            Text(
+                                text = "DIAGNOSTIC STATUS COMPARISON",
+                                fontSize = 11.sp,
+                                fontWeight = FontWeight.Black,
+                                color = MaterialTheme.colorScheme.primary,
+                                letterSpacing = 1.sp
+                            )
+
+                            Row(
+                                modifier = Modifier.fillMaxWidth(),
+                                horizontalArrangement = Arrangement.spacedBy(12.dp)
+                            ) {
+                                // Scan 1 Box
+                                Box(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .background(MaterialTheme.colorScheme.surfaceContainer, RoundedCornerShape(10.dp))
+                                        .padding(12.dp)
+                                ) {
+                                    Column {
+                                        Text("Scan A (${dateFormatter.format(java.util.Date(scan1.timestamp))})", fontSize = 9.sp, color = MaterialTheme.colorScheme.primary, fontWeight = FontWeight.Bold)
+                                        Spacer(modifier = Modifier.height(4.dp))
+                                        Text(scan1.issueName, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+                                        Spacer(modifier = Modifier.height(2.dp))
+                                        Text(scan1.urgency.replace("_", " "), fontSize = 10.sp, color = if (scan1.healthScore >= 80) SafeGreen else AlertRed, fontWeight = FontWeight.SemiBold)
+                                    }
+                                }
+
+                                // Scan 2 Box
+                                Box(
+                                    modifier = Modifier
+                                        .weight(1f)
+                                        .background(MaterialTheme.colorScheme.surfaceContainer, RoundedCornerShape(10.dp))
+                                        .padding(12.dp)
+                                ) {
+                                    Column {
+                                        Text("Scan B (${dateFormatter.format(java.util.Date(scan2.timestamp))})", fontSize = 9.sp, color = AmberOrange, fontWeight = FontWeight.Bold)
+                                        Spacer(modifier = Modifier.height(4.dp))
+                                        Text(scan2.issueName, fontSize = 13.sp, fontWeight = FontWeight.Bold, color = MaterialTheme.colorScheme.onSurface)
+                                        Spacer(modifier = Modifier.height(2.dp))
+                                        Text(scan2.urgency.replace("_", " "), fontSize = 10.sp, color = if (scan2.healthScore >= 80) SafeGreen else AlertRed, fontWeight = FontWeight.SemiBold)
+                                    }
+                                }
+                            }
+
+                            // Acoustic shift summary
+                            if (scan1.rawAudioAnalysisSummary.isNotBlank() || scan2.rawAudioAnalysisSummary.isNotBlank()) {
+                                Column {
+                                    Text(
+                                        text = appString(R.string.frequency_shift_title),
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                    Spacer(modifier = Modifier.height(4.dp))
+                                    Text(
+                                        text = if (scan2.rawAudioAnalysisSummary.isNotBlank()) scan2.rawAudioAnalysisSummary else scan1.rawAudioAnalysisSummary,
+                                        fontSize = 11.sp,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        lineHeight = 16.sp
+                                    )
+                                }
+                            }
+
+                            // Recommendation change
+                            if (scan2.mechanicRecommendation.isNotBlank()) {
+                                Column {
+                                    Text(
+                                        text = appString(R.string.mechanic_recommendations_title),
+                                        fontSize = 11.sp,
+                                        fontWeight = FontWeight.Bold,
+                                        color = MaterialTheme.colorScheme.onSurface
+                                    )
+                                    Spacer(modifier = Modifier.height(4.dp))
+                                    Text(
+                                        text = scan2.mechanicRecommendation,
+                                        fontSize = 11.sp,
+                                        color = MaterialTheme.colorScheme.onSurfaceVariant,
+                                        lineHeight = 16.sp
+                                    )
+                                }
+                            }
+                        }
+                    }
+
+                    // Actions to view full report
+                    Row(
+                        modifier = Modifier.fillMaxWidth(),
+                        horizontalArrangement = Arrangement.spacedBy(10.dp)
+                    ) {
+                        OutlinedButton(
+                            onClick = { onSelectScan(scan1) },
+                            modifier = Modifier.weight(1f).testTag("view_scan_1_report_button"),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Text("Open Scan A Report", fontSize = 11.sp)
+                        }
+                        Button(
+                            onClick = { onSelectScan(scan2) },
+                            modifier = Modifier.weight(1f).testTag("view_scan_2_report_button"),
+                            shape = RoundedCornerShape(12.dp)
+                        ) {
+                            Text("Open Scan B Report", fontSize = 11.sp)
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+fun TagSelectionSection(
+    viewModel: EngineSoundViewModel,
+    modifier: Modifier = Modifier
+) {
+    val currentTag by viewModel.currentRecordingTag.collectAsStateWithLifecycle()
+    val currentNotes by viewModel.currentRecordingNotes.collectAsStateWithLifecycle()
+    var isExpandedNotes by remember { mutableStateOf(false) }
+
+    val customTagLabel = appString(R.string.tag_custom)
+    val presetTags = listOf(
+        appString(R.string.tag_cold_start),
+        appString(R.string.tag_idling),
+        appString(R.string.tag_accelerating),
+        appString(R.string.tag_high_rpm),
+        appString(R.string.tag_warm_engine),
+        customTagLabel
+    )
+
+    Card(
+        modifier = modifier
+            .fillMaxWidth()
+            .testTag("tag_selection_card"),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainerLow),
+        shape = RoundedCornerShape(16.dp),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant)
+    ) {
+        Column(modifier = Modifier.padding(16.dp)) {
+            Row(
+                modifier = Modifier.fillMaxWidth(),
+                verticalAlignment = Alignment.CenterVertically,
+                horizontalArrangement = Arrangement.SpaceBetween
+            ) {
+                Row(verticalAlignment = Alignment.CenterVertically) {
+                    Icon(
+                        imageVector = Icons.Default.Tag,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.primary,
+                        modifier = Modifier.size(20.dp)
+                    )
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(
+                        text = appString(R.string.scan_context_conditions),
+                        fontWeight = FontWeight.Bold,
+                        fontSize = 13.sp,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                }
+
+                TextButton(
+                    onClick = { isExpandedNotes = !isExpandedNotes }
+                ) {
+                    Icon(
+                        imageVector = if (isExpandedNotes) Icons.Default.ExpandLess else Icons.Default.Edit,
+                        contentDescription = null,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text(
+                        text = if (isExpandedNotes) appString(R.string.hide_notes) else appString(R.string.add_notes),
+                        fontSize = 11.sp
+                    )
+                }
+            }
+
+            Spacer(modifier = Modifier.height(8.dp))
+
+            // Scrollable row of tag chips
+            Row(
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
+                horizontalArrangement = Arrangement.spacedBy(8.dp)
+            ) {
+                presetTags.forEach { tag ->
+                    val isSelected = currentTag == tag
+                    FilterChip(
+                        selected = isSelected,
+                        onClick = {
+                            viewModel.setRecordingTag(if (isSelected) "" else tag)
+                            if ((tag == customTagLabel || tag == "Custom") && !isSelected) {
+                                isExpandedNotes = true
+                            }
+                        },
+                        label = { Text(tag, fontSize = 12.sp) },
+                        colors = FilterChipDefaults.filterChipColors(
+                            selectedContainerColor = MaterialTheme.colorScheme.primaryContainer,
+                            selectedLabelColor = MaterialTheme.colorScheme.onPrimaryContainer
+                        )
+                    )
+                }
+            }
+
+            if (isExpandedNotes || currentNotes.isNotEmpty()) {
+                Spacer(modifier = Modifier.height(10.dp))
+                OutlinedTextField(
+                    value = currentNotes,
+                    onValueChange = { viewModel.setRecordingNotes(it) },
+                    label = { Text(appString(R.string.diagnostic_context_notes)) },
+                    placeholder = { Text(appString(R.string.scan_context_placeholder)) },
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .testTag("scan_context_notes_input"),
+                    minLines = 2,
+                    maxLines = 4,
+                    shape = RoundedCornerShape(10.dp),
+                    colors = OutlinedTextFieldDefaults.colors(
+                        focusedBorderColor = MaterialTheme.colorScheme.primary,
+                        unfocusedBorderColor = MaterialTheme.colorScheme.outlineVariant
+                    )
+                )
+            }
+        }
+    }
+}
+
 
 

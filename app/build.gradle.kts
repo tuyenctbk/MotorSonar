@@ -27,28 +27,10 @@ android {
 
   signingConfigs {
     getByName("debug") {
-      val debugKeyFile = file("${rootDir}/debug.keystore")
-      if (debugKeyFile.exists()) {
-        storeFile = debugKeyFile
-        storePassword = "android"
-        keyAlias = "androiddebugkey"
-        keyPassword = "android"
-      }
-    }
-    create("release") {
-      val localProperties = Properties()
-      val localPropertiesFile = rootProject.file("local.properties")
-      if (localPropertiesFile.exists()) {
-        localProperties.load(localPropertiesFile.inputStream())
-      }
-
-      val storeFilePath = localProperties.getProperty("RELEASE_STORE_FILE")
-      if (!storeFilePath.isNullOrEmpty()) {
-        storeFile = rootProject.file(storeFilePath)
-      }
-      storePassword = localProperties.getProperty("RELEASE_STORE_PASSWORD")
-      keyAlias = localProperties.getProperty("RELEASE_KEY_ALIAS")
-      keyPassword = localProperties.getProperty("RELEASE_KEY_PASSWORD")
+      storeFile = file("${rootDir}/debug.keystore")
+      storePassword = "android"
+      keyAlias = "androiddebugkey"
+      keyPassword = "android"
     }
   }
 
@@ -56,7 +38,7 @@ android {
     release {
       isCrunchPngs = false
       isMinifyEnabled = false
-      signingConfig = signingConfigs.getByName("release")
+      signingConfig = signingConfigs.getByName("debug")
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
     }
     debug { signingConfig = signingConfigs.getByName("debug") }

@@ -3,6 +3,8 @@ package com.soloprono.motorsonar.ui
 import android.Manifest
 import android.util.Log
 import android.view.ViewGroup
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.camera.core.CameraSelector
 import androidx.camera.core.Preview
 import androidx.camera.lifecycle.ProcessCameraProvider
@@ -30,6 +32,9 @@ import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
 
+import androidx.compose.ui.res.stringResource
+import com.soloprono.motorsonar.R
+
 @Composable
 fun CameraScanScreen(
     onDismiss: () -> Unit,
@@ -38,13 +43,19 @@ fun CameraScanScreen(
     val context = LocalContext.current
     val lifecycleOwner = LocalLifecycleOwner.current
 
-    val hasCameraPermission by remember {
+    var hasCameraPermission by remember {
         mutableStateOf(
             ContextCompat.checkSelfPermission(
                 context,
                 Manifest.permission.CAMERA
             ) == android.content.pm.PackageManager.PERMISSION_GRANTED
         )
+    }
+
+    val permissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestPermission()
+    ) { isGranted ->
+        hasCameraPermission = isGranted
     }
 
     var scannedComponent by remember { mutableStateOf<String?>(null) }
@@ -151,7 +162,7 @@ fun CameraScanScreen(
                     ) {
                         Column(modifier = Modifier.padding(16.dp)) {
                             Text(
-                                text = "Detected Component Inspection:",
+                                text = appString(R.string.detected_component_inspection),
                                 fontWeight = FontWeight.Bold,
                                 style = MaterialTheme.typography.titleMedium
                             )
@@ -168,7 +179,7 @@ fun CameraScanScreen(
                                 },
                                 modifier = Modifier.fillMaxWidth()
                             ) {
-                                Text("Use Inspection Notes")
+                                Text(appString(R.string.use_inspection_notes))
                             }
                         }
                     }
@@ -221,21 +232,31 @@ fun CameraScanScreen(
                 )
                 Spacer(modifier = Modifier.height(16.dp))
                 Text(
-                    text = "Camera Permission Required",
+                    text = appString(R.string.camera_permission_required),
                     style = MaterialTheme.typography.headlineSmall,
                     color = Color.White,
                     textAlign = TextAlign.Center
                 )
                 Spacer(modifier = Modifier.height(8.dp))
                 Text(
-                    text = "Engine Visual Inspection scanner requires access to your camera to scan belts, hoses, and engine components.",
+                    text = appString(R.string.camera_permission_desc),
                     style = MaterialTheme.typography.bodyMedium,
                     color = Color.LightGray,
                     textAlign = TextAlign.Center
                 )
                 Spacer(modifier = Modifier.height(24.dp))
-                Button(onClick = onDismiss) {
-                    Text("Close")
+                Button(
+                    onClick = { permissionLauncher.launch(Manifest.permission.CAMERA) },
+                    colors = ButtonDefaults.buttonColors(containerColor = MaterialTheme.colorScheme.primary),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Icon(Icons.Filled.Camera, contentDescription = null, modifier = Modifier.size(18.dp))
+                    Spacer(modifier = Modifier.width(8.dp))
+                    Text(appString(R.string.grant_camera_access), fontWeight = FontWeight.Bold)
+                }
+                Spacer(modifier = Modifier.height(12.dp))
+                TextButton(onClick = onDismiss) {
+                    Text(appString(R.string.close), color = Color.LightGray)
                 }
             }
         }

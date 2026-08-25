@@ -95,6 +95,7 @@ object TranslationManager {
             "Baseline" to "Línea Base",
             "History" to "Historial",
             "START DIAGNOSIS" to "INICIAR DIAGNÓSTICO",
+            "START AUDIO ANALYSIS" to "INICIAR ANÁLISIS DE AUDIO",
             "STOP SCAN" to "DETENER ESCANEO"
         ),
         "fr" to mapOf(
@@ -102,6 +103,7 @@ object TranslationManager {
             "Baseline" to "Référence",
             "History" to "Historique",
             "START DIAGNOSIS" to "DÉMARRER LE DIAGNOSTIC",
+            "START AUDIO ANALYSIS" to "DÉMARRER L'ANALYSE AUDIO",
             "STOP SCAN" to "ARRÊTER LE SCAN"
         ),
         "de" to mapOf(
@@ -109,6 +111,7 @@ object TranslationManager {
             "Baseline" to "Basislinie",
             "History" to "Verlauf",
             "START DIAGNOSIS" to "DIAGNOSE STARTEN",
+            "START AUDIO ANALYSIS" to "AUDIOANALYSE STARTEN",
             "STOP SCAN" to "SCAN STOPPEN"
         ),
         "vi" to mapOf(
@@ -116,6 +119,7 @@ object TranslationManager {
             "Baseline" to "Dữ liệu mẫu",
             "History" to "Lịch sử",
             "START DIAGNOSIS" to "BẮT ĐẦU CHẨN ĐOÁN",
+            "START AUDIO ANALYSIS" to "BẮT ĐẦU PHÂN TÍCH ÂM THANH",
             "STOP SCAN" to "DỪNG QUÉT"
         )
     )
@@ -309,7 +313,36 @@ object TranslationManager {
             "Share MotorAI with Drivers",
             "Help fellow motorists and riders keep their engines healthy with instant acoustic AI diagnostics.",
             "Share App",
-            "Thank you for rating MotorAI!"
+            "Thank you for rating MotorAI!",
+            "Camera Permission Required",
+            "Engine Visual Inspection scanner requires access to your camera to scan belts, hoses, and engine components.",
+            "Grant Camera Access",
+            "Use Inspection Notes",
+            "Detected Component Inspection:",
+            "Nearby Certified Mechanics",
+            "Find repair shops for your diagnostic report",
+            "Search mechanics, engine repair, belts...",
+            "Search on Google Maps",
+            "Locate mechanics near your current GPS location",
+            "Open in Maps",
+            "Call",
+            "Directions",
+            "Share Scan",
+            "OPEN",
+            "CLOSED",
+            "Open Now",
+            "4.5+ ★",
+            "Engine Specialists",
+            "Scan Context & Conditions",
+            "Add Notes",
+            "Hide Notes",
+            "Diagnostic Context Notes",
+            "Cold start",
+            "Idling",
+            "Accelerating",
+            "High RPM",
+            "Warm engine",
+            "Custom"
         )
 
         try {
