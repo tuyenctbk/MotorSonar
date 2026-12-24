@@ -18,14 +18,14 @@
     <!-- Check / Engine Listening -->
     <string name="check_hero_cta">Dengar Mesin</string>
     <string name="stop_scan">Berhenti</string>
-    <string name="check_hero_idle_hint">Dekatkan ponsel ke mesin lalu ketuk untuk mendengar</string>
+    <string name="check_hero_idle_hint">Dekatkan ke mesin lalu ketuk</string>
     <string name="check_hero_listening">Mendengarkan… sisa %1$dd</string>
     <string name="check_photo_action">Cek Foto</string>
     <string name="check_mechanic_action">Cari Bengkel</string>
     <string name="check_add_details">Tambah detail</string>
     <string name="check_hide_details">Sembunyikan</string>
     <string name="check_save_reference_label">Simpan sebagai referensi</string>
-    <string name="check_save_reference_desc">Bandingkan pemeriksaan berikutnya dengan suara ini</string>
+    <string name="check_save_reference_desc">Acuan untuk cek berikutnya</string>
     <string name="due_maintenance_view_planner">Lihat</string>
 
     <!-- Live Audio Status & Visualizer -->
@@ -45,7 +45,7 @@
 
     <!-- Optional Scan Context -->
     <string name="diagnostic_context_notes">Catatan</string>
-    <string name="scan_context_placeholder">mis. bunyi berderak saat idle, berdecit saat dingin</string>
+    <string name="scan_context_placeholder">Bunyi, decit, catatan…</string>
     <string name="tag_cold_start">Start dingin</string>
     <string name="tag_idling">Idle</string>
     <string name="tag_accelerating">Akselerasi</string>
@@ -59,26 +59,26 @@
     <string name="onboarding_finish">Mulai</string>
     <string name="onboarding_step1_badge">KEAMANAN</string>
     <string name="onboarding_step1_title">1. Parkir dengan Aman</string>
-    <string name="onboarding_step1_desc">Posisikan di P atau Netral dengan rem tangan aktif. Nyalakan di area terbuka.</string>
+    <string name="onboarding_step1_desc">Parkir datar di ruang terbuka.</string>
     <string name="onboarding_step2_badge">JARAK</string>
     <string name="onboarding_step2_title">2. Pegang Stabil</string>
-    <string name="onboarding_step2_desc">Jaga ponsel 30–60 cm dari mesin. Jauhkan dari komponen panas dan sabuk.</string>
+    <string name="onboarding_step2_desc">Jarak 30–60 cm dari mesin.</string>
     <string name="onboarding_step3_badge">ARAH MIC</string>
     <string name="onboarding_step3_title">3. Arahkan Mikrofon</string>
-    <string name="onboarding_step3_desc">Arahkan mikrofon bawah ke blok mesin untuk rekaman yang jelas.</string>
+    <string name="onboarding_step3_desc">Arahkan mikrofon ke mesin.</string>
     <string name="onboarding_step4_badge">TENANG</string>
     <string name="onboarding_step4_title">4. Kurangi Kebisingan</string>
-    <string name="onboarding_step4_desc">Hindari berbicara, angin kencang, atau lalu lintas ramai saat merekam.</string>
+    <string name="onboarding_step4_desc">Hindari angin dan bising.</string>
 
     <!-- Logbook (Scans & Service) -->
     <string name="logbook_scans">Cek</string>
     <string name="logbook_service">Servis</string>
     <string name="logbook_no_scans_title">Belum ada pemeriksaan</string>
-    <string name="logbook_no_scans_desc">Lakukan pemeriksaan mesin pertama untuk memantau kesehatan.</string>
+    <string name="logbook_no_scans_desc">Lakukan cek untuk memantau.</string>
     <string name="logbook_no_service_title">Belum ada catatan servis</string>
-    <string name="logbook_no_service_desc">Catat ganti oli atau inspeksi untuk pengingat tanggal dan jarak.</string>
+    <string name="logbook_no_service_desc">Catat servis untuk pengingat.</string>
     <string name="logbook_add_service">Tambah Servis</string>
-    <string name="logbook_reference_badge">Ref</string>
+    <string name="logbook_reference_badge">Acuan</string>
     <string name="logbook_mark_done">Selesai</string>
     <string name="logbook_upcoming_header">Akan Datang &amp; Jatuh Tempo</string>
     <string name="logbook_completed_header">Selesai</string>
@@ -98,7 +98,7 @@
 
     <!-- Scan Comparison -->
     <string name="compare_noise_title">Bandingkan Cek</string>
-    <string name="compare_noise_subtitle">Lihat perubahan suara dan kesehatan antara dua pemeriksaan</string>
+    <string name="compare_noise_subtitle">Bandingkan suara &amp; kondisi</string>
     <string name="select_scan_1">Cek Pertama (A)</string>
     <string name="select_scan_2">Cek Kedua (B)</string>
     <string name="comparison_acoustic_delta_header">PERUBAHAN</string>
@@ -125,7 +125,6 @@
     <string name="report_ask_ai_more">Detail lainnya</string>
     <string name="set_as_baseline_action">Jadikan referensi</string>
     <string name="baseline_updated_toast">Pemeriksaan referensi diperbarui</string>
-    <string name="hourly_labor_rate_label">Tarif bengkel: </string>
     <string name="parts_label_value">Suku cadang: %1$s</string>
     <string name="labor_label_value">Jasa: %1$s (%2$.1f j)</string>
     <string name="parts_quality_budget">Ekonomis</string>
@@ -134,7 +133,7 @@
     <string name="export_pdf_report">Bagikan PDF</string>
     <string name="pdf_failed_toast">Gagal membuat laporan PDF.</string>
     <string name="delete_diagnostic_scan">Hapus pemeriksaan?</string>
-    <string name="delete_confirm_desc">Ini akan menghapus pemeriksaan beserta rekamannya secara permanen.</string>
+    <string name="delete_confirm_desc">Hapus cek dan rekaman ini.</string>
 
     <!-- Camera & Photo Check -->
     <string name="align_engine_component">Bingkai komponen mesin</string>
@@ -145,7 +144,7 @@
     <string name="use_inspection_notes">Simpan ke Catatan</string>
     <string name="toast_visual_note_added">Temuan foto ditambahkan ke catatan</string>
     <string name="camera_permission_required">Akses Kamera</string>
-    <string name="camera_permission_desc">Izinkan kamera untuk memeriksa sabuk, selang, dan kebocoran, atau pilih foto dari galeri.</string>
+    <string name="camera_permission_desc">Izinkan kamera atau pilih foto.</string>
     <string name="grant_camera_access">Izinkan Kamera</string>
     <string name="camera_photo_process_error">Gagal membaca foto. Silakan coba lagi.</string>
     <string name="camera_init_error">Kamera tidak dapat dijalankan.</string>
@@ -159,7 +158,7 @@
     <string name="open_in_maps">Buka Peta</string>
     <string name="search_on_google_maps">Cari di Google Maps</string>
     <string name="locate_mechanics_gps">Buka bengkel terdekat di Maps</string>
-    <string name="enable_gps_mechanics_hint">Izinkan lokasi untuk mengurutkan bengkel terdekat.</string>
+    <string name="enable_gps_mechanics_hint">Izinkan lokasi untuk urut jarak.</string>
     <string name="allow_gps">Izinkan</string>
     <string name="searching_nearby_mechanics">Mencari bengkel terdekat…</string>
     <string name="source_gemini_maps">Google Maps</string>
@@ -191,13 +190,13 @@
     <string name="save_vehicle_action">Simpan</string>
     <string name="active_vehicle_badge">Aktif</string>
     <string name="vehicle_scans_count">%1$d cek</string>
-    <string name="edit_vehicle_cd">Edit</string>
+    <string name="edit_vehicle_cd">Ubah</string>
     <string name="delete_vehicle_cd">Hapus</string>
-    <string name="configure_vehicle_profile_desc">Isi detail kendaraan untuk pemeriksaan dan pengingat lebih akurat.</string>
+    <string name="configure_vehicle_profile_desc">Detail meningkatkan akurasi.</string>
     <string name="vehicle_name_label">Nama kendaraan</string>
-    <string name="vehicle_name_placeholder">mis. Honda Civic, Yamaha MT-07</string>
+    <string name="vehicle_name_placeholder">mis. Mobil Harian</string>
     <string name="vehicle_year_label">Tahun</string>
-    <string name="vehicle_odometer_label">Odometer (%1$s)</string>
+    <string name="vehicle_odometer_label">Kilometer (%1$s)</string>
     <string name="vehicle_category">Jenis</string>
     <string name="car">Mobil</string>
     <string name="motorcycle">Motor</string>
@@ -216,13 +215,90 @@
     <string name="settings_maintenance_alerts_title">Pengingat Servis</string>
     <string name="settings_maintenance_alerts_desc">Ingatkan saat jadwal servis tiba</string>
     <string name="settings_local_backup_title">Cadangkan &amp; Pulihkan</string>
-    <string name="settings_about_backup_hint">Simpan atau pulihkan kendaraan, cek, dan catatan servis.</string>
+    <string name="settings_about_backup_hint">Ekspor atau pulihkan data.</string>
     <string name="export_backup_action">Ekspor</string>
     <string name="restore_backup_action">Pulihkan</string>
     <string name="settings_scans_stored_count">%1$d cek tersimpan</string>
     <string name="settings_clear_action">Hapus</string>
     <string name="clear_history_confirm_title">Hapus Semua Riwayat?</string>
-    <string name="clear_history_confirm_desc">Hapus %1$d pemeriksaan dan catatan servis? Kendaraan Anda tetap tersimpan.</string>
-    <string name="toast_notifications_off_inapp">Notifikasi mati. Pengingat di dalam aplikasi tetap aktif.</string>
-    <string name="toast_mic_permission_required">Izin mikrofon diperlukan untuk mendengarkan mesin Anda.</string>
+    <string name="clear_history_confirm_desc">Hapus %1$d cek &amp; log? Kendaraan tetap.</string>
+    <string name="toast_notifications_off_inapp">Notif mati. Peringatan aplikasi aktif.</string>
+    <string name="toast_mic_permission_required">Izinkan mikrofon untuk mendengar.</string>
+
+    <!-- AI Retry, Status & Localized Alerts -->
+    <string name="retry_analysis_saved_hint">Rekaman disimpan. Coba lagi saat online.</string>
+    <string name="status_good">Baik</string>
+    <string name="status_attention">Perhatian</string>
+    <string name="status_critical">Kritis</string>
+    <string name="edit_service_title">Edit Servis</string>
+    <string name="service_renewed_toast">Selesai. Servis berikutnya dijadwalkan.</string>
+    <string name="due_overdue_distance">Terlambat %1$d %2$s</string>
+    <string name="due_overdue_days">Terlambat %1$d hr</string>
+    <string name="due_in_distance">Jatuh tempo %1$d %2$s lagi</string>
+    <string name="due_today">Jatuh tempo hari ini</string>
+    <string name="due_in_days">Jatuh tempo %1$d hr lagi</string>
+    <string name="due_soon">Segera jatuh tempo</string>
+    <string name="notif_service_overdue_title">Servis Terlambat: %1$s</string>
+    <string name="notif_service_due_title">Pengingat Servis: %1$s</string>
+    <string name="notif_service_single_body">%1$s (%2$s). Ketuk untuk lihat.</string>
+    <string name="notif_service_multi_body">%1$s dan %2$d lainnya jatuh tempo.</string>
+
+    <!-- PDF, Backup & Vehicle Types -->
+    <string name="pdf_report_title">Laporan MotorSonar</string>
+    <string name="pdf_report_subtitle">Ringkasan suara &amp; visual mesin</string>
+    <string name="pdf_captured_label">Direkam: %1$s</string>
+    <string name="pdf_footer_text">MotorSonar · Laporan</string>
+    <string name="pdf_page_number">Hal. %1$d</string>
+    <string name="pdf_continued_header">%1$s (lanj.)</string>
+    <string name="pdf_section_profile">1. KENDARAAN &amp; CATATAN</string>
+    <string name="pdf_label_vehicle">Kendaraan</string>
+    <string name="pdf_label_tag">Label</string>
+    <string name="pdf_label_notes">Catatan</string>
+    <string name="pdf_year_suffix">Tahun %1$d</string>
+    <string name="pdf_tag_baseline">Acuan</string>
+    <string name="pdf_tag_standard">Cek standar</string>
+    <string name="pdf_no_notes">Tidak ada catatan.</string>
+    <string name="pdf_section_summary">2. RINGKASAN</string>
+    <string name="pdf_no_description">Tidak ada detail.</string>
+    <string name="pdf_health_score_label">KONDISI</string>
+    <string name="pdf_urgency_cost_line">%1$s · Est.: %2$s</string>
+    <string name="pdf_section_mechanic">3. CATATAN MEKANIK</string>
+    <string name="pdf_label_advisor_phrase">Sampaikan ke mekanik</string>
+    <string name="pdf_label_next_steps">Langkah berikutnya</string>
+    <string name="pdf_default_phrase">Periksa suara mesin.</string>
+    <string name="pdf_default_next_steps">Periksakan ke bengkel.</string>
+    <string name="pdf_section_telemetry">4. DATA AUDIO</string>
+    <string name="pdf_label_engine">Metode</string>
+    <string name="pdf_label_metrics">Data sinyal</string>
+    <string name="pdf_default_method">Analisis audio AI</string>
+    <string name="pdf_no_telemetry">Tidak ada data audio.</string>
+    <string name="pdf_section_ai_insight">5. ANALISIS AI</string>
+    <string name="pdf_share_subject">Laporan Mesin MotorSonar</string>
+    <string name="pdf_share_body">Terlampir laporan mesin saya.</string>
+    <string name="pdf_share_chooser">Bagikan PDF</string>
+    <string name="backup_open_dest_error">Gagal membuka file tujuan.</string>
+    <string name="backup_export_error">Ekspor gagal.</string>
+    <string name="backup_invalid_file">File cadangan tidak valid.</string>
+    <string name="backup_restore_error">Pemulihan gagal.</string>
+    <string name="backup_read_error">Gagal membaca cadangan.</string>
+    <string name="backup_saved_summary">Tersimpan: %1$d kendaraan, %2$d cek, %3$d servis.</string>
+    <string name="backup_restored_summary">Pulih: %1$d kendaraan, %2$d cek, %3$d servis.</string>
+    <string name="backup_restored_with_dups">Pulih: %1$d kendaraan, %2$d cek, %3$d servis (%4$d dilewati).</string>
+    <string name="camera_capture_error">Gagal mengambil foto.</string>
+    <string name="logbook_vs_ref">%1$s%2$d%% dr acuan</string>
+    <string name="hourly_labor_rate_value">Tarif: $%1$d/jam</string>
+    <string name="default_vehicle_name">%1$s Saya</string>
+    <string name="engine_inline_4">4-Silinder</string>
+    <string name="engine_v6">V6</string>
+    <string name="engine_v8">V8</string>
+    <string name="engine_turbo_diesel">Turbo Diesel</string>
+    <string name="engine_hybrid">Hibrida</string>
+    <string name="engine_single_cyl">1-Silinder</string>
+    <string name="engine_parallel_twin">Parallel-Twin</string>
+    <string name="engine_v_twin">V-Twin</string>
+    <string name="engine_inline_4_sport">4-Silinder Sport</string>
+    <string name="engine_50cc_2stroke">50cc 2-Tak</string>
+    <string name="engine_125_cvt">125–150cc CVT</string>
+    <string name="engine_maxi_scooter">Skutik Besar</string>
+    <string name="engine_electric">Listrik</string>
 </resources>

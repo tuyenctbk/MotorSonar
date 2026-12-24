@@ -18,14 +18,14 @@
     <!-- Check / Engine Listening -->
     <string name="check_hero_cta">엔진 소리 듣기</string>
     <string name="stop_scan">중지</string>
-    <string name="check_hero_idle_hint">휴대폰을 엔진 가까이 대고 탭하세요</string>
+    <string name="check_hero_idle_hint">엔진 가까이에 대고 탭</string>
     <string name="check_hero_listening">듣는 중… %1$d초 남음</string>
     <string name="check_photo_action">사진 점검</string>
     <string name="check_mechanic_action">정비소 찾기</string>
     <string name="check_add_details">세부 정보 추가</string>
     <string name="check_hide_details">세부 정보 숨기기</string>
     <string name="check_save_reference_label">기준 소리로 저장</string>
-    <string name="check_save_reference_desc">이후 진단을 이 소리와 비교합니다</string>
+    <string name="check_save_reference_desc">다음 진단의 기준 소리</string>
     <string name="due_maintenance_view_planner">보기</string>
 
     <!-- Live Audio Status & Visualizer -->
@@ -45,7 +45,7 @@
 
     <!-- Optional Scan Context -->
     <string name="diagnostic_context_notes">메모</string>
-    <string name="scan_context_placeholder">예: 공회전 덜컹거림, 냉간 시동 끼익 소리</string>
+    <string name="scan_context_placeholder">소음, 삐걱거림, 메모…</string>
     <string name="tag_cold_start">냉간 시동</string>
     <string name="tag_idling">공회전</string>
     <string name="tag_accelerating">가속 시</string>
@@ -59,24 +59,24 @@
     <string name="onboarding_finish">시작</string>
     <string name="onboarding_step1_badge">안전</string>
     <string name="onboarding_step1_title">1. 안전하게 주차</string>
-    <string name="onboarding_step1_desc">기어를 P 또는 N에 두고 주차 브레이크를 채우세요. 통풍이 잘되는 야외에서 진행하세요.</string>
+    <string name="onboarding_step1_desc">야외 평지에 주차하세요.</string>
     <string name="onboarding_step2_badge">거리</string>
     <string name="onboarding_step2_title">2. 안정적으로 유지</string>
-    <string name="onboarding_step2_desc">엔진에서 30–60cm 떨어뜨려 잡으세요. 뜨거운 부품과 벨트에 주의하세요.</string>
+    <string name="onboarding_step2_desc">엔진에서 30–60cm 거리 유지.</string>
     <string name="onboarding_step3_badge">마이크 방향</string>
     <string name="onboarding_step3_title">3. 마이크 향하기</string>
-    <string name="onboarding_step3_desc">선명한 녹음을 위해 하단 마이크를 엔진 블록 쪽으로 향하게 하세요.</string>
+    <string name="onboarding_step3_desc">하단 마이크를 엔진으로 향하게.</string>
     <string name="onboarding_step4_badge">조용함</string>
     <string name="onboarding_step4_title">4. 주변 소음 줄이기</string>
-    <string name="onboarding_step4_desc">녹음 중에는 대화, 강한 바람, 큰 차량 소음을 피하세요.</string>
+    <string name="onboarding_step4_desc">바람과 소음을 피하세요.</string>
 
     <!-- Logbook (Scans & Service) -->
     <string name="logbook_scans">진단 기록</string>
     <string name="logbook_service">정비</string>
     <string name="logbook_no_scans_title">진단 기록 없음</string>
-    <string name="logbook_no_scans_desc">첫 엔진 진단을 실행해 상태 변화를 추적해 보세요.</string>
+    <string name="logbook_no_scans_desc">진단해 상태를 추적하세요.</string>
     <string name="logbook_no_service_title">정비 기록 없음</string>
-    <string name="logbook_no_service_desc">엔진오일 교환이나 점검을 등록해 날짜·주행거리 알림을 받으세요.</string>
+    <string name="logbook_no_service_desc">정비를 기록해 알림을 받으세요.</string>
     <string name="logbook_add_service">정비 추가</string>
     <string name="logbook_reference_badge">기준</string>
     <string name="logbook_mark_done">완료</string>
@@ -98,7 +98,7 @@
 
     <!-- Scan Comparison -->
     <string name="compare_noise_title">진단 비교</string>
-    <string name="compare_noise_subtitle">두 진단 간의 소리와 상태 변화 확인</string>
+    <string name="compare_noise_subtitle">소리와 상태 변화 비교</string>
     <string name="select_scan_1">첫 번째 진단 (A)</string>
     <string name="select_scan_2">두 번째 진단 (B)</string>
     <string name="comparison_acoustic_delta_header">변화</string>
@@ -125,7 +125,6 @@
     <string name="report_ask_ai_more">자세히 보기</string>
     <string name="set_as_baseline_action">기준으로 설정</string>
     <string name="baseline_updated_toast">기준 진단이 업데이트되었습니다</string>
-    <string name="hourly_labor_rate_label">시간당 공임: </string>
     <string name="parts_label_value">부품: %1$s</string>
     <string name="labor_label_value">공임: %1$s (%2$.1f시간)</string>
     <string name="parts_quality_budget">경제형</string>
@@ -134,7 +133,7 @@
     <string name="export_pdf_report">PDF 공유</string>
     <string name="pdf_failed_toast">PDF 리포트를 만들 수 없습니다.</string>
     <string name="delete_diagnostic_scan">진단을 삭제할까요?</string>
-    <string name="delete_confirm_desc">이 진단 기록과 녹음 파일이 영구적으로 삭제됩니다.</string>
+    <string name="delete_confirm_desc">진단과 녹음을 삭제합니다.</string>
 
     <!-- Camera & Photo Check -->
     <string name="align_engine_component">엔진 부품을 프레임에 맞추세요</string>
@@ -145,7 +144,7 @@
     <string name="use_inspection_notes">메모에 저장</string>
     <string name="toast_visual_note_added">사진 점검 결과가 메모에 추가되었습니다</string>
     <string name="camera_permission_required">카메라 권한</string>
-    <string name="camera_permission_desc">벨트, 호스, 누유를 확인하려면 카메라 권한을 허용하거나 갤러리에서 사진을 선택하세요.</string>
+    <string name="camera_permission_desc">카메라 허용 또는 사진 선택.</string>
     <string name="grant_camera_access">카메라 허용</string>
     <string name="camera_photo_process_error">사진을 읽을 수 없습니다. 다시 시도해 주세요.</string>
     <string name="camera_init_error">카메라를 시작할 수 없습니다.</string>
@@ -159,7 +158,7 @@
     <string name="open_in_maps">지도 열기</string>
     <string name="search_on_google_maps">Google 지도에서 검색</string>
     <string name="locate_mechanics_gps">지도에서 주변 정비소 열기</string>
-    <string name="enable_gps_mechanics_hint">거리순 정렬을 위해 위치 권한을 허용하세요.</string>
+    <string name="enable_gps_mechanics_hint">거리순 정렬을 위해 위치 허용.</string>
     <string name="allow_gps">허용</string>
     <string name="searching_nearby_mechanics">주변 정비소 검색 중…</string>
     <string name="source_gemini_maps">Google 지도</string>
@@ -193,9 +192,9 @@
     <string name="vehicle_scans_count">진단 %1$d회</string>
     <string name="edit_vehicle_cd">편집</string>
     <string name="delete_vehicle_cd">삭제</string>
-    <string name="configure_vehicle_profile_desc">더 정확한 진단과 알림을 위해 차량 정보를 입력하세요.</string>
+    <string name="configure_vehicle_profile_desc">세부 정보로 정확도 향상.</string>
     <string name="vehicle_name_label">차량 이름</string>
-    <string name="vehicle_name_placeholder">예: Honda Civic, Yamaha MT-07</string>
+    <string name="vehicle_name_placeholder">예: 내 자동차</string>
     <string name="vehicle_year_label">연식</string>
     <string name="vehicle_odometer_label">주행거리 (%1$s)</string>
     <string name="vehicle_category">차종</string>
@@ -216,13 +215,90 @@
     <string name="settings_maintenance_alerts_title">정비 알림</string>
     <string name="settings_maintenance_alerts_desc">정비 시기가 되면 알림</string>
     <string name="settings_local_backup_title">백업 및 복원</string>
-    <string name="settings_about_backup_hint">차량, 진단 기록, 정비 내역을 저장하거나 복원합니다.</string>
+    <string name="settings_about_backup_hint">데이터 내보내기 및 복원.</string>
     <string name="export_backup_action">내보내기</string>
     <string name="restore_backup_action">복원</string>
     <string name="settings_scans_stored_count">진단 %1$d건 저장됨</string>
     <string name="settings_clear_action">지우기</string>
     <string name="clear_history_confirm_title">모든 기록을 삭제할까요?</string>
-    <string name="clear_history_confirm_desc">저장된 진단 및 정비 기록 %1$d건을 삭제할까요? 차량 정보는 유지됩니다.</string>
-    <string name="toast_notifications_off_inapp">알림이 꺼졌습니다. 앱 내 리마인더는 계속 표시됩니다.</string>
-    <string name="toast_mic_permission_required">엔진 소리를 들으려면 마이크 권한이 필요합니다.</string>
+    <string name="clear_history_confirm_desc">%1$d개의 기록을 삭제할까요? 차량은 유지됩니다.</string>
+    <string name="toast_notifications_off_inapp">알림 꺼짐. 앱 내 알림 유지.</string>
+    <string name="toast_mic_permission_required">마이크 권한이 필요합니다.</string>
+
+    <!-- AI Retry, Status & Localized Alerts -->
+    <string name="retry_analysis_saved_hint">녹음이 저장되었습니다. 온라인에서 다시 시도하세요.</string>
+    <string name="status_good">양호</string>
+    <string name="status_attention">주의</string>
+    <string name="status_critical">위험</string>
+    <string name="edit_service_title">정비 수정</string>
+    <string name="service_renewed_toast">완료. 다음 정비가 예약되었습니다.</string>
+    <string name="due_overdue_distance">%1$d %2$s 초과</string>
+    <string name="due_overdue_days">%1$d일 지남</string>
+    <string name="due_in_distance">%1$d %2$s 후 예정</string>
+    <string name="due_today">오늘 예정</string>
+    <string name="due_in_days">%1$d일 후 예정</string>
+    <string name="due_soon">곧 예정</string>
+    <string name="notif_service_overdue_title">정비 기한 초과: %1$s</string>
+    <string name="notif_service_due_title">정비 알림: %1$s</string>
+    <string name="notif_service_single_body">%1$s (%2$s). 탭하여 보기.</string>
+    <string name="notif_service_multi_body">%1$s 외 %2$d건 예정.</string>
+
+    <!-- PDF, Backup & Vehicle Types -->
+    <string name="pdf_report_title">MotorSonar 보고서</string>
+    <string name="pdf_report_subtitle">엔진 음향·시각 요약</string>
+    <string name="pdf_captured_label">기록: %1$s</string>
+    <string name="pdf_footer_text">MotorSonar · 보고서</string>
+    <string name="pdf_page_number">%1$d페이지</string>
+    <string name="pdf_continued_header">%1$s (계속)</string>
+    <string name="pdf_section_profile">1. 차량 및 메모</string>
+    <string name="pdf_label_vehicle">차량</string>
+    <string name="pdf_label_tag">태그</string>
+    <string name="pdf_label_notes">메모</string>
+    <string name="pdf_year_suffix">%1$d년식</string>
+    <string name="pdf_tag_baseline">기준 진단</string>
+    <string name="pdf_tag_standard">일반 진단</string>
+    <string name="pdf_no_notes">메모 없음.</string>
+    <string name="pdf_section_summary">2. 요약</string>
+    <string name="pdf_no_description">상세 정보 없음.</string>
+    <string name="pdf_health_score_label">상태</string>
+    <string name="pdf_urgency_cost_line">%1$s · 예상: %2$s</string>
+    <string name="pdf_section_mechanic">3. 정비사 메모</string>
+    <string name="pdf_label_advisor_phrase">전달 문구</string>
+    <string name="pdf_label_next_steps">다음 단계</string>
+    <string name="pdf_default_phrase">엔진 소음을 점검하세요.</string>
+    <string name="pdf_default_next_steps">정비소 점검을 권장합니다.</string>
+    <string name="pdf_section_telemetry">4. 오디오 데이터</string>
+    <string name="pdf_label_engine">분석 방식</string>
+    <string name="pdf_label_metrics">측정 신호</string>
+    <string name="pdf_default_method">AI 오디오 분석</string>
+    <string name="pdf_no_telemetry">저장된 수치 없음.</string>
+    <string name="pdf_section_ai_insight">5. AI 분석</string>
+    <string name="pdf_share_subject">MotorSonar 엔진 보고서</string>
+    <string name="pdf_share_body">엔진 진단 보고서를 첨부합니다.</string>
+    <string name="pdf_share_chooser">PDF 공유</string>
+    <string name="backup_open_dest_error">대상 파일을 열 수 없습니다.</string>
+    <string name="backup_export_error">내보내기 실패.</string>
+    <string name="backup_invalid_file">올바르지 않은 백업 파일.</string>
+    <string name="backup_restore_error">복원 실패.</string>
+    <string name="backup_read_error">파일을 읽을 수 없습니다.</string>
+    <string name="backup_saved_summary">저장됨: 차량 %1$d, 진단 %2$d, 정비 %3$d건.</string>
+    <string name="backup_restored_summary">복원됨: 차량 %1$d, 진단 %2$d, 정비 %3$d건.</string>
+    <string name="backup_restored_with_dups">복원됨: 차량 %1$d, 진단 %2$d, 정비 %3$d건 (%4$d건 제외).</string>
+    <string name="camera_capture_error">사진 촬영 실패.</string>
+    <string name="logbook_vs_ref">기준 대비 %1$s%2$d%%</string>
+    <string name="hourly_labor_rate_value">공임: $%1$d/시간</string>
+    <string name="default_vehicle_name">내 %1$s</string>
+    <string name="engine_inline_4">직렬 4기통</string>
+    <string name="engine_v6">V6</string>
+    <string name="engine_v8">V8</string>
+    <string name="engine_turbo_diesel">터보 디젤</string>
+    <string name="engine_hybrid">하이브리드</string>
+    <string name="engine_single_cyl">단기통</string>
+    <string name="engine_parallel_twin">병렬 2기통</string>
+    <string name="engine_v_twin">V트윈</string>
+    <string name="engine_inline_4_sport">직렬 4기통 스포츠</string>
+    <string name="engine_50cc_2stroke">50cc 2행정</string>
+    <string name="engine_125_cvt">125–150cc CVT</string>
+    <string name="engine_maxi_scooter">빅스쿠터</string>
+    <string name="engine_electric">전기</string>
 </resources>

@@ -18,14 +18,14 @@
     <!-- Check / Engine Listening -->
     <string name="check_hero_cta">Nghe động cơ</string>
     <string name="stop_scan">Dừng</string>
-    <string name="check_hero_idle_hint">Giữ điện thoại gần động cơ và chạm để nghe</string>
+    <string name="check_hero_idle_hint">Giữ gần động cơ và chạm</string>
     <string name="check_hero_listening">Đang nghe… còn %1$ds</string>
     <string name="check_photo_action">Chụp kiểm tra</string>
     <string name="check_mechanic_action">Tìm gara</string>
     <string name="check_add_details">Thêm chi tiết</string>
     <string name="check_hide_details">Ẩn chi tiết</string>
     <string name="check_save_reference_label">Lưu làm chuẩn</string>
-    <string name="check_save_reference_desc">So sánh các lần kiểm tra sau với âm thanh này</string>
+    <string name="check_save_reference_desc">Mốc cho các lần kiểm sau</string>
     <string name="due_maintenance_view_planner">Xem</string>
 
     <!-- Live Audio Status & Visualizer -->
@@ -45,7 +45,7 @@
 
     <!-- Optional Scan Context -->
     <string name="diagnostic_context_notes">Ghi chú</string>
-    <string name="scan_context_placeholder">vd: tiếng gõ khi nổ máy, tiếng rít lúc nguội</string>
+    <string name="scan_context_placeholder">Kêu lạch cạch, rít…</string>
     <string name="tag_cold_start">Khởi động nguội</string>
     <string name="tag_idling">Nổ không tải</string>
     <string name="tag_accelerating">Tăng tốc</string>
@@ -59,24 +59,24 @@
     <string name="onboarding_finish">Bắt đầu</string>
     <string name="onboarding_step1_badge">AN TOÀN</string>
     <string name="onboarding_step1_title">1. Đỗ xe an toàn</string>
-    <string name="onboarding_step1_desc">Về số P hoặc N và kéo phanh tay. Nổ máy ở nơi thoáng khí.</string>
+    <string name="onboarding_step1_desc">Đỗ phẳng nơi thoáng gió.</string>
     <string name="onboarding_step2_badge">KHOẢNG CÁCH</string>
     <string name="onboarding_step2_title">2. Giữ chắc tay</string>
-    <string name="onboarding_step2_desc">Giữ điện thoại cách động cơ 30–60 cm. Tránh xa bộ phận nóng và dây đai.</string>
+    <string name="onboarding_step2_desc">Giữ cách động cơ 30–60 cm.</string>
     <string name="onboarding_step3_badge">HƯỚNG MIC</string>
     <string name="onboarding_step3_title">3. Hướng micro vào máy</string>
-    <string name="onboarding_step3_desc">Hướng micro dưới đáy máy về phía khối động cơ để ghi âm rõ.</string>
+    <string name="onboarding_step3_desc">Hướng micro về động cơ.</string>
     <string name="onboarding_step4_badge">YÊN TĨNH</string>
     <string name="onboarding_step4_title">4. Giảm tiếng ồn</string>
-    <string name="onboarding_step4_desc">Tránh nói chuyện, gió lớn hoặc xe cộ ồn ào khi đang nghe.</string>
+    <string name="onboarding_step4_desc">Tránh gió và tiếng ồn.</string>
 
     <!-- Logbook (Scans & Service) -->
     <string name="logbook_scans">Lần đo</string>
     <string name="logbook_service">Bảo dưỡng</string>
     <string name="logbook_no_scans_title">Chưa có lần đo nào</string>
-    <string name="logbook_no_scans_desc">Thực hiện lần kiểm tra đầu tiên để theo dõi sức khỏe động cơ.</string>
+    <string name="logbook_no_scans_desc">Kiểm tra để theo dõi xe.</string>
     <string name="logbook_no_service_title">Chưa có lịch bảo dưỡng</string>
-    <string name="logbook_no_service_desc">Ghi lại thay dầu hoặc kiểm tra để nhận nhắc theo ngày và quãng đường.</string>
+    <string name="logbook_no_service_desc">Ghi bảo dưỡng để nhận nhắc.</string>
     <string name="logbook_add_service">Thêm bảo dưỡng</string>
     <string name="logbook_reference_badge">Chuẩn</string>
     <string name="logbook_mark_done">Xong</string>
@@ -98,7 +98,7 @@
 
     <!-- Scan Comparison -->
     <string name="compare_noise_title">So sánh lần đo</string>
-    <string name="compare_noise_subtitle">Xem thay đổi âm thanh và tình trạng giữa hai lần đo</string>
+    <string name="compare_noise_subtitle">So sánh âm và tình trạng</string>
     <string name="select_scan_1">Lần đo đầu (A)</string>
     <string name="select_scan_2">Lần đo sau (B)</string>
     <string name="comparison_acoustic_delta_header">THAY ĐỔI</string>
@@ -125,7 +125,6 @@
     <string name="report_ask_ai_more">Chi tiết thêm</string>
     <string name="set_as_baseline_action">Đặt làm chuẩn</string>
     <string name="baseline_updated_toast">Đã cập nhật bản đo chuẩn</string>
-    <string name="hourly_labor_rate_label">Công thợ/giờ: </string>
     <string name="parts_label_value">Phụ tùng: %1$s</string>
     <string name="labor_label_value">Công: %1$s (%2$.1f g)</string>
     <string name="parts_quality_budget">Tiết kiệm</string>
@@ -134,7 +133,7 @@
     <string name="export_pdf_report">Chia sẻ PDF</string>
     <string name="pdf_failed_toast">Không thể tạo báo cáo PDF.</string>
     <string name="delete_diagnostic_scan">Xóa lần kiểm tra?</string>
-    <string name="delete_confirm_desc">Hành động này sẽ xóa vĩnh viễn lần kiểm tra và bản ghi âm.</string>
+    <string name="delete_confirm_desc">Xóa lần kiểm và bản ghi.</string>
 
     <!-- Camera & Photo Check -->
     <string name="align_engine_component">Căn khung bộ phận máy</string>
@@ -145,7 +144,7 @@
     <string name="use_inspection_notes">Lưu vào ghi chú</string>
     <string name="toast_visual_note_added">Đã thêm kết quả ảnh vào ghi chú</string>
     <string name="camera_permission_required">Quyền máy ảnh</string>
-    <string name="camera_permission_desc">Cho phép camera để soi dây đai, ống dẫn và rò rỉ, hoặc chọn ảnh từ thư viện.</string>
+    <string name="camera_permission_desc">Cấp quyền camera hoặc chọn ảnh.</string>
     <string name="grant_camera_access">Cho phép Camera</string>
     <string name="camera_photo_process_error">Không thể đọc ảnh. Vui lòng thử lại.</string>
     <string name="camera_init_error">Không thể khởi động máy ảnh.</string>
@@ -159,7 +158,7 @@
     <string name="open_in_maps">Mở Bản đồ</string>
     <string name="search_on_google_maps">Tìm trên Google Maps</string>
     <string name="locate_mechanics_gps">Mở xưởng sửa chữa gần bạn trên Bản đồ</string>
-    <string name="enable_gps_mechanics_hint">Cho phép vị trí để sắp xếp gara theo khoảng cách.</string>
+    <string name="enable_gps_mechanics_hint">Cấp vị trí để xếp theo khoảng cách.</string>
     <string name="allow_gps">Cho phép</string>
     <string name="searching_nearby_mechanics">Đang tìm xưởng gần đây…</string>
     <string name="source_gemini_maps">Google Maps</string>
@@ -193,9 +192,9 @@
     <string name="vehicle_scans_count">%1$d lần đo</string>
     <string name="edit_vehicle_cd">Sửa</string>
     <string name="delete_vehicle_cd">Xóa</string>
-    <string name="configure_vehicle_profile_desc">Nhập thông tin xe để chẩn đoán và nhắc bảo dưỡng chính xác hơn.</string>
+    <string name="configure_vehicle_profile_desc">Giúp kiểm tra chuẩn hơn.</string>
     <string name="vehicle_name_label">Tên xe</string>
-    <string name="vehicle_name_placeholder">vd: Honda Civic, Yamaha MT-07</string>
+    <string name="vehicle_name_placeholder">vd. Xe hằng ngày</string>
     <string name="vehicle_year_label">Năm SX</string>
     <string name="vehicle_odometer_label">Số công-tơ-mét (%1$s)</string>
     <string name="vehicle_category">Loại xe</string>
@@ -216,13 +215,90 @@
     <string name="settings_maintenance_alerts_title">Nhắc bảo dưỡng</string>
     <string name="settings_maintenance_alerts_desc">Thông báo khi đến hạn bảo dưỡng</string>
     <string name="settings_local_backup_title">Sao lưu &amp; Khôi phục</string>
-    <string name="settings_about_backup_hint">Lưu hoặc khôi phục xe, lịch sử đo và nhật ký bảo dưỡng.</string>
+    <string name="settings_about_backup_hint">Xuất hoặc khôi phục dữ liệu.</string>
     <string name="export_backup_action">Xuất</string>
     <string name="restore_backup_action">Khôi phục</string>
     <string name="settings_scans_stored_count">Đã lưu %1$d lần đo</string>
     <string name="settings_clear_action">Xóa</string>
     <string name="clear_history_confirm_title">Xóa toàn bộ lịch sử?</string>
-    <string name="clear_history_confirm_desc">Xóa %1$d lần đo và lịch sử bảo dưỡng? Danh sách xe vẫn được giữ lại.</string>
-    <string name="toast_notifications_off_inapp">Đã tắt thông báo. Nhắc nhở trong ứng dụng vẫn hoạt động.</string>
-    <string name="toast_mic_permission_required">Cần quyền micro để lắng nghe tiếng động cơ.</string>
+    <string name="clear_history_confirm_desc">Xóa %1$d mục lịch sử? Xe vẫn giữ.</string>
+    <string name="toast_notifications_off_inapp">Đã tắt thông báo. Nhắc trong app vẫn bật.</string>
+    <string name="toast_mic_permission_required">Cần quyền micro để nghe.</string>
+
+    <!-- AI Retry, Status & Localized Alerts -->
+    <string name="retry_analysis_saved_hint">Đã lưu bản ghi. Thử lại khi trực tuyến.</string>
+    <string name="status_good">Tốt</string>
+    <string name="status_attention">Chú ý</string>
+    <string name="status_critical">Nghiêm trọng</string>
+    <string name="edit_service_title">Sửa bảo dưỡng</string>
+    <string name="service_renewed_toast">Xong. Đã lên lịch lần tiếp theo.</string>
+    <string name="due_overdue_distance">Quá hạn %1$d %2$s</string>
+    <string name="due_overdue_days">Quá hạn %1$d ngày</string>
+    <string name="due_in_distance">Đến hạn sau %1$d %2$s</string>
+    <string name="due_today">Đến hạn hôm nay</string>
+    <string name="due_in_days">Đến hạn sau %1$d ngày</string>
+    <string name="due_soon">Sắp đến hạn</string>
+    <string name="notif_service_overdue_title">Bảo dưỡng quá hạn: %1$s</string>
+    <string name="notif_service_due_title">Nhắc bảo dưỡng: %1$s</string>
+    <string name="notif_service_single_body">%1$s (%2$s). Nhấn để xem.</string>
+    <string name="notif_service_multi_body">%1$s và %2$d mục khác đến hạn.</string>
+
+    <!-- PDF, Backup & Vehicle Types -->
+    <string name="pdf_report_title">Báo cáo MotorSonar</string>
+    <string name="pdf_report_subtitle">Tóm tắt âm thanh &amp; hình ảnh</string>
+    <string name="pdf_captured_label">Ngày: %1$s</string>
+    <string name="pdf_footer_text">MotorSonar · Báo cáo</string>
+    <string name="pdf_page_number">Trang %1$d</string>
+    <string name="pdf_continued_header">%1$s (tt)</string>
+    <string name="pdf_section_profile">1. XE &amp; GHI CHÚ</string>
+    <string name="pdf_label_vehicle">Xe</string>
+    <string name="pdf_label_tag">Nhãn</string>
+    <string name="pdf_label_notes">Ghi chú</string>
+    <string name="pdf_year_suffix">Đời %1$d</string>
+    <string name="pdf_tag_baseline">Bản mẫu chuẩn</string>
+    <string name="pdf_tag_standard">Kiểm tra thường</string>
+    <string name="pdf_no_notes">Không có ghi chú.</string>
+    <string name="pdf_section_summary">2. TÓM TẮT</string>
+    <string name="pdf_no_description">Chưa có chi tiết.</string>
+    <string name="pdf_health_score_label">SỨC KHỎE</string>
+    <string name="pdf_urgency_cost_line">%1$s · Dự kiến: %2$s</string>
+    <string name="pdf_section_mechanic">3. CHO THỢ MÁY</string>
+    <string name="pdf_label_advisor_phrase">Nói với thợ</string>
+    <string name="pdf_label_next_steps">Bước tiếp theo</string>
+    <string name="pdf_default_phrase">Kiểm tra tiếng động cơ.</string>
+    <string name="pdf_default_next_steps">Mang xe đi kiểm tra.</string>
+    <string name="pdf_section_telemetry">4. DỮ LIỆU ÂM THANH</string>
+    <string name="pdf_label_engine">Phương pháp</string>
+    <string name="pdf_label_metrics">Tín hiệu đo</string>
+    <string name="pdf_default_method">Phân tích âm thanh AI</string>
+    <string name="pdf_no_telemetry">Chưa có số liệu âm thanh.</string>
+    <string name="pdf_section_ai_insight">5. NHẬN ĐỊNH AI</string>
+    <string name="pdf_share_subject">Báo cáo động cơ MotorSonar</string>
+    <string name="pdf_share_body">Đính kèm báo cáo động cơ.</string>
+    <string name="pdf_share_chooser">Chia sẻ PDF</string>
+    <string name="backup_open_dest_error">Không mở được tệp đích.</string>
+    <string name="backup_export_error">Xuất thất bại.</string>
+    <string name="backup_invalid_file">Tệp sao lưu không hợp lệ.</string>
+    <string name="backup_restore_error">Khôi phục thất bại.</string>
+    <string name="backup_read_error">Không đọc được bản sao lưu.</string>
+    <string name="backup_saved_summary">Đã lưu: %1$d xe, %2$d lần kiểm, %3$d dịch vụ.</string>
+    <string name="backup_restored_summary">Đã khôi phục: %1$d xe, %2$d lần kiểm, %3$d dịch vụ.</string>
+    <string name="backup_restored_with_dups">Đã khôi phục: %1$d xe, %2$d lần kiểm, %3$d dịch vụ (bỏ qua %4$d).</string>
+    <string name="camera_capture_error">Chụp ảnh thất bại.</string>
+    <string name="logbook_vs_ref">%1$s%2$d%% so với mẫu</string>
+    <string name="hourly_labor_rate_value">Công: $%1$d/giờ</string>
+    <string name="default_vehicle_name">%1$s của tôi</string>
+    <string name="engine_inline_4">I4 (4 máy thẳng)</string>
+    <string name="engine_v6">V6</string>
+    <string name="engine_v8">V8</string>
+    <string name="engine_turbo_diesel">Turbo Diesel</string>
+    <string name="engine_hybrid">Hybrid</string>
+    <string name="engine_single_cyl">1 xi-lanh</string>
+    <string name="engine_parallel_twin">2 xi-lanh song song</string>
+    <string name="engine_v_twin">V-Twin</string>
+    <string name="engine_inline_4_sport">I4 Sport</string>
+    <string name="engine_50cc_2stroke">50cc 2 thì</string>
+    <string name="engine_125_cvt">125–150cc CVT</string>
+    <string name="engine_maxi_scooter">Xe ga lớn</string>
+    <string name="engine_electric">Xe điện</string>
 </resources>

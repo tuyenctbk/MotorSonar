@@ -3,6 +3,7 @@ package com.soloprono.motorsonar.data
 import android.content.Context
 import android.net.Uri
 import android.util.Log
+import com.soloprono.motorsonar.R
 import kotlinx.coroutines.Dispatchers
 import kotlinx.coroutines.withContext
 import org.json.JSONArray
@@ -112,7 +113,9 @@ object LocalBackupManager {
             context.contentResolver.openOutputStream(uri)?.use { stream ->
                 stream.write(json.toByteArray(Charsets.UTF_8))
                 stream.flush()
-            } ?: return@withContext BackupOperationResult.Error("Could not open selected destination file.")
+            } ?: return@withContext BackupOperationResult.Error(
+                TranslationManager.getString(context, R.string.backup_open_dest_error)
+            )
 
             BackupOperationResult.Success(
                 BackupSummary(
@@ -123,18 +126,23 @@ object LocalBackupManager {
             )
         } catch (e: Exception) {
             Log.e(TAG, "Backup export failed", e)
-            BackupOperationResult.Error(e.localizedMessage ?: "Failed to export local backup.")
+            BackupOperationResult.Error(
+                e.localizedMessage ?: TranslationManager.getString(context, R.string.backup_export_error)
+            )
         }
     }
 
     suspend fun importFromJson(
         rawJson: String,
-        repository: EngineScanRepository
+        repository: EngineScanRepository,
+        context: Context? = null
     ): BackupOperationResult = withContext(Dispatchers.IO) {
         try {
             val root = JSONObject(rawJson)
             if (!root.has("scans") && !root.has("vehicles") && !root.has("maintenanceActivities")) {
-                return@withContext BackupOperationResult.Error("Selected file is not a valid MotorSonar backup.")
+                val msg = context?.let { TranslationManager.getString(it, R.string.backup_invalid_file) }
+                    ?: "Invalid backup file."
+                return@withContext BackupOperationResult.Error(msg)
             }
 
             // Build deduplication keys from existing Room records
@@ -253,7 +261,10 @@ object LocalBackupManager {
             )
         } catch (e: Exception) {
             Log.e(TAG, "Backup import failed", e)
-            BackupOperationResult.Error(e.localizedMessage ?: "Failed to restore backup file.")
+            val msg = e.localizedMessage
+                ?: context?.let { TranslationManager.getString(it, R.string.backup_restore_error) }
+                ?: "Restore failed."
+            BackupOperationResult.Error(msg)
         }
     }
 
@@ -268,10 +279,14 @@ object LocalBackupManager {
             }
         } catch (e: Exception) {
             Log.e(TAG, "Failed opening backup URI", e)
-            return@withContext BackupOperationResult.Error(e.localizedMessage ?: "Could not read selected backup file.")
-        } ?: return@withContext BackupOperationResult.Error("Could not read selected backup file.")
+            return@withContext BackupOperationResult.Error(
+                e.localizedMessage ?: TranslationManager.getString(context, R.string.backup_read_error)
+            )
+        } ?: return@withContext BackupOperationResult.Error(
+            TranslationManager.getString(context, R.string.backup_read_error)
+        )
 
-        importFromJson(rawJson, repository)
+        importFromJson(rawJson, repository, context)
     }
 
     private fun scanDedupKey(vehicleName: String, timestamp: Long, issueName: String): String =

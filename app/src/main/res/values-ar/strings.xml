@@ -18,14 +18,14 @@
     <!-- Check / Engine Listening -->
     <string name="check_hero_cta">استمع للمحرك</string>
     <string name="stop_scan">إيقاف</string>
-    <string name="check_hero_idle_hint">قرّب الهاتف من المحرك واضغط للاستماع</string>
+    <string name="check_hero_idle_hint">قرّب الهاتف من المحرك واضغط</string>
     <string name="check_hero_listening">جارٍ الاستماع… متبقي %1$dث</string>
     <string name="check_photo_action">فحص بالصورة</string>
     <string name="check_mechanic_action">ابحث عن ورشة</string>
     <string name="check_add_details">إضافة تفاصيل</string>
     <string name="check_hide_details">إخفاء التفاصيل</string>
     <string name="check_save_reference_label">حفظ كمرجع</string>
-    <string name="check_save_reference_desc">قارن الفحوصات القادمة بهذا الصوت</string>
+    <string name="check_save_reference_desc">مرجع للفحوصات القادمة</string>
     <string name="due_maintenance_view_planner">عرض</string>
 
     <!-- Live Audio Status & Visualizer -->
@@ -45,7 +45,7 @@
 
     <!-- Optional Scan Context -->
     <string name="diagnostic_context_notes">ملاحظات</string>
-    <string name="scan_context_placeholder">مثال: طقطقة عند الخمول، صفير عند البرد</string>
+    <string name="scan_context_placeholder">طرق، صرير، ملاحظات…</string>
     <string name="tag_cold_start">تشغيل بارد</string>
     <string name="tag_idling">خمول</string>
     <string name="tag_accelerating">تسارع</string>
@@ -59,24 +59,24 @@
     <string name="onboarding_finish">ابدأ</string>
     <string name="onboarding_step1_badge">الأمان</string>
     <string name="onboarding_step1_title">1. أوقف السيارة بأمان</string>
-    <string name="onboarding_step1_desc">ضع القير على P أو N مع فرامل اليد، في مكان مفتوح وجيد التهوية.</string>
+    <string name="onboarding_step1_desc">اركن في مكان مستوٍ ومفتوح.</string>
     <string name="onboarding_step2_badge">المسافة</string>
     <string name="onboarding_step2_title">2. ثبّت الهاتف</string>
-    <string name="onboarding_step2_desc">أبقِ الهاتف على بُعد 30–60 سم من المحرك، بعيداً عن الأجزاء الساخنة والسيور.</string>
+    <string name="onboarding_step2_desc">أبقِ الهاتف على بُعد 30–60 سم.</string>
     <string name="onboarding_step3_badge">الميكروفون</string>
     <string name="onboarding_step3_title">3. وجّه الميكروفون</string>
-    <string name="onboarding_step3_desc">وجّه الميكروفون السفلي نحو كتلة المحرك لتسجيل واضح.</string>
+    <string name="onboarding_step3_desc">وجّه الميكروفون نحو المحرك.</string>
     <string name="onboarding_step4_badge">الهدوء</string>
     <string name="onboarding_step4_title">4. قلّل الضوضاء</string>
-    <string name="onboarding_step4_desc">تجنب الكلام والرياح وحركة المرور الكثيفة أثناء الاستماع.</string>
+    <string name="onboarding_step4_desc">تجنب الرياح والضوضاء.</string>
 
     <!-- Logbook (Scans & Service) -->
     <string name="logbook_scans">الفحوصات</string>
     <string name="logbook_service">الصيانة</string>
     <string name="logbook_no_scans_title">لا توجد فحوصات بعد</string>
-    <string name="logbook_no_scans_desc">أجرِ أول فحص للمحرك لمتابعة حالته مع الوقت.</string>
+    <string name="logbook_no_scans_desc">افحص محركك لتتبع حالته.</string>
     <string name="logbook_no_service_title">لا توجد صيانة مسجلة</string>
-    <string name="logbook_no_service_desc">سجّل تغيير الزيت أو الفحوصات للحصول على تذكيرات بالتاريخ والمسافة.</string>
+    <string name="logbook_no_service_desc">سجّل الصيانة للتنبيهات.</string>
     <string name="logbook_add_service">إضافة صيانة</string>
     <string name="logbook_reference_badge">مرجع</string>
     <string name="logbook_mark_done">تم</string>
@@ -98,7 +98,7 @@
 
     <!-- Scan Comparison -->
     <string name="compare_noise_title">مقارنة الفحوصات</string>
-    <string name="compare_noise_subtitle">اعرض تغيّر الصوت والحالة بين فحصين</string>
+    <string name="compare_noise_subtitle">قارن الصوت والصحة</string>
     <string name="select_scan_1">الفحص الأول (A)</string>
     <string name="select_scan_2">الفحص الثاني (B)</string>
     <string name="comparison_acoustic_delta_header">التغييرات</string>
@@ -125,7 +125,6 @@
     <string name="report_ask_ai_more">مزيد من التفاصيل</string>
     <string name="set_as_baseline_action">تعيين كمرجع</string>
     <string name="baseline_updated_toast">تم تحديث الفحص المرجعي</string>
-    <string name="hourly_labor_rate_label">أجرة الساعة: </string>
     <string name="parts_label_value">القطع: %1$s</string>
     <string name="labor_label_value">العمل: %1$s (%2$.1f س)</string>
     <string name="parts_quality_budget">اقتصادي</string>
@@ -134,7 +133,7 @@
     <string name="export_pdf_report">مشاركة PDF</string>
     <string name="pdf_failed_toast">تعذر إنشاء تقرير PDF.</string>
     <string name="delete_diagnostic_scan">حذف الفحص؟</string>
-    <string name="delete_confirm_desc">سيتم حذف هذا الفحص وتسجيله نهائياً.</string>
+    <string name="delete_confirm_desc">سيحذف الفحص والتسجيل.</string>
 
     <!-- Camera & Photo Check -->
     <string name="align_engine_component">ضع الجزء داخل الإطار</string>
@@ -145,7 +144,7 @@
     <string name="use_inspection_notes">حفظ في الملاحظات</string>
     <string name="toast_visual_note_added">تمت إضافة نتائج الصورة للملاحظات</string>
     <string name="camera_permission_required">إذن الكاميرا</string>
-    <string name="camera_permission_desc">اسمح بالكاميرا لفحص السيور والخراطيم والتسريبات، أو اختر صورة من المعرض.</string>
+    <string name="camera_permission_desc">اسمح بالكاميرا أو اختر صورة.</string>
     <string name="grant_camera_access">السماح بالكاميرا</string>
     <string name="camera_photo_process_error">تعذرت قراءة الصورة. حاول مجدداً.</string>
     <string name="camera_init_error">تعذر تشغيل الكاميرا.</string>
@@ -159,7 +158,7 @@
     <string name="open_in_maps">فتح الخرائط</string>
     <string name="search_on_google_maps">ابحث في خرائط Google</string>
     <string name="locate_mechanics_gps">افتح الورش القريبة في الخرائط</string>
-    <string name="enable_gps_mechanics_hint">اسمح بالموقع لترتيب الورش حسب المسافة.</string>
+    <string name="enable_gps_mechanics_hint">اسمح بالموقع للترتيب حسب القرب.</string>
     <string name="allow_gps">سماح</string>
     <string name="searching_nearby_mechanics">جارٍ البحث عن ورش…</string>
     <string name="source_gemini_maps">خرائط Google</string>
@@ -193,9 +192,9 @@
     <string name="vehicle_scans_count">%1$d فحص</string>
     <string name="edit_vehicle_cd">تعديل</string>
     <string name="delete_vehicle_cd">حذف</string>
-    <string name="configure_vehicle_profile_desc">أدخل بيانات مركبتك لفحوصات وتذكيرات أدق.</string>
+    <string name="configure_vehicle_profile_desc">التفاصيل تحسّن الفحص والتنبيه.</string>
     <string name="vehicle_name_label">اسم المركبة</string>
-    <string name="vehicle_name_placeholder">مثال: Honda Civic, Yamaha MT-07</string>
+    <string name="vehicle_name_placeholder">مثال: سيارتي</string>
     <string name="vehicle_year_label">السنة</string>
     <string name="vehicle_odometer_label">العداد (%1$s)</string>
     <string name="vehicle_category">النوع</string>
@@ -216,13 +215,90 @@
     <string name="settings_maintenance_alerts_title">تنبيهات الصيانة</string>
     <string name="settings_maintenance_alerts_desc">تذكير عند موعد الصيانة</string>
     <string name="settings_local_backup_title">نسخ احتياطي واستعادة</string>
-    <string name="settings_about_backup_hint">احفظ أو استعد مركباتك وفحوصاتك وسجل الصيانة.</string>
+    <string name="settings_about_backup_hint">تصدير أو استعادة البيانات.</string>
     <string name="export_backup_action">تصدير</string>
     <string name="restore_backup_action">استعادة</string>
     <string name="settings_scans_stored_count">%1$d فحص محفوظ</string>
     <string name="settings_clear_action">مسح</string>
     <string name="clear_history_confirm_title">مسح كل السجل؟</string>
-    <string name="clear_history_confirm_desc">حذف %1$d فحص وسجل صيانة؟ ستبقى مركباتك محفوظة.</string>
-    <string name="toast_notifications_off_inapp">الإشعارات متوقفة. تذكيرات التطبيق ما زالت نشطة.</string>
-    <string name="toast_mic_permission_required">إذن الميكروفون مطلوب للاستماع للمحرك.</string>
+    <string name="clear_history_confirm_desc">حذف %1$d فحوصات وسجلات؟ تبقى المركبات.</string>
+    <string name="toast_notifications_off_inapp">الإشعارات مغلقة. التنبيه الداخلي يعمل.</string>
+    <string name="toast_mic_permission_required">اسمح بالميكروفون للاستماع.</string>
+
+    <!-- AI Retry, Status & Localized Alerts -->
+    <string name="retry_analysis_saved_hint">تم حفظ التسجيل. أعد المحاولة عند الاتصال.</string>
+    <string name="status_good">جيد</string>
+    <string name="status_attention">انتباه</string>
+    <string name="status_critical">حرج</string>
+    <string name="edit_service_title">تعديل الخدمة</string>
+    <string name="service_renewed_toast">تم. تمت جدولة الخدمة التالية.</string>
+    <string name="due_overdue_distance">متأخر بمقدار %1$d %2$s</string>
+    <string name="due_overdue_days">متأخر %1$d ي</string>
+    <string name="due_in_distance">مستحق خلال %1$d %2$s</string>
+    <string name="due_today">مستحق اليوم</string>
+    <string name="due_in_days">مستحق خلال %1$d ي</string>
+    <string name="due_soon">مستحق قريبًا</string>
+    <string name="notif_service_overdue_title">خدمة متأخرة: %1$s</string>
+    <string name="notif_service_due_title">تذكير خدمة: %1$s</string>
+    <string name="notif_service_single_body">%1$s (%2$s). اضغط للعرض.</string>
+    <string name="notif_service_multi_body">%1$s و%2$d مستحقة أيضاً.</string>
+
+    <!-- PDF, Backup & Vehicle Types -->
+    <string name="pdf_report_title">تقرير MotorSonar</string>
+    <string name="pdf_report_subtitle">ملخص صوتي وبصري للمحرك</string>
+    <string name="pdf_captured_label">التاريخ: %1$s</string>
+    <string name="pdf_footer_text">MotorSonar · تقرير المحرك</string>
+    <string name="pdf_page_number">صفحة %1$d</string>
+    <string name="pdf_continued_header">%1$s (تابع)</string>
+    <string name="pdf_section_profile">1. المركبة والملاحظات</string>
+    <string name="pdf_label_vehicle">المركبة</string>
+    <string name="pdf_label_tag">الوسم</string>
+    <string name="pdf_label_notes">ملاحظات</string>
+    <string name="pdf_year_suffix">سنة %1$d</string>
+    <string name="pdf_tag_baseline">فحص مرجعي</string>
+    <string name="pdf_tag_standard">فحص قياسي</string>
+    <string name="pdf_no_notes">لا توجد ملاحظات.</string>
+    <string name="pdf_section_summary">2. الملخص</string>
+    <string name="pdf_no_description">لا توجد تفاصيل.</string>
+    <string name="pdf_health_score_label">الصحة</string>
+    <string name="pdf_urgency_cost_line">%1$s · التقدير: %2$s</string>
+    <string name="pdf_section_mechanic">3. ملاحظات الميكانيكي</string>
+    <string name="pdf_label_advisor_phrase">قل للميكانيكي</string>
+    <string name="pdf_label_next_steps">الخطوات التالية</string>
+    <string name="pdf_default_phrase">افحص صوت المحرك.</string>
+    <string name="pdf_default_next_steps">اطلب فحص المحرك لدى مختص.</string>
+    <string name="pdf_section_telemetry">4. بيانات الصوت</string>
+    <string name="pdf_label_engine">الطريقة</string>
+    <string name="pdf_label_metrics">مؤشرات الإشارة</string>
+    <string name="pdf_default_method">تحليل صوتي بالذكاء الاصطناعي</string>
+    <string name="pdf_no_telemetry">لا توجد مؤشرات محفوظة.</string>
+    <string name="pdf_section_ai_insight">5. تحليل الذكاء الاصطناعي</string>
+    <string name="pdf_share_subject">تقرير محرك MotorSonar</string>
+    <string name="pdf_share_body">مرفق تقرير المحرك الخاص بي.</string>
+    <string name="pdf_share_chooser">مشاركة تقرير PDF</string>
+    <string name="backup_open_dest_error">تعذّر فتح ملف الوجهة.</string>
+    <string name="backup_export_error">فشل التصدير.</string>
+    <string name="backup_invalid_file">ملف نسخ احتياطي غير صالح.</string>
+    <string name="backup_restore_error">فشلت الاستعادة.</string>
+    <string name="backup_read_error">تعذّرت قراءة ملف النسخ.</string>
+    <string name="backup_saved_summary">تم حفظ %1$d مركبات، %2$d فحوصات، %3$d خدمات.</string>
+    <string name="backup_restored_summary">تمت استعادة %1$d مركبات، %2$d فحوصات، %3$d خدمات.</string>
+    <string name="backup_restored_with_dups">تمت استعادة %1$d مركبات، %2$d فحوصات، %3$d خدمات (تخطّي %4$d).</string>
+    <string name="camera_capture_error">فشل التقاط الصورة.</string>
+    <string name="logbook_vs_ref">%1$s%2$d%% عن المرجع</string>
+    <string name="hourly_labor_rate_value">أجرة الورشة: $%1$d/س</string>
+    <string name="default_vehicle_name">%1$s الخاص بي</string>
+    <string name="engine_inline_4">4 أسطوانات</string>
+    <string name="engine_v6">V6</string>
+    <string name="engine_v8">V8</string>
+    <string name="engine_turbo_diesel">تيربو ديزل</string>
+    <string name="engine_hybrid">هجين</string>
+    <string name="engine_single_cyl">أسطوانة واحدة</string>
+    <string name="engine_parallel_twin">ثنائي متوازي</string>
+    <string name="engine_v_twin">V-Twin</string>
+    <string name="engine_inline_4_sport">4 أسطوانات رياضي</string>
+    <string name="engine_50cc_2stroke">50cc ثنائي الشوط</string>
+    <string name="engine_125_cvt">125–150cc CVT</string>
+    <string name="engine_maxi_scooter">سكوتر كبير</string>
+    <string name="engine_electric">كهربائي</string>
 </resources>

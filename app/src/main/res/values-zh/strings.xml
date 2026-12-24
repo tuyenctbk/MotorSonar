@@ -18,14 +18,14 @@
     <!-- Check / Engine Listening -->
     <string name="check_hero_cta">听诊发动机</string>
     <string name="stop_scan">停止</string>
-    <string name="check_hero_idle_hint">将手机靠近发动机，点击开始听诊</string>
+    <string name="check_hero_idle_hint">靠近发动机后点击</string>
     <string name="check_hero_listening">正在听诊… 剩余 %1$d秒</string>
     <string name="check_photo_action">拍照检查</string>
     <string name="check_mechanic_action">找维修店</string>
     <string name="check_add_details">添加详情</string>
     <string name="check_hide_details">收起详情</string>
     <string name="check_save_reference_label">保存为基准音</string>
-    <string name="check_save_reference_desc">将后续检测与此声音进行对比</string>
+    <string name="check_save_reference_desc">用作后续检测基准</string>
     <string name="due_maintenance_view_planner">查看</string>
 
     <!-- Live Audio Status & Visualizer -->
@@ -45,7 +45,7 @@
 
     <!-- Optional Scan Context -->
     <string name="diagnostic_context_notes">备注</string>
-    <string name="scan_context_placeholder">例如：怠速异响、冷启动尖叫</string>
+    <string name="scan_context_placeholder">异响、吱嘎声、备注…</string>
     <string name="tag_cold_start">冷启动</string>
     <string name="tag_idling">怠速</string>
     <string name="tag_accelerating">加速</string>
@@ -59,24 +59,24 @@
     <string name="onboarding_finish">开始</string>
     <string name="onboarding_step1_badge">安全</string>
     <string name="onboarding_step1_title">1. 安全停车</string>
-    <string name="onboarding_step1_desc">挂入 P 挡或空挡并拉好手刹，在通风良好的空旷处怠速运行。</string>
+    <string name="onboarding_step1_desc">在空旷平地拉好手刹。</string>
     <string name="onboarding_step2_badge">距离</string>
     <string name="onboarding_step2_title">2. 保持稳定</string>
-    <string name="onboarding_step2_desc">将手机与发动机保持 30–60 厘米距离，远离高温部件和皮带。</string>
+    <string name="onboarding_step2_desc">距发动机 30–60 厘米。</string>
     <string name="onboarding_step3_badge">麦克风</string>
     <string name="onboarding_step3_title">3. 对准麦克风</string>
-    <string name="onboarding_step3_desc">将手机底部麦克风对准发动机缸体，以获取清晰录音。</string>
+    <string name="onboarding_step3_desc">底部麦克风朝向发动机。</string>
     <string name="onboarding_step4_badge">安静</string>
     <string name="onboarding_step4_title">4. 减少噪音</string>
-    <string name="onboarding_step4_desc">采集时请避免交谈、强风和嘈杂车流。</string>
+    <string name="onboarding_step4_desc">避开风声和车流。</string>
 
     <!-- Logbook (Scans & Service) -->
     <string name="logbook_scans">检测记录</string>
     <string name="logbook_service">保养</string>
     <string name="logbook_no_scans_title">暂无检测记录</string>
-    <string name="logbook_no_scans_desc">进行首次发动机检测，持续追踪车况变化。</string>
+    <string name="logbook_no_scans_desc">检测一次即可追踪车况。</string>
     <string name="logbook_no_service_title">暂无保养记录</string>
-    <string name="logbook_no_service_desc">记录换机油或检查，获取按日期和里程的保养提醒。</string>
+    <string name="logbook_no_service_desc">记录保养即可收到提醒。</string>
     <string name="logbook_add_service">添加保养</string>
     <string name="logbook_reference_badge">基准</string>
     <string name="logbook_mark_done">完成</string>
@@ -98,7 +98,7 @@
 
     <!-- Scan Comparison -->
     <string name="compare_noise_title">对比检测</string>
-    <string name="compare_noise_subtitle">查看两次检测之间的声音与健康变化</string>
+    <string name="compare_noise_subtitle">对比声音与车况变化</string>
     <string name="select_scan_1">第一次检测 (A)</string>
     <string name="select_scan_2">第二次检测 (B)</string>
     <string name="comparison_acoustic_delta_header">变化</string>
@@ -125,7 +125,6 @@
     <string name="report_ask_ai_more">更多详情</string>
     <string name="set_as_baseline_action">设为基准</string>
     <string name="baseline_updated_toast">已更新基准检测</string>
-    <string name="hourly_labor_rate_label">工时费: </string>
     <string name="parts_label_value">配件: %1$s</string>
     <string name="labor_label_value">工时: %1$s (%2$.1f 小时)</string>
     <string name="parts_quality_budget">经济型</string>
@@ -134,7 +133,7 @@
     <string name="export_pdf_report">分享 PDF</string>
     <string name="pdf_failed_toast">无法生成 PDF 报告。</string>
     <string name="delete_diagnostic_scan">删除本次检测？</string>
-    <string name="delete_confirm_desc">此操作将永久删除本次检测及其录音。</string>
+    <string name="delete_confirm_desc">将删除该检测和录音。</string>
 
     <!-- Camera & Photo Check -->
     <string name="align_engine_component">对准发动机部件</string>
@@ -145,7 +144,7 @@
     <string name="use_inspection_notes">保存到备注</string>
     <string name="toast_visual_note_added">照片结果已添加到备注</string>
     <string name="camera_permission_required">相机权限</string>
-    <string name="camera_permission_desc">允许相机以检查皮带、软管和渗漏，或从相册选择照片。</string>
+    <string name="camera_permission_desc">允许相机或从相册选择。</string>
     <string name="grant_camera_access">允许相机</string>
     <string name="camera_photo_process_error">无法读取照片，请重试。</string>
     <string name="camera_init_error">无法启动相机。</string>
@@ -159,7 +158,7 @@
     <string name="open_in_maps">打开地图</string>
     <string name="search_on_google_maps">在 Google 地图搜索</string>
     <string name="locate_mechanics_gps">在地图中查看附近维修店</string>
-    <string name="enable_gps_mechanics_hint">允许定位以按距离排序附近维修店。</string>
+    <string name="enable_gps_mechanics_hint">允许定位以按距离排序。</string>
     <string name="allow_gps">允许</string>
     <string name="searching_nearby_mechanics">正在查找附近维修店…</string>
     <string name="source_gemini_maps">Google 地图</string>
@@ -193,9 +192,9 @@
     <string name="vehicle_scans_count">%1$d 次检测</string>
     <string name="edit_vehicle_cd">编辑</string>
     <string name="delete_vehicle_cd">删除</string>
-    <string name="configure_vehicle_profile_desc">填写车辆信息以获得更准确的检测与保养提醒。</string>
+    <string name="configure_vehicle_profile_desc">完善信息以提升准确度。</string>
     <string name="vehicle_name_label">车辆名称</string>
-    <string name="vehicle_name_placeholder">例如：Honda Civic、Yamaha MT-07</string>
+    <string name="vehicle_name_placeholder">例如：日常用车</string>
     <string name="vehicle_year_label">年份</string>
     <string name="vehicle_odometer_label">里程数 (%1$s)</string>
     <string name="vehicle_category">类型</string>
@@ -216,13 +215,90 @@
     <string name="settings_maintenance_alerts_title">保养提醒</string>
     <string name="settings_maintenance_alerts_desc">保养到期时通知提醒</string>
     <string name="settings_local_backup_title">备份与恢复</string>
-    <string name="settings_about_backup_hint">保存或恢复您的车辆、检测与保养记录。</string>
+    <string name="settings_about_backup_hint">导出或恢复已存数据。</string>
     <string name="export_backup_action">导出</string>
     <string name="restore_backup_action">恢复</string>
     <string name="settings_scans_stored_count">已保存 %1$d 次检测</string>
     <string name="settings_clear_action">清空</string>
     <string name="clear_history_confirm_title">清空全部历史记录？</string>
-    <string name="clear_history_confirm_desc">确定删除 %1$d 条检测和保养记录？您的车辆信息将保留。</string>
-    <string name="toast_notifications_off_inapp">系统通知已关闭，应用内提醒仍有效。</string>
-    <string name="toast_mic_permission_required">需要麦克风权限才能听诊发动机。</string>
+    <string name="clear_history_confirm_desc">删除 %1$d 条记录？车辆会保留。</string>
+    <string name="toast_notifications_off_inapp">通知已关，应用内提醒仍开启。</string>
+    <string name="toast_mic_permission_required">请允许麦克风权限。</string>
+
+    <!-- AI Retry, Status & Localized Alerts -->
+    <string name="retry_analysis_saved_hint">录音已保存，联网后可重试。</string>
+    <string name="status_good">良好</string>
+    <string name="status_attention">注意</string>
+    <string name="status_critical">严重</string>
+    <string name="edit_service_title">编辑保养</string>
+    <string name="service_renewed_toast">已完成，已安排下次保养。</string>
+    <string name="due_overdue_distance">已超期 %1$d %2$s</string>
+    <string name="due_overdue_days">已超期 %1$d 天</string>
+    <string name="due_in_distance">还剩 %1$d %2$s</string>
+    <string name="due_today">今日到期</string>
+    <string name="due_in_days">还剩 %1$d 天</string>
+    <string name="due_soon">即将到期</string>
+    <string name="notif_service_overdue_title">保养已超期：%1$s</string>
+    <string name="notif_service_due_title">保养提醒：%1$s</string>
+    <string name="notif_service_single_body">%1$s（%2$s），点按查看。</string>
+    <string name="notif_service_multi_body">%1$s 及另外 %2$d 项到期。</string>
+
+    <!-- PDF, Backup & Vehicle Types -->
+    <string name="pdf_report_title">MotorSonar 报告</string>
+    <string name="pdf_report_subtitle">声学与视觉发动机摘要</string>
+    <string name="pdf_captured_label">记录：%1$s</string>
+    <string name="pdf_footer_text">MotorSonar · 报告</string>
+    <string name="pdf_page_number">第 %1$d 页</string>
+    <string name="pdf_continued_header">%1$s（续）</string>
+    <string name="pdf_section_profile">1. 车辆与备注</string>
+    <string name="pdf_label_vehicle">车辆</string>
+    <string name="pdf_label_tag">标签</string>
+    <string name="pdf_label_notes">备注</string>
+    <string name="pdf_year_suffix">%1$d 年款</string>
+    <string name="pdf_tag_baseline">参考基准</string>
+    <string name="pdf_tag_standard">常规检测</string>
+    <string name="pdf_no_notes">无备注。</string>
+    <string name="pdf_section_summary">2. 摘要</string>
+    <string name="pdf_no_description">暂无详情。</string>
+    <string name="pdf_health_score_label">健康度</string>
+    <string name="pdf_urgency_cost_line">%1$s · 估价：%2$s</string>
+    <string name="pdf_section_mechanic">3. 技师参考</string>
+    <string name="pdf_label_advisor_phrase">可向技师说明</string>
+    <string name="pdf_label_next_steps">后续建议</string>
+    <string name="pdf_default_phrase">检查发动机异响。</string>
+    <string name="pdf_default_next_steps">请交由技师检查。</string>
+    <string name="pdf_section_telemetry">4. 音频数据</string>
+    <string name="pdf_label_engine">方法</string>
+    <string name="pdf_label_metrics">实测信号</string>
+    <string name="pdf_default_method">AI 音频分析</string>
+    <string name="pdf_no_telemetry">暂无音频指标。</string>
+    <string name="pdf_section_ai_insight">5. AI 解读</string>
+    <string name="pdf_share_subject">MotorSonar 发动机报告</string>
+    <string name="pdf_share_body">随附我的发动机检测报告。</string>
+    <string name="pdf_share_chooser">分享 PDF</string>
+    <string name="backup_open_dest_error">无法打开目标文件。</string>
+    <string name="backup_export_error">导出失败。</string>
+    <string name="backup_invalid_file">无效的备份文件。</string>
+    <string name="backup_restore_error">恢复失败。</string>
+    <string name="backup_read_error">无法读取备份文件。</string>
+    <string name="backup_saved_summary">已保存：%1$d 辆车、%2$d 次检测、%3$d 项保养。</string>
+    <string name="backup_restored_summary">已恢复：%1$d 辆车、%2$d 次检测、%3$d 项保养。</string>
+    <string name="backup_restored_with_dups">已恢复：%1$d 辆车、%2$d 次检测、%3$d 项保养（跳过 %4$d 项）。</string>
+    <string name="camera_capture_error">拍照失败。</string>
+    <string name="logbook_vs_ref">较基准 %1$s%2$d%%</string>
+    <string name="hourly_labor_rate_value">工时：$%1$d/时</string>
+    <string name="default_vehicle_name">我的%1$s</string>
+    <string name="engine_inline_4">直列四缸</string>
+    <string name="engine_v6">V6</string>
+    <string name="engine_v8">V8</string>
+    <string name="engine_turbo_diesel">涡轮柴油</string>
+    <string name="engine_hybrid">混动</string>
+    <string name="engine_single_cyl">单缸</string>
+    <string name="engine_parallel_twin">并列双缸</string>
+    <string name="engine_v_twin">V型双缸</string>
+    <string name="engine_inline_4_sport">直四跑车</string>
+    <string name="engine_50cc_2stroke">50cc 两冲程</string>
+    <string name="engine_125_cvt">125–150cc CVT</string>
+    <string name="engine_maxi_scooter">大踏板</string>
+    <string name="engine_electric">电动</string>
 </resources>

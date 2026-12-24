@@ -18,14 +18,14 @@
     <!-- Check / Engine Listening -->
     <string name="check_hero_cta">Послухати двигун</string>
     <string name="stop_scan">Стоп</string>
-    <string name="check_hero_idle_hint">Піднесіть телефон до двигуна й натисніть для запису</string>
+    <string name="check_hero_idle_hint">Піднесіть до мотора і натисніть</string>
     <string name="check_hero_listening">Запис… залишилось %1$d с</string>
     <string name="check_photo_action">Фотоогляд</string>
     <string name="check_mechanic_action">Знайти СТО</string>
     <string name="check_add_details">Додати деталі</string>
     <string name="check_hide_details">Сховати деталі</string>
     <string name="check_save_reference_label">Зберегти як еталон</string>
-    <string name="check_save_reference_desc">Порівнюйте майбутні перевірки з цим звуком</string>
+    <string name="check_save_reference_desc">Еталон для майбутніх перевірок</string>
     <string name="due_maintenance_view_planner">Переглянути</string>
 
     <!-- Live Audio Status & Visualizer -->
@@ -45,7 +45,7 @@
 
     <!-- Optional Scan Context -->
     <string name="diagnostic_context_notes">Нотатки</string>
-    <string name="scan_context_placeholder">напр., стукіт на холостих, свист на холодну</string>
+    <string name="scan_context_placeholder">Стукіт, писк, нотатки…</string>
     <string name="tag_cold_start">Холодний пуск</string>
     <string name="tag_idling">Холостий хід</string>
     <string name="tag_accelerating">Розгін</string>
@@ -59,24 +59,24 @@
     <string name="onboarding_finish">Почати</string>
     <string name="onboarding_step1_badge">БЕЗПЕКА</string>
     <string name="onboarding_step1_title">1. Припаркуйтесь безпечно</string>
-    <string name="onboarding_step1_desc">Увімкніть P або нейтраль та ручник. Заводьте двигун на відкритому повітрі.</string>
+    <string name="onboarding_step1_desc">Паркуйтесь рівно просто неба.</string>
     <string name="onboarding_step2_badge">ВІДСТАНЬ</string>
     <string name="onboarding_step2_title">2. Тримайте рівно</string>
-    <string name="onboarding_step2_desc">Тримайте телефон за 30–60 см від двигуна. Уникайте гарячих деталей і ременів.</string>
+    <string name="onboarding_step2_desc">Тримайте за 30–60 см від мотора.</string>
     <string name="onboarding_step3_badge">МІКРОФОН</string>
     <string name="onboarding_step3_title">3. Направте мікрофон</string>
-    <string name="onboarding_step3_desc">Спрямуйте нижній мікрофон до блоку двигуна для чіткого запису.</string>
+    <string name="onboarding_step3_desc">Спрямуйте мікрофон на мотор.</string>
     <string name="onboarding_step4_badge">ТИША</string>
     <string name="onboarding_step4_title">4. Зменште шум</string>
-    <string name="onboarding_step4_desc">Уникайте розмов, вітру та гучного трафіку під час запису.</string>
+    <string name="onboarding_step4_desc">Уникайте вітру та шуму.</string>
 
     <!-- Logbook (Scans & Service) -->
     <string name="logbook_scans">Перевірки</string>
     <string name="logbook_service">ТО і сервіс</string>
     <string name="logbook_no_scans_title">Перевірок ще немає</string>
-    <string name="logbook_no_scans_desc">Зробіть першу перевірку, щоб стежити за станом двигуна.</string>
+    <string name="logbook_no_scans_desc">Зробіть тест для історії.</string>
     <string name="logbook_no_service_title">Записів ТО немає</string>
-    <string name="logbook_no_service_desc">Додавайте заміну масла чи огляди для нагадувань за датою й пробігом.</string>
+    <string name="logbook_no_service_desc">Додайте сервіс для нагадувань.</string>
     <string name="logbook_add_service">Додати ТО</string>
     <string name="logbook_reference_badge">Еталон</string>
     <string name="logbook_mark_done">Готово</string>
@@ -98,7 +98,7 @@
 
     <!-- Scan Comparison -->
     <string name="compare_noise_title">Порівняння перевірок</string>
-    <string name="compare_noise_subtitle">Зміни звуку та стану між двома перевірками</string>
+    <string name="compare_noise_subtitle">Порівняйте звук і стан</string>
     <string name="select_scan_1">Перша перевірка (A)</string>
     <string name="select_scan_2">Друга перевірка (B)</string>
     <string name="comparison_acoustic_delta_header">ЗМІНИ</string>
@@ -125,7 +125,6 @@
     <string name="report_ask_ai_more">Детальніше</string>
     <string name="set_as_baseline_action">Зробити еталоном</string>
     <string name="baseline_updated_toast">Еталонну перевірку оновлено</string>
-    <string name="hourly_labor_rate_label">Нормо-година: </string>
     <string name="parts_label_value">Запчастини: %1$s</string>
     <string name="labor_label_value">Робота: %1$s (%2$.1f год)</string>
     <string name="parts_quality_budget">Бюджет</string>
@@ -134,7 +133,7 @@
     <string name="export_pdf_report">Поділитися PDF</string>
     <string name="pdf_failed_toast">Не вдалося створити PDF-звіт.</string>
     <string name="delete_diagnostic_scan">Видалити перевірку?</string>
-    <string name="delete_confirm_desc">Перевірку та її аудіозапис буде видалено назавжди.</string>
+    <string name="delete_confirm_desc">Видалить перевірку та запис.</string>
 
     <!-- Camera & Photo Check -->
     <string name="align_engine_component">Наведіть на деталь двигуна</string>
@@ -145,7 +144,7 @@
     <string name="use_inspection_notes">У нотатки</string>
     <string name="toast_visual_note_added">Висновки з фото додано до нотаток</string>
     <string name="camera_permission_required">Доступ до камери</string>
-    <string name="camera_permission_desc">Дозвольте камеру для огляду ременів, шлангів і підтікань або виберіть фото з галереї.</string>
+    <string name="camera_permission_desc">Дозвольте камеру або виберіть фото.</string>
     <string name="grant_camera_access">Дозволити камеру</string>
     <string name="camera_photo_process_error">Не вдалося прочитати фото. Спробуйте ще раз.</string>
     <string name="camera_init_error">Не вдалося запустити камеру.</string>
@@ -159,7 +158,7 @@
     <string name="open_in_maps">Карти</string>
     <string name="search_on_google_maps">Шукати в Google Картах</string>
     <string name="locate_mechanics_gps">Відкрити найближчі СТО на карті</string>
-    <string name="enable_gps_mechanics_hint">Дозвольте геолокацію, щоб сортувати СТО за відстанню.</string>
+    <string name="enable_gps_mechanics_hint">Дозвольте геолокацію.</string>
     <string name="allow_gps">Дозволити</string>
     <string name="searching_nearby_mechanics">Пошук автосервісів…</string>
     <string name="source_gemini_maps">Google Карти</string>
@@ -193,9 +192,9 @@
     <string name="vehicle_scans_count">Перевірок: %1$d</string>
     <string name="edit_vehicle_cd">Редагувати</string>
     <string name="delete_vehicle_cd">Видалити</string>
-    <string name="configure_vehicle_profile_desc">Вкажіть дані авто для точніших перевірок і нагадувань.</string>
+    <string name="configure_vehicle_profile_desc">Покращує перевірки й нагадування.</string>
     <string name="vehicle_name_label">Назва</string>
-    <string name="vehicle_name_placeholder">напр., Honda Civic, Yamaha MT-07</string>
+    <string name="vehicle_name_placeholder">напр. Моє авто</string>
     <string name="vehicle_year_label">Рік</string>
     <string name="vehicle_odometer_label">Пробіг (%1$s)</string>
     <string name="vehicle_category">Тип</string>
@@ -216,13 +215,90 @@
     <string name="settings_maintenance_alerts_title">Нагадування ТО</string>
     <string name="settings_maintenance_alerts_desc">Сповіщати про термін обслуговування</string>
     <string name="settings_local_backup_title">Резервна копія</string>
-    <string name="settings_about_backup_hint">Збережіть або відновіть транспорт, перевірки й журнал ТО.</string>
+    <string name="settings_about_backup_hint">Експорт і відновлення даних.</string>
     <string name="export_backup_action">Експорт</string>
     <string name="restore_backup_action">Відновити</string>
     <string name="settings_scans_stored_count">Збережено перевірок: %1$d</string>
     <string name="settings_clear_action">Очистити</string>
     <string name="clear_history_confirm_title">Очистити всю історію?</string>
-    <string name="clear_history_confirm_desc">Видалити %1$d перевірок і записів ТО? Ваші авто залишаться збереженими.</string>
-    <string name="toast_notifications_off_inapp">Сповіщення вимкнено. Нагадування в додатку активні.</string>
-    <string name="toast_mic_permission_required">Для прослуховування двигуна потрібен доступ до мікрофона.</string>
+    <string name="clear_history_confirm_desc">Видалити %1$d записів? Авто залишаться.</string>
+    <string name="toast_notifications_off_inapp">Сповіщення вимк. Підказки увімк.</string>
+    <string name="toast_mic_permission_required">Дозвольте мікрофон.</string>
+
+    <!-- AI Retry, Status & Localized Alerts -->
+    <string name="retry_analysis_saved_hint">Запис збережено. Повторіть онлайн.</string>
+    <string name="status_good">Добре</string>
+    <string name="status_attention">Увага</string>
+    <string name="status_critical">Критично</string>
+    <string name="edit_service_title">Змінити сервіс</string>
+    <string name="service_renewed_toast">Готово. Наступний сервіс заплановано.</string>
+    <string name="due_overdue_distance">Прострочено на %1$d %2$s</string>
+    <string name="due_overdue_days">Прострочено на %1$d дн.</string>
+    <string name="due_in_distance">Через %1$d %2$s</string>
+    <string name="due_today">Термін сьогодні</string>
+    <string name="due_in_days">Через %1$d дн.</string>
+    <string name="due_soon">Незабаром</string>
+    <string name="notif_service_overdue_title">Сервіс прострочено: %1$s</string>
+    <string name="notif_service_due_title">Нагадування: %1$s</string>
+    <string name="notif_service_single_body">%1$s (%2$s). Торкніться для перегляду.</string>
+    <string name="notif_service_multi_body">%1$s та ще %2$d потребують уваги.</string>
+
+    <!-- PDF, Backup & Vehicle Types -->
+    <string name="pdf_report_title">Звіт MotorSonar</string>
+    <string name="pdf_report_subtitle">Аудіо- та візуальний огляд</string>
+    <string name="pdf_captured_label">Дата: %1$s</string>
+    <string name="pdf_footer_text">MotorSonar · Звіт</string>
+    <string name="pdf_page_number">Стор. %1$d</string>
+    <string name="pdf_continued_header">%1$s (прод.)</string>
+    <string name="pdf_section_profile">1. АВТО ТА НОТАТКИ</string>
+    <string name="pdf_label_vehicle">Авто</string>
+    <string name="pdf_label_tag">Тег</string>
+    <string name="pdf_label_notes">Нотатки</string>
+    <string name="pdf_year_suffix">%1$d р.</string>
+    <string name="pdf_tag_baseline">Еталон</string>
+    <string name="pdf_tag_standard">Звичайна перевірка</string>
+    <string name="pdf_no_notes">Нотаток немає.</string>
+    <string name="pdf_section_summary">2. ПІДСУМОК</string>
+    <string name="pdf_no_description">Немає деталей.</string>
+    <string name="pdf_health_score_label">СТАН</string>
+    <string name="pdf_urgency_cost_line">%1$s · Оцінка: %2$s</string>
+    <string name="pdf_section_mechanic">3. ДЛЯ МЕХАНІКА</string>
+    <string name="pdf_label_advisor_phrase">Що сказати</string>
+    <string name="pdf_label_next_steps">Далі</string>
+    <string name="pdf_default_phrase">Перевірити шум двигуна.</string>
+    <string name="pdf_default_next_steps">Зверніться до механіка.</string>
+    <string name="pdf_section_telemetry">4. АУДІОДАНІ</string>
+    <string name="pdf_label_engine">Метод</string>
+    <string name="pdf_label_metrics">Замір сигналу</string>
+    <string name="pdf_default_method">ШІ-аналіз звуку</string>
+    <string name="pdf_no_telemetry">Немає замірів звуку.</string>
+    <string name="pdf_section_ai_insight">5. ПОРАДА ШІ</string>
+    <string name="pdf_share_subject">Звіт MotorSonar</string>
+    <string name="pdf_share_body">Додаю звіт по двигуну.</string>
+    <string name="pdf_share_chooser">Поділитися PDF</string>
+    <string name="backup_open_dest_error">Не вдалося відкрити файл.</string>
+    <string name="backup_export_error">Помилка експорту.</string>
+    <string name="backup_invalid_file">Недійсна резервна копія.</string>
+    <string name="backup_restore_error">Помилка відновлення.</string>
+    <string name="backup_read_error">Не вдалося прочитати файл.</string>
+    <string name="backup_saved_summary">Збережено: %1$d авто, %2$d тестів, %3$d сервісів.</string>
+    <string name="backup_restored_summary">Відновлено: %1$d авто, %2$d тестів, %3$d сервісів.</string>
+    <string name="backup_restored_with_dups">Відновлено: %1$d авто, %2$d тестів, %3$d сервісів (проп. %4$d).</string>
+    <string name="camera_capture_error">Помилка фото.</string>
+    <string name="logbook_vs_ref">%1$s%2$d%% до еталону</string>
+    <string name="hourly_labor_rate_value">Ставка: $%1$d/год</string>
+    <string name="default_vehicle_name">Мій %1$s</string>
+    <string name="engine_inline_4">Рядний 4-цил.</string>
+    <string name="engine_v6">V6</string>
+    <string name="engine_v8">V8</string>
+    <string name="engine_turbo_diesel">Турбодизель</string>
+    <string name="engine_hybrid">Гібрид</string>
+    <string name="engine_single_cyl">1-циліндр.</string>
+    <string name="engine_parallel_twin">Рядний 2-цил.</string>
+    <string name="engine_v_twin">V-Twin</string>
+    <string name="engine_inline_4_sport">Рядний 4 спорт</string>
+    <string name="engine_50cc_2stroke">50cc 2-такт.</string>
+    <string name="engine_125_cvt">125–150cc CVT</string>
+    <string name="engine_maxi_scooter">Максі-скутер</string>
+    <string name="engine_electric">Електро</string>
 </resources>

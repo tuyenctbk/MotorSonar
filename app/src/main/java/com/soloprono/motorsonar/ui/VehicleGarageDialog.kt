@@ -68,6 +68,27 @@ fun VehicleGarageDialog(
         isFormVisible = true
     }
 
+    val categoryLabels = mapOf(
+        "Car" to appString(R.string.car),
+        "Motorcycle" to appString(R.string.motorcycle),
+        "Scooter" to appString(R.string.scooter)
+    )
+    val subTypeLabels = mapOf(
+        "Inline-4 Cylinder" to appString(R.string.engine_inline_4),
+        "V6 Engine" to appString(R.string.engine_v6),
+        "V8 Engine" to appString(R.string.engine_v8),
+        "Turbo Diesel" to appString(R.string.engine_turbo_diesel),
+        "Hybrid" to appString(R.string.engine_hybrid),
+        "Single-Cylinder" to appString(R.string.engine_single_cyl),
+        "Parallel-Twin" to appString(R.string.engine_parallel_twin),
+        "V-Twin" to appString(R.string.engine_v_twin),
+        "Inline-4 Sport" to appString(R.string.engine_inline_4_sport),
+        "50cc 2-Stroke" to appString(R.string.engine_50cc_2stroke),
+        "125cc-150cc CVT" to appString(R.string.engine_125_cvt),
+        "Maxi Scooter" to appString(R.string.engine_maxi_scooter),
+        "Electric" to appString(R.string.engine_electric)
+    )
+
     val subTypeOptions = remember(selectedCategory) {
         when (selectedCategory) {
             "Car" -> listOf("Inline-4 Cylinder", "V6 Engine", "V8 Engine", "Turbo Diesel", "Hybrid")
@@ -187,7 +208,7 @@ fun VehicleGarageDialog(
                                         }
                                     }
                                     Text(
-                                        text = vehicle.vehicleType,
+                                        text = localizedVehicleType(vehicle.vehicleType),
                                         fontSize = 11.sp,
                                         color = if (isSelected) {
                                             MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f)
@@ -352,7 +373,7 @@ fun VehicleGarageDialog(
                     Spacer(modifier = Modifier.height(14.dp))
 
                     Text(
-                        text = appString(R.string.vehicle_profile_suffix, selectedCategory),
+                        text = appString(R.string.vehicle_profile_suffix, categoryLabels[selectedCategory] ?: selectedCategory),
                         fontSize = 12.sp,
                         fontWeight = FontWeight.Bold,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
@@ -375,7 +396,7 @@ fun VehicleGarageDialog(
                             )
                             Spacer(modifier = Modifier.width(8.dp))
                             Text(
-                                text = sub,
+                                text = subTypeLabels[sub] ?: sub,
                                 fontSize = 13.sp,
                                 color = MaterialTheme.colorScheme.onSurface
                             )
@@ -386,6 +407,10 @@ fun VehicleGarageDialog(
         },
         confirmButton = {
             if (isFormVisible) {
+                val defaultName = appString(
+                    R.string.default_vehicle_name,
+                    categoryLabels[selectedCategory] ?: selectedCategory
+                )
                 Button(
                     onClick = {
                         val fullType = "$selectedCategory: $selectedSubType"
@@ -395,14 +420,14 @@ fun VehicleGarageDialog(
                         if (targetId != null) {
                             viewModel.updateVehicleProfile(
                                 vehicleId = targetId,
-                                newName = name.ifBlank { "My $selectedCategory" },
+                                newName = name.ifBlank { defaultName },
                                 newType = fullType,
                                 newYear = parsedYear,
                                 newOdometer = parsedOdo
                             )
                         } else {
                             viewModel.addAndSelectVehicle(
-                                name = name.ifBlank { "My $selectedCategory" },
+                                name = name.ifBlank { defaultName },
                                 type = fullType,
                                 year = parsedYear,
                                 odometer = parsedOdo
@@ -436,4 +461,34 @@ fun VehicleGarageDialog(
             }
         }
     )
+}
+
+@Composable
+internal fun localizedVehicleType(raw: String): String {
+    val parts = raw.split(":", limit = 2)
+    val cat = parts.getOrNull(0)?.trim().orEmpty()
+    val sub = parts.getOrNull(1)?.trim().orEmpty()
+    val catLbl = when (cat) {
+        "Car" -> appString(R.string.car)
+        "Motorcycle" -> appString(R.string.motorcycle)
+        "Scooter" -> appString(R.string.scooter)
+        else -> cat
+    }
+    val subLbl = when (sub) {
+        "Inline-4 Cylinder" -> appString(R.string.engine_inline_4)
+        "V6 Engine" -> appString(R.string.engine_v6)
+        "V8 Engine" -> appString(R.string.engine_v8)
+        "Turbo Diesel" -> appString(R.string.engine_turbo_diesel)
+        "Hybrid" -> appString(R.string.engine_hybrid)
+        "Single-Cylinder" -> appString(R.string.engine_single_cyl)
+        "Parallel-Twin" -> appString(R.string.engine_parallel_twin)
+        "V-Twin" -> appString(R.string.engine_v_twin)
+        "Inline-4 Sport" -> appString(R.string.engine_inline_4_sport)
+        "50cc 2-Stroke" -> appString(R.string.engine_50cc_2stroke)
+        "125cc-150cc CVT" -> appString(R.string.engine_125_cvt)
+        "Maxi Scooter" -> appString(R.string.engine_maxi_scooter)
+        "Electric" -> appString(R.string.engine_electric)
+        else -> sub
+    }
+    return if (subLbl.isNotBlank()) "$catLbl · $subLbl" else catLbl
 }

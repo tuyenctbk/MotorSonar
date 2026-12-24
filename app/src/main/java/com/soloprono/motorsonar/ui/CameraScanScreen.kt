@@ -55,6 +55,7 @@ import com.soloprono.motorsonar.R
 import com.soloprono.motorsonar.data.CameraInspectionResult
 import com.soloprono.motorsonar.data.GeminiDiagnosticManager
 import com.soloprono.motorsonar.data.GeminiResult
+import com.soloprono.motorsonar.data.TranslationManager
 import com.soloprono.motorsonar.ui.theme.AlertRed
 import com.soloprono.motorsonar.ui.theme.SafeGreen
 import com.soloprono.motorsonar.ui.theme.WarnYellow
@@ -117,7 +118,8 @@ fun CameraScanScreen(
                 context = context,
                 jpegBytes = jpegBytes,
                 vehicleName = vehicleName,
-                vehicleType = vehicleType
+                vehicleType = vehicleType,
+                languageCode = TranslationManager.selectedLanguage.value
             )) {
                 is GeminiResult.Success -> inspectionResult = result.data
                 is GeminiResult.Error -> inspectionError = result.userFriendlyMessage
@@ -345,7 +347,8 @@ fun CameraScanScreen(
 
                                     override fun onError(exception: ImageCaptureException) {
                                         Log.e("CameraScanScreen", "Photo capture failed", exception)
-                                        inspectionError = exception.localizedMessage ?: "Failed to capture photo."
+                                        inspectionError = exception.localizedMessage
+                                            ?: TranslationManager.getString(context, R.string.camera_capture_error)
                                         isAnalyzing = false
                                     }
                                 }
@@ -538,8 +541,13 @@ private fun InspectionResultCard(
                         modifier = Modifier.size(14.dp)
                     )
                     Spacer(modifier = Modifier.width(4.dp))
+                    val localizedStatus = when (result.conditionStatus) {
+                        "GOOD" -> appString(R.string.status_good)
+                        "CRITICAL" -> appString(R.string.status_critical)
+                        else -> appString(R.string.status_attention)
+                    }
                     Text(
-                        text = result.conditionStatus,
+                        text = localizedStatus,
                         color = statusColor,
                         fontSize = 11.sp,
                         fontWeight = FontWeight.Bold

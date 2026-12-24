@@ -3,7 +3,7 @@
     <string name="app_name">MotorSonar</string>
 
     <!-- Navigation -->
-    <string name="tab_check">Check</string>
+    <string name="tab_check">Test</string>
     <string name="tab_logbook">Logboek</string>
     <string name="tab_settings">Instellingen</string>
 
@@ -17,15 +17,15 @@
 
     <!-- Check / Engine Listening -->
     <string name="check_hero_cta">Luister naar motor</string>
-    <string name="stop_scan">Stop</string>
-    <string name="check_hero_idle_hint">Houd je telefoon bij de motor en tik om te luisteren</string>
+    <string name="stop_scan">Stoppen</string>
+    <string name="check_hero_idle_hint">Houd bij motor en tik</string>
     <string name="check_hero_listening">Luisteren… nog %1$ds</string>
     <string name="check_photo_action">Fotocheck</string>
     <string name="check_mechanic_action">Zoek garage</string>
     <string name="check_add_details">Details toevoegen</string>
     <string name="check_hide_details">Details verbergen</string>
     <string name="check_save_reference_label">Opslaan als referentie</string>
-    <string name="check_save_reference_desc">Vergelijk toekomstige checks met dit geluid</string>
+    <string name="check_save_reference_desc">Basis voor volgende scans</string>
     <string name="due_maintenance_view_planner">Bekijk</string>
 
     <!-- Live Audio Status & Visualizer -->
@@ -45,7 +45,7 @@
 
     <!-- Optional Scan Context -->
     <string name="diagnostic_context_notes">Notities</string>
-    <string name="scan_context_placeholder">bijv. ratel bij stationair, piepen bij koude start</string>
+    <string name="scan_context_placeholder">Ratel, piep, notities…</string>
     <string name="tag_cold_start">Koude start</string>
     <string name="tag_idling">Stationair</string>
     <string name="tag_accelerating">Optrekken</string>
@@ -56,29 +56,29 @@
     <string name="onboarding_skip_guide">Overslaan</string>
     <string name="onboarding_back">Terug</string>
     <string name="onboarding_next_step">Volgende</string>
-    <string name="onboarding_finish">Start</string>
+    <string name="onboarding_finish">Beginnen</string>
     <string name="onboarding_step1_badge">VEILIGHEID</string>
     <string name="onboarding_step1_title">1. Parkeer veilig</string>
-    <string name="onboarding_step1_desc">Zet in P of vrij met de handrem erop. Laat draaien in een open, geventileerde ruimte.</string>
+    <string name="onboarding_step1_desc">Parkeer vlak in de buitenlucht.</string>
     <string name="onboarding_step2_badge">AFSTAND</string>
     <string name="onboarding_step2_title">2. Houd stil</string>
-    <string name="onboarding_step2_desc">Houd de telefoon 30–60 cm van de motor. Blijf uit de buurt van hete delen en riemen.</string>
+    <string name="onboarding_step2_desc">Houd 30–60 cm van de motor.</string>
     <string name="onboarding_step3_badge">MICROFOON</string>
     <string name="onboarding_step3_title">3. Richt microfoon</string>
-    <string name="onboarding_step3_desc">Richt de onderste microfoon naar het motorblok voor een heldere opname.</string>
+    <string name="onboarding_step3_desc">Richt microfoon op de motor.</string>
     <string name="onboarding_step4_badge">STILTE</string>
     <string name="onboarding_step4_title">4. Beperk geluid</string>
-    <string name="onboarding_step4_desc">Vermijd praten, wind en druk verkeer tijdens het luisteren.</string>
+    <string name="onboarding_step4_desc">Vermijd wind en verkeer.</string>
 
     <!-- Logbook (Scans & Service) -->
     <string name="logbook_scans">Checks</string>
     <string name="logbook_service">Onderhoud</string>
     <string name="logbook_no_scans_title">Nog geen checks</string>
-    <string name="logbook_no_scans_desc">Doe je eerste motorcheck om de conditie bij te houden.</string>
+    <string name="logbook_no_scans_desc">Start een scan om te volgen.</string>
     <string name="logbook_no_service_title">Geen onderhoud gelogd</string>
-    <string name="logbook_no_service_desc">Log oliewissels of controles voor datum- en kilometerherinneringen.</string>
+    <string name="logbook_no_service_desc">Log onderhoud voor meldingen.</string>
     <string name="logbook_add_service">Onderhoud toevoegen</string>
-    <string name="logbook_reference_badge">Ref</string>
+    <string name="logbook_reference_badge">Basis</string>
     <string name="logbook_mark_done">Klaar</string>
     <string name="logbook_upcoming_header">Gepland &amp; Vervallen</string>
     <string name="logbook_completed_header">Voltooid</string>
@@ -98,7 +98,7 @@
 
     <!-- Scan Comparison -->
     <string name="compare_noise_title">Checks vergelijken</string>
-    <string name="compare_noise_subtitle">Bekijk geluid- en conditieverschillen tussen twee checks</string>
+    <string name="compare_noise_subtitle">Vergelijk geluid en staat</string>
     <string name="select_scan_1">Eerste check (A)</string>
     <string name="select_scan_2">Tweede check (B)</string>
     <string name="comparison_acoustic_delta_header">VERSCHILLEN</string>
@@ -125,16 +125,15 @@
     <string name="report_ask_ai_more">Meer details</string>
     <string name="set_as_baseline_action">Als referentie instellen</string>
     <string name="baseline_updated_toast">Referentiecheck bijgewerkt</string>
-    <string name="hourly_labor_rate_label">Uurtarief: </string>
     <string name="parts_label_value">Onderdelen: %1$s</string>
     <string name="labor_label_value">Arbeid: %1$s (%2$.1f u)</string>
-    <string name="parts_quality_budget">Budget</string>
+    <string name="parts_quality_budget">Voordelig</string>
     <string name="parts_quality_standard">Standaard</string>
     <string name="parts_quality_oem">OEM</string>
     <string name="export_pdf_report">PDF delen</string>
     <string name="pdf_failed_toast">PDF-rapport kon niet worden gemaakt.</string>
     <string name="delete_diagnostic_scan">Check verwijderen?</string>
-    <string name="delete_confirm_desc">Dit verwijdert deze check en de opname permanent.</string>
+    <string name="delete_confirm_desc">Verwijdert scan en opname.</string>
 
     <!-- Camera & Photo Check -->
     <string name="align_engine_component">Richt op motoronderdeel</string>
@@ -145,7 +144,7 @@
     <string name="use_inspection_notes">In notities opslaan</string>
     <string name="toast_visual_note_added">Fotobevindingen toegevoegd aan notities</string>
     <string name="camera_permission_required">Cameratoegang</string>
-    <string name="camera_permission_desc">Geef cameratoegang om riemen, slangen en lekken te bekijken, of kies een foto uit je galerij.</string>
+    <string name="camera_permission_desc">Sta camera toe of kies foto.</string>
     <string name="grant_camera_access">Camera toestaan</string>
     <string name="camera_photo_process_error">Foto kon niet worden gelezen. Probeer opnieuw.</string>
     <string name="camera_init_error">Camera kon niet starten.</string>
@@ -159,7 +158,7 @@
     <string name="open_in_maps">Open Kaarten</string>
     <string name="search_on_google_maps">Zoek op Google Maps</string>
     <string name="locate_mechanics_gps">Open garages in de buurt in Maps</string>
-    <string name="enable_gps_mechanics_hint">Sta locatie toe om garages op afstand te sorteren.</string>
+    <string name="enable_gps_mechanics_hint">Sta locatie toe voor afstand.</string>
     <string name="allow_gps">Toestaan</string>
     <string name="searching_nearby_mechanics">Garages zoeken…</string>
     <string name="source_gemini_maps">Google Maps</string>
@@ -172,7 +171,7 @@
     <string name="filter_open_now">Nu open</string>
     <string name="filter_4_5_star">4.5+ ★</string>
     <string name="filter_engine_specialists">Motor</string>
-    <string name="status_open">Open</string>
+    <string name="status_open">Geopend</string>
     <string name="status_closed">Gesloten</string>
     <string name="call">Bellen</string>
     <string name="directions">Route</string>
@@ -193,12 +192,12 @@
     <string name="vehicle_scans_count">%1$d checks</string>
     <string name="edit_vehicle_cd">Bewerken</string>
     <string name="delete_vehicle_cd">Verwijderen</string>
-    <string name="configure_vehicle_profile_desc">Vul voertuiggegevens in voor betere checks en herinneringen.</string>
+    <string name="configure_vehicle_profile_desc">Details verbeteren metingen.</string>
     <string name="vehicle_name_label">Voertuignaam</string>
-    <string name="vehicle_name_placeholder">bijv. Honda Civic, Yamaha MT-07</string>
+    <string name="vehicle_name_placeholder">bijv. Mijn auto</string>
     <string name="vehicle_year_label">Bouwjaar</string>
     <string name="vehicle_odometer_label">Kilometerstand (%1$s)</string>
-    <string name="vehicle_category">Type</string>
+    <string name="vehicle_category">Soort</string>
     <string name="car">Auto</string>
     <string name="motorcycle">Motor</string>
     <string name="scooter">Scooter</string>
@@ -208,7 +207,7 @@
     <string name="settings_title">Instellingen</string>
     <string name="settings_garage_count">%1$d opgeslagen</string>
     <string name="settings_display_theme_section">Thema</string>
-    <string name="theme_system_adaptive">Auto</string>
+    <string name="theme_system_adaptive">Systeem</string>
     <string name="theme_light">Licht</string>
     <string name="theme_dark">Donker</string>
     <string name="settings_language_title">Taal</string>
@@ -216,13 +215,90 @@
     <string name="settings_maintenance_alerts_title">Onderhoudsmeldingen</string>
     <string name="settings_maintenance_alerts_desc">Herinner wanneer onderhoud nodig is</string>
     <string name="settings_local_backup_title">Back-up &amp; herstel</string>
-    <string name="settings_about_backup_hint">Bewaar of herstel je voertuigen, checks en onderhoudslogboek.</string>
+    <string name="settings_about_backup_hint">Gegevens opslaan of laden.</string>
     <string name="export_backup_action">Exporteren</string>
     <string name="restore_backup_action">Herstellen</string>
     <string name="settings_scans_stored_count">%1$d checks opgeslagen</string>
     <string name="settings_clear_action">Wissen</string>
     <string name="clear_history_confirm_title">Alle geschiedenis wissen?</string>
-    <string name="clear_history_confirm_desc">%1$d opgeslagen checks en onderhoudslogboeken verwijderen? Je voertuigen blijven bewaard.</string>
-    <string name="toast_notifications_off_inapp">Meldingen uit. Herinneringen in de app blijven actief.</string>
-    <string name="toast_mic_permission_required">Microfoontoestemming is nodig om naar je motor te luisteren.</string>
+    <string name="clear_history_confirm_desc">%1$d scans &amp; logs wissen? Voertuigen blijven.</string>
+    <string name="toast_notifications_off_inapp">Meldingen uit. In-app actief.</string>
+    <string name="toast_mic_permission_required">Sta microfoon toe.</string>
+
+    <!-- AI Retry, Status & Localized Alerts -->
+    <string name="retry_analysis_saved_hint">Opname opgeslagen. Probeer online opnieuw.</string>
+    <string name="status_good">Goed</string>
+    <string name="status_attention">Aandacht</string>
+    <string name="status_critical">Kritiek</string>
+    <string name="edit_service_title">Onderhoud bewerken</string>
+    <string name="service_renewed_toast">Klaar. Volgend onderhoud gepland.</string>
+    <string name="due_overdue_distance">%1$d %2$s te laat</string>
+    <string name="due_overdue_days">%1$d d te laat</string>
+    <string name="due_in_distance">Over %1$d %2$s</string>
+    <string name="due_today">Vandaag nodig</string>
+    <string name="due_in_days">Over %1$d d</string>
+    <string name="due_soon">Binnenkort nodig</string>
+    <string name="notif_service_overdue_title">Onderhoud te laat: %1$s</string>
+    <string name="notif_service_due_title">Onderhoudsherinnering: %1$s</string>
+    <string name="notif_service_single_body">%1$s (%2$s). Tik om te bekijken.</string>
+    <string name="notif_service_multi_body">%1$s en %2$d meer nodig.</string>
+
+    <!-- PDF, Backup & Vehicle Types -->
+    <string name="pdf_report_title">MotorSonar-rapport</string>
+    <string name="pdf_report_subtitle">Akoestisch &amp; visueel overzicht</string>
+    <string name="pdf_captured_label">Opgenomen: %1$s</string>
+    <string name="pdf_footer_text">MotorSonar · Rapport</string>
+    <string name="pdf_page_number">Pagina %1$d</string>
+    <string name="pdf_continued_header">%1$s (vervolg)</string>
+    <string name="pdf_section_profile">1. VOERTUIG &amp; NOTITIES</string>
+    <string name="pdf_label_vehicle">Voertuig</string>
+    <string name="pdf_label_tag">Label</string>
+    <string name="pdf_label_notes">Notities</string>
+    <string name="pdf_year_suffix">Jaar %1$d</string>
+    <string name="pdf_tag_baseline">Referentiescan</string>
+    <string name="pdf_tag_standard">Standaardscan</string>
+    <string name="pdf_no_notes">Geen notities.</string>
+    <string name="pdf_section_summary">2. OVERZICHT</string>
+    <string name="pdf_no_description">Geen details.</string>
+    <string name="pdf_health_score_label">CONDITIE</string>
+    <string name="pdf_urgency_cost_line">%1$s · Schatting: %2$s</string>
+    <string name="pdf_section_mechanic">3. GARAGE-NOTITIES</string>
+    <string name="pdf_label_advisor_phrase">Zeg tegen monteur</string>
+    <string name="pdf_label_next_steps">Volgende stappen</string>
+    <string name="pdf_default_phrase">Controleer motorgeluid.</string>
+    <string name="pdf_default_next_steps">Laat door monteur nakijken.</string>
+    <string name="pdf_section_telemetry">4. AUDIODATA</string>
+    <string name="pdf_label_engine">Methode</string>
+    <string name="pdf_label_metrics">Gemeten signaal</string>
+    <string name="pdf_default_method">AI-audioanalyse</string>
+    <string name="pdf_no_telemetry">Geen audiodata opgeslagen.</string>
+    <string name="pdf_section_ai_insight">5. AI-INZICHT</string>
+    <string name="pdf_share_subject">MotorSonar-motorrapport</string>
+    <string name="pdf_share_body">Bijgevoegd is mijn motorrapport.</string>
+    <string name="pdf_share_chooser">PDF delen</string>
+    <string name="backup_open_dest_error">Kan doelbestand niet openen.</string>
+    <string name="backup_export_error">Exporteren mislukt.</string>
+    <string name="backup_invalid_file">Ongeldige back-up.</string>
+    <string name="backup_restore_error">Herstellen mislukt.</string>
+    <string name="backup_read_error">Kan back-up niet lezen.</string>
+    <string name="backup_saved_summary">Opgeslagen: %1$d voertuigen, %2$d scans, %3$d taken.</string>
+    <string name="backup_restored_summary">Hersteld: %1$d voertuigen, %2$d scans, %3$d taken.</string>
+    <string name="backup_restored_with_dups">Hersteld: %1$d voertuigen, %2$d scans, %3$d taken (%4$d overgeslagen).</string>
+    <string name="camera_capture_error">Foto maken mislukt.</string>
+    <string name="logbook_vs_ref">%1$s%2$d%% t.o.v. basis</string>
+    <string name="hourly_labor_rate_value">Uurtarief: $%1$d/u</string>
+    <string name="default_vehicle_name">Mijn %1$s</string>
+    <string name="engine_inline_4">4-in-lijn</string>
+    <string name="engine_v6">V6</string>
+    <string name="engine_v8">V8</string>
+    <string name="engine_turbo_diesel">Turbodiesel</string>
+    <string name="engine_hybrid">Hybride</string>
+    <string name="engine_single_cyl">Eencilinder</string>
+    <string name="engine_parallel_twin">Paralleltwin</string>
+    <string name="engine_v_twin">V-Twin</string>
+    <string name="engine_inline_4_sport">4-in-lijn sport</string>
+    <string name="engine_50cc_2stroke">50cc 2-takt</string>
+    <string name="engine_125_cvt">125–150cc CVT</string>
+    <string name="engine_maxi_scooter">Maxiscooter</string>
+    <string name="engine_electric">Elektrisch</string>
 </resources>

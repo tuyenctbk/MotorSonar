@@ -93,8 +93,13 @@ fun DashboardScreen(viewModel: EngineSoundViewModel) {
     val notificationsEnabled by viewModel.notificationsEnabled.collectAsStateWithLifecycle()
 
     LaunchedEffect(dueMaintenanceItems, notificationsEnabled) {
-        if (dueMaintenanceItems.isNotEmpty() && notificationsEnabled) {
-            viewModel.evaluateMaintenanceNotifications(context, force = false)
+        if (notificationsEnabled) {
+            com.soloprono.motorsonar.util.MaintenanceAlertManager.scheduleDailyCheck(context)
+            if (dueMaintenanceItems.isNotEmpty()) {
+                viewModel.evaluateMaintenanceNotifications(context, force = false)
+            }
+        } else {
+            com.soloprono.motorsonar.util.MaintenanceAlertManager.cancelDailyCheck(context)
         }
     }
 

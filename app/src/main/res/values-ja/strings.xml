@@ -18,14 +18,14 @@
     <!-- Check / Engine Listening -->
     <string name="check_hero_cta">エンジン音を聴く</string>
     <string name="stop_scan">停止</string>
-    <string name="check_hero_idle_hint">スマホをエンジンに近づけてタップ</string>
+    <string name="check_hero_idle_hint">エンジンに近づけてタップ</string>
     <string name="check_hero_listening">録音中… 残り %1$d秒</string>
     <string name="check_photo_action">写真診断</string>
     <string name="check_mechanic_action">整備工場を探す</string>
     <string name="check_add_details">詳細を追加</string>
     <string name="check_hide_details">詳細を隠す</string>
     <string name="check_save_reference_label">基準音として保存</string>
-    <string name="check_save_reference_desc">今後の診断をこの音と比較します</string>
+    <string name="check_save_reference_desc">今後の診断の基準</string>
     <string name="due_maintenance_view_planner">表示</string>
 
     <!-- Live Audio Status & Visualizer -->
@@ -45,7 +45,7 @@
 
     <!-- Optional Scan Context -->
     <string name="diagnostic_context_notes">メモ</string>
-    <string name="scan_context_placeholder">例：アイドリング時のカタカタ音、始動時のキュル音</string>
+    <string name="scan_context_placeholder">異音、きしみ、メモ…</string>
     <string name="tag_cold_start">冷間始動</string>
     <string name="tag_idling">アイドリング</string>
     <string name="tag_accelerating">加速時</string>
@@ -59,24 +59,24 @@
     <string name="onboarding_finish">開始</string>
     <string name="onboarding_step1_badge">安全</string>
     <string name="onboarding_step1_title">1. 安全に停車</string>
-    <string name="onboarding_step1_desc">パーキングブレーキをかけ、換気の良い屋外でアイドリングしてください。</string>
+    <string name="onboarding_step1_desc">屋外の平らな場所に駐車。</string>
     <string name="onboarding_step2_badge">距離</string>
     <string name="onboarding_step2_title">2. 安定して保持</string>
-    <string name="onboarding_step2_desc">エンジンから30〜60 cm離して保持。高温部やベルトに触れないよう注意。</string>
+    <string name="onboarding_step2_desc">エンジンから30〜60cm離す。</string>
     <string name="onboarding_step3_badge">マイク向き</string>
     <string name="onboarding_step3_title">3. マイクを向ける</string>
-    <string name="onboarding_step3_desc">クリアに録音するため、端末下部のマイクをエンジンに向けてください。</string>
+    <string name="onboarding_step3_desc">下部マイクをエンジンへ。</string>
     <string name="onboarding_step4_badge">静音</string>
     <string name="onboarding_step4_title">4. 周囲の騒音を減らす</string>
-    <string name="onboarding_step4_desc">録音中は会話、強風、交通騒音を避けてください。</string>
+    <string name="onboarding_step4_desc">風や騒音を避ける。</string>
 
     <!-- Logbook (Scans & Service) -->
     <string name="logbook_scans">診断履歴</string>
     <string name="logbook_service">整備</string>
     <string name="logbook_no_scans_title">診断履歴はまだありません</string>
-    <string name="logbook_no_scans_desc">最初のエンジン診断を実行して状態の変化を記録しましょう。</string>
+    <string name="logbook_no_scans_desc">診断して状態を記録。</string>
     <string name="logbook_no_service_title">整備記録はありません</string>
-    <string name="logbook_no_service_desc">オイル交換や点検を登録して日付・距離リマインダーを受け取れます。</string>
+    <string name="logbook_no_service_desc">整備を記録して通知。</string>
     <string name="logbook_add_service">整備を追加</string>
     <string name="logbook_reference_badge">基準</string>
     <string name="logbook_mark_done">完了</string>
@@ -98,7 +98,7 @@
 
     <!-- Scan Comparison -->
     <string name="compare_noise_title">診断を比較</string>
-    <string name="compare_noise_subtitle">2つの診断の音と状態の変化を確認</string>
+    <string name="compare_noise_subtitle">音と状態を比較</string>
     <string name="select_scan_1">1回目の診断 (A)</string>
     <string name="select_scan_2">2回目の診断 (B)</string>
     <string name="comparison_acoustic_delta_header">変化</string>
@@ -125,7 +125,6 @@
     <string name="report_ask_ai_more">詳しい解説</string>
     <string name="set_as_baseline_action">基準に設定</string>
     <string name="baseline_updated_toast">基準診断を更新しました</string>
-    <string name="hourly_labor_rate_label">工賃単価: </string>
     <string name="parts_label_value">部品: %1$s</string>
     <string name="labor_label_value">工賃: %1$s (%2$.1f 時間)</string>
     <string name="parts_quality_budget">エコノミー</string>
@@ -134,7 +133,7 @@
     <string name="export_pdf_report">PDFを共有</string>
     <string name="pdf_failed_toast">PDFレポートを作成できませんでした。</string>
     <string name="delete_diagnostic_scan">診断を削除しますか？</string>
-    <string name="delete_confirm_desc">この診断記録と録音データが完全に削除されます。</string>
+    <string name="delete_confirm_desc">診断と録音を削除します。</string>
 
     <!-- Camera & Photo Check -->
     <string name="align_engine_component">部品を枠内に合わせてください</string>
@@ -145,7 +144,7 @@
     <string name="use_inspection_notes">メモに保存</string>
     <string name="toast_visual_note_added">写真の結果をメモに追加しました</string>
     <string name="camera_permission_required">カメラへのアクセス</string>
-    <string name="camera_permission_desc">ベルトやホース、漏れを確認するにはカメラを許可するか、ギャラリーから写真を選んでください。</string>
+    <string name="camera_permission_desc">カメラ許可か画像を選択。</string>
     <string name="grant_camera_access">カメラを許可</string>
     <string name="camera_photo_process_error">写真を読み込めませんでした。再度お試しください。</string>
     <string name="camera_init_error">カメラを起動できませんでした。</string>
@@ -159,7 +158,7 @@
     <string name="open_in_maps">マップを開く</string>
     <string name="search_on_google_maps">Googleマップで検索</string>
     <string name="locate_mechanics_gps">近くの整備工場をマップで開く</string>
-    <string name="enable_gps_mechanics_hint">位置情報を許可すると距離順に表示できます。</string>
+    <string name="enable_gps_mechanics_hint">距離順表示に位置情報を許可。</string>
     <string name="allow_gps">許可</string>
     <string name="searching_nearby_mechanics">近くの工場を検索中…</string>
     <string name="source_gemini_maps">Googleマップ</string>
@@ -193,9 +192,9 @@
     <string name="vehicle_scans_count">%1$d 件の診断</string>
     <string name="edit_vehicle_cd">編集</string>
     <string name="delete_vehicle_cd">削除</string>
-    <string name="configure_vehicle_profile_desc">より正確な診断とリマインダーのために車両情報を入力します。</string>
+    <string name="configure_vehicle_profile_desc">詳細で精度と通知が向上。</string>
     <string name="vehicle_name_label">車両名</string>
-    <string name="vehicle_name_placeholder">例：Honda Civic, Yamaha MT-07</string>
+    <string name="vehicle_name_placeholder">例: マイカー</string>
     <string name="vehicle_year_label">年式</string>
     <string name="vehicle_odometer_label">走行距離 (%1$s)</string>
     <string name="vehicle_category">種類</string>
@@ -216,13 +215,90 @@
     <string name="settings_maintenance_alerts_title">整備リマインダー</string>
     <string name="settings_maintenance_alerts_desc">整備時期が来たら通知</string>
     <string name="settings_local_backup_title">バックアップと復元</string>
-    <string name="settings_about_backup_hint">車両、診断履歴、整備記録を保存または復元します。</string>
+    <string name="settings_about_backup_hint">データの保存と復元。</string>
     <string name="export_backup_action">書き出し</string>
     <string name="restore_backup_action">復元</string>
     <string name="settings_scans_stored_count">%1$d 件の診断を保存中</string>
     <string name="settings_clear_action">消去</string>
     <string name="clear_history_confirm_title">履歴をすべて消去しますか？</string>
-    <string name="clear_history_confirm_desc">%1$d 件の診断と整備記録を削除しますか？登録車両は残ります。</string>
-    <string name="toast_notifications_off_inapp">通知はオフです。アプリ内のリマインダーは有効です。</string>
-    <string name="toast_mic_permission_required">エンジン音を聴くにはマイク権限が必要です。</string>
+    <string name="clear_history_confirm_desc">%1$d件の診断と記録を削除？車両は残ります。</string>
+    <string name="toast_notifications_off_inapp">通知オフ。アプリ内表示は有効。</string>
+    <string name="toast_mic_permission_required">マイク権限を許可してください。</string>
+
+    <!-- AI Retry, Status & Localized Alerts -->
+    <string name="retry_analysis_saved_hint">録音を保存しました。オンライン時に再試行してください。</string>
+    <string name="status_good">良好</string>
+    <string name="status_attention">注意</string>
+    <string name="status_critical">危険</string>
+    <string name="edit_service_title">整備を編集</string>
+    <string name="service_renewed_toast">完了。次回の整備を予定しました。</string>
+    <string name="due_overdue_distance">%1$d %2$s 超過</string>
+    <string name="due_overdue_days">%1$d日超過</string>
+    <string name="due_in_distance">あと %1$d %2$s</string>
+    <string name="due_today">本日が期限</string>
+    <string name="due_in_days">あと %1$d日</string>
+    <string name="due_soon">まもなく期限</string>
+    <string name="notif_service_overdue_title">整備期限超過: %1$s</string>
+    <string name="notif_service_due_title">整備リマインダー: %1$s</string>
+    <string name="notif_service_single_body">%1$s (%2$s)。タップして確認。</string>
+    <string name="notif_service_multi_body">%1$s 他 %2$d 件が期限です。</string>
+
+    <!-- PDF, Backup & Vehicle Types -->
+    <string name="pdf_report_title">MotorSonar レポート</string>
+    <string name="pdf_report_subtitle">音響・目視エンジン診断</string>
+    <string name="pdf_captured_label">記録日時: %1$s</string>
+    <string name="pdf_footer_text">MotorSonar · 診断レポート</string>
+    <string name="pdf_page_number">%1$d ページ</string>
+    <string name="pdf_continued_header">%1$s（続き）</string>
+    <string name="pdf_section_profile">1. 車両とメモ</string>
+    <string name="pdf_label_vehicle">車両</string>
+    <string name="pdf_label_tag">タグ</string>
+    <string name="pdf_label_notes">メモ</string>
+    <string name="pdf_year_suffix">%1$d年式</string>
+    <string name="pdf_tag_baseline">基準データ</string>
+    <string name="pdf_tag_standard">通常診断</string>
+    <string name="pdf_no_notes">メモなし。</string>
+    <string name="pdf_section_summary">2. 概要</string>
+    <string name="pdf_no_description">詳細なし。</string>
+    <string name="pdf_health_score_label">状態</string>
+    <string name="pdf_urgency_cost_line">%1$s · 目安: %2$s</string>
+    <string name="pdf_section_mechanic">3. 整備士向けメモ</string>
+    <string name="pdf_label_advisor_phrase">伝達メモ</string>
+    <string name="pdf_label_next_steps">次の対応</string>
+    <string name="pdf_default_phrase">エンジン音を確認してください。</string>
+    <string name="pdf_default_next_steps">整備工場で点検してください。</string>
+    <string name="pdf_section_telemetry">4. 音声データ</string>
+    <string name="pdf_label_engine">手法</string>
+    <string name="pdf_label_metrics">計測値</string>
+    <string name="pdf_default_method">AI音声解析</string>
+    <string name="pdf_no_telemetry">計測データなし。</string>
+    <string name="pdf_section_ai_insight">5. AI所見</string>
+    <string name="pdf_share_subject">MotorSonar エンジンレポート</string>
+    <string name="pdf_share_body">エンジン診断レポートを送付します。</string>
+    <string name="pdf_share_chooser">PDFを共有</string>
+    <string name="backup_open_dest_error">保存先を開けません。</string>
+    <string name="backup_export_error">書き出しに失敗。</string>
+    <string name="backup_invalid_file">無効なバックアップです。</string>
+    <string name="backup_restore_error">復元に失敗。</string>
+    <string name="backup_read_error">読み込めません。</string>
+    <string name="backup_saved_summary">保存: 車両%1$d、診断%2$d、整備%3$d件。</string>
+    <string name="backup_restored_summary">復元: 車両%1$d、診断%2$d、整備%3$d件。</string>
+    <string name="backup_restored_with_dups">復元: 車両%1$d、診断%2$d、整備%3$d件（%4$d件重複）。</string>
+    <string name="camera_capture_error">撮影に失敗しました。</string>
+    <string name="logbook_vs_ref">基準比 %1$s%2$d%%</string>
+    <string name="hourly_labor_rate_value">工賃: $%1$d/時</string>
+    <string name="default_vehicle_name">マイ%1$s</string>
+    <string name="engine_inline_4">直列4気筒</string>
+    <string name="engine_v6">V6</string>
+    <string name="engine_v8">V8</string>
+    <string name="engine_turbo_diesel">ターボディーゼル</string>
+    <string name="engine_hybrid">ハイブリッド</string>
+    <string name="engine_single_cyl">単気筒</string>
+    <string name="engine_parallel_twin">並列2気筒</string>
+    <string name="engine_v_twin">Vツイン</string>
+    <string name="engine_inline_4_sport">直4スポーツ</string>
+    <string name="engine_50cc_2stroke">50cc 2スト</string>
+    <string name="engine_125_cvt">125–150cc CVT</string>
+    <string name="engine_maxi_scooter">ビックスクーター</string>
+    <string name="engine_electric">電動</string>
 </resources>

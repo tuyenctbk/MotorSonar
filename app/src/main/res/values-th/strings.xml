@@ -18,14 +18,14 @@
     <!-- Check / Engine Listening -->
     <string name="check_hero_cta">ฟังเสียงเครื่องยนต์</string>
     <string name="stop_scan">หยุด</string>
-    <string name="check_hero_idle_hint">ถือโทรศัพท์ใกล้เครื่องยนต์แล้วแตะเพื่อฟัง</string>
+    <string name="check_hero_idle_hint">ถือใกล้เครื่องยนต์แล้วแตะ</string>
     <string name="check_hero_listening">กำลังฟัง… เหลือ %1$d วิ</string>
     <string name="check_photo_action">ตรวจด้วยภาพ</string>
     <string name="check_mechanic_action">ค้นหาอู่ซ่อม</string>
     <string name="check_add_details">เพิ่มรายละเอียด</string>
     <string name="check_hide_details">ซ่อนรายละเอียด</string>
     <string name="check_save_reference_label">บันทึกเป็นเสียงอ้างอิง</string>
-    <string name="check_save_reference_desc">เปรียบเทียบการตรวจครั้งถัดไปกับเสียงนี้</string>
+    <string name="check_save_reference_desc">ใช้เป็นเกณฑ์ครั้งต่อไป</string>
     <string name="due_maintenance_view_planner">ดู</string>
 
     <!-- Live Audio Status & Visualizer -->
@@ -45,7 +45,7 @@
 
     <!-- Optional Scan Context -->
     <string name="diagnostic_context_notes">บันทึกเพิ่มเติม</string>
-    <string name="scan_context_placeholder">เช่น เสียงดังแก๊กตอนเดินเบา เสียงเอี๊ยดตอนสตาร์ทเย็น</string>
+    <string name="scan_context_placeholder">เสียงดัง ก๊อกแก๊ก บันทึก…</string>
     <string name="tag_cold_start">สตาร์ทเย็น</string>
     <string name="tag_idling">เดินเบา</string>
     <string name="tag_accelerating">เร่งเครื่อง</string>
@@ -59,24 +59,24 @@
     <string name="onboarding_finish">เริ่ม</string>
     <string name="onboarding_step1_badge">ความปลอดภัย</string>
     <string name="onboarding_step1_title">1. จอดรถอย่างปลอดภัย</string>
-    <string name="onboarding_step1_desc">เข้าเกียร์ P หรือว่างพร้อมดึงเบรกมือ สตาร์ทในที่โล่งอากาศถ่ายเท</string>
+    <string name="onboarding_step1_desc">จอดพื้นราบในที่โล่ง</string>
     <string name="onboarding_step2_badge">ระยะห่าง</string>
     <string name="onboarding_step2_title">2. ถือนิ่งๆ</string>
-    <string name="onboarding_step2_desc">ถือโทรศัพท์ห่างจากเครื่องยนต์ 30–60 ซม. ระวังชิ้นส่วนร้อนและสายพาน</string>
+    <string name="onboarding_step2_desc">ถือห่าง 30–60 ซม. จากเครื่อง</string>
     <string name="onboarding_step3_badge">ทิศทางไมค์</string>
     <string name="onboarding_step3_title">3. หันไมค์เข้าหาเครื่อง</string>
-    <string name="onboarding_step3_desc">หันไมโครโฟนด้านล่างเข้าหาเสื้อสูบเพื่อเสียงบันทึกที่ชัดเจน</string>
+    <string name="onboarding_step3_desc">หันไมค์ล่างเข้าหาเครื่อง</string>
     <string name="onboarding_step4_badge">ความเงียบ</string>
     <string name="onboarding_step4_title">4. ลดเสียงรบกวน</string>
-    <string name="onboarding_step4_desc">หลีกเลี่ยงการพูดคุย ลมแรง หรือเสียงจราจรหนาแน่นขณะบันทึก</string>
+    <string name="onboarding_step4_desc">หลีกเลี่ยงลมและเสียงรบกวน</string>
 
     <!-- Logbook (Scans & Service) -->
     <string name="logbook_scans">การตรวจ</string>
     <string name="logbook_service">บำรุงรักษา</string>
     <string name="logbook_no_scans_title">ยังไม่มีประวัติการตรวจ</string>
-    <string name="logbook_no_scans_desc">เริ่มตรวจเครื่องยนต์ครั้งแรกเพื่อติดตามสุขภาพรถในระยะยาว</string>
+    <string name="logbook_no_scans_desc">เริ่มตรวจเพื่อติดตามสภาพ</string>
     <string name="logbook_no_service_title">ยังไม่มีประวัติบำรุงรักษา</string>
-    <string name="logbook_no_service_desc">บันทึกการเปลี่ยนน้ำมันเครื่องหรือตรวจเช็กเพื่อรับแจ้งเตือนตามวันและระยะทาง</string>
+    <string name="logbook_no_service_desc">บันทึกซ่อมบำรุงเพื่อรับเตือน</string>
     <string name="logbook_add_service">เพิ่มการบำรุงรักษา</string>
     <string name="logbook_reference_badge">อ้างอิง</string>
     <string name="logbook_mark_done">เสร็จสิ้น</string>
@@ -98,7 +98,7 @@
 
     <!-- Scan Comparison -->
     <string name="compare_noise_title">เปรียบเทียบการตรวจ</string>
-    <string name="compare_noise_subtitle">ดูความเปลี่ยนแปลงของเสียงและสภาพระหว่างสองครั้ง</string>
+    <string name="compare_noise_subtitle">เทียบเสียงและสภาพเครื่อง</string>
     <string name="select_scan_1">การตรวจแรก (A)</string>
     <string name="select_scan_2">การตรวจที่สอง (B)</string>
     <string name="comparison_acoustic_delta_header">ความเปลี่ยนแปลง</string>
@@ -125,7 +125,6 @@
     <string name="report_ask_ai_more">รายละเอียดเพิ่ม</string>
     <string name="set_as_baseline_action">ตั้งเป็นค่าอ้างอิง</string>
     <string name="baseline_updated_toast">อัปเดตเสียงอ้างอิงแล้ว</string>
-    <string name="hourly_labor_rate_label">ค่าแรงต่อชม.: </string>
     <string name="parts_label_value">อะไหล่: %1$s</string>
     <string name="labor_label_value">ค่าแรง: %1$s (%2$.1f ชม.)</string>
     <string name="parts_quality_budget">ประหยัด</string>
@@ -134,7 +133,7 @@
     <string name="export_pdf_report">แชร์ PDF</string>
     <string name="pdf_failed_toast">ไม่สามารถสร้างรายงาน PDF ได้</string>
     <string name="delete_diagnostic_scan">ลบผลการตรวจ?</string>
-    <string name="delete_confirm_desc">การดำเนินการนี้จะลบผลการตรวจและไฟล์เสียงอย่างถาวร</string>
+    <string name="delete_confirm_desc">ลบรายการตรวจและไฟล์เสียง</string>
 
     <!-- Camera & Photo Check -->
     <string name="align_engine_component">จัดชิ้นส่วนให้อยู่ในกรอบ</string>
@@ -145,7 +144,7 @@
     <string name="use_inspection_notes">บันทึกในโน้ต</string>
     <string name="toast_visual_note_added">เพิ่มผลตรวจภาพลงในโน้ตแล้ว</string>
     <string name="camera_permission_required">สิทธิ์กล้อง</string>
-    <string name="camera_permission_desc">อนุญาตกล้องเพื่อตรวจสายพาน ท่อยาง และรอยรั่ว หรือเลือกภาพจากแกลเลอรี</string>
+    <string name="camera_permission_desc">อนุญาตกล้องหรือเลือกรูป</string>
     <string name="grant_camera_access">อนุญาตกล้อง</string>
     <string name="camera_photo_process_error">ไม่สามารถอ่านรูปภาพได้ โปรดลองอีกครั้ง</string>
     <string name="camera_init_error">ไม่สามารถเปิดกล้องได้</string>
@@ -159,7 +158,7 @@
     <string name="open_in_maps">เปิดแผนที่</string>
     <string name="search_on_google_maps">ค้นหาบน Google Maps</string>
     <string name="locate_mechanics_gps">เปิดอู่ซ่อมใกล้คุณในแผนที่</string>
-    <string name="enable_gps_mechanics_hint">อนุญาตตำแหน่งเพื่อเรียงอู่ซ่อมตามระยะทาง</string>
+    <string name="enable_gps_mechanics_hint">อนุญาตตำแหน่งเพื่อเรียงระยะ</string>
     <string name="allow_gps">อนุญาต</string>
     <string name="searching_nearby_mechanics">กำลังค้นหาอู่ซ่อม…</string>
     <string name="source_gemini_maps">Google Maps</string>
@@ -193,9 +192,9 @@
     <string name="vehicle_scans_count">ตรวจแล้ว %1$d ครั้ง</string>
     <string name="edit_vehicle_cd">แก้ไข</string>
     <string name="delete_vehicle_cd">ลบ</string>
-    <string name="configure_vehicle_profile_desc">ระบุรายละเอียดรถเพื่อการวิเคราะห์และแจ้งเตือนที่แม่นยำขึ้น</string>
+    <string name="configure_vehicle_profile_desc">ช่วยให้ตรวจและเตือนแม่นยำขึ้น</string>
     <string name="vehicle_name_label">ชื่อรถ</string>
-    <string name="vehicle_name_placeholder">เช่น Honda Civic, Yamaha MT-07</string>
+    <string name="vehicle_name_placeholder">เช่น รถประจำวัน</string>
     <string name="vehicle_year_label">ปี</string>
     <string name="vehicle_odometer_label">เลขไมล์ (%1$s)</string>
     <string name="vehicle_category">ประเภท</string>
@@ -216,13 +215,90 @@
     <string name="settings_maintenance_alerts_title">แจ้งเตือนบำรุงรักษา</string>
     <string name="settings_maintenance_alerts_desc">เตือนเมื่อถึงกำหนดซ่อมบำรุง</string>
     <string name="settings_local_backup_title">สำรองและกู้คืนข้อมูล</string>
-    <string name="settings_about_backup_hint">บันทึกหรือกู้คืนข้อมูลรถ ประวัติการตรวจ และบันทึกบำรุงรักษา</string>
+    <string name="settings_about_backup_hint">ส่งออกหรือกู้คืนข้อมูล</string>
     <string name="export_backup_action">ส่งออก</string>
     <string name="restore_backup_action">กู้คืน</string>
     <string name="settings_scans_stored_count">บันทึกการตรวจ %1$d รายการ</string>
     <string name="settings_clear_action">ล้างข้อมูล</string>
     <string name="clear_history_confirm_title">ล้างประวัติทั้งหมด?</string>
-    <string name="clear_history_confirm_desc">ลบประวัติการตรวจและบำรุงรักษา %1$d รายการหรือไม่? ข้อมูลรถของคุณจะยังอยู่</string>
-    <string name="toast_notifications_off_inapp">ปิดการแจ้งเตือนแล้ว การเตือนในแอปยังคงทำงาน</string>
-    <string name="toast_mic_permission_required">ต้องได้รับสิทธิ์ไมโครโฟนเพื่อฟังเสียงเครื่องยนต์</string>
+    <string name="clear_history_confirm_desc">ลบ %1$d รายการ? ข้อมูลรถยังอยู่</string>
+    <string name="toast_notifications_off_inapp">ปิดแจ้งเตือนแล้ว เตือนในแอปยังทำงาน</string>
+    <string name="toast_mic_permission_required">อนุญาตไมโครโฟนเพื่อฟังเสียง</string>
+
+    <!-- AI Retry, Status & Localized Alerts -->
+    <string name="retry_analysis_saved_hint">บันทึกเสียงแล้ว ลองใหม่เมื่อออนไลน์</string>
+    <string name="status_good">ดี</string>
+    <string name="status_attention">ควรตรวจดู</string>
+    <string name="status_critical">วิกฤต</string>
+    <string name="edit_service_title">แก้ไขรายการซ่อมบำรุง</string>
+    <string name="service_renewed_toast">เสร็จสิ้น กำหนดรอบถัดไปแล้ว</string>
+    <string name="due_overdue_distance">เกินกำหนด %1$d %2$s</string>
+    <string name="due_overdue_days">เกินกำหนด %1$d วัน</string>
+    <string name="due_in_distance">ครบกำหนดใน %1$d %2$s</string>
+    <string name="due_today">ครบกำหนดวันนี้</string>
+    <string name="due_in_days">ครบกำหนดใน %1$d วัน</string>
+    <string name="due_soon">ใกล้ครบกำหนด</string>
+    <string name="notif_service_overdue_title">เลยกำหนดบริการ: %1$s</string>
+    <string name="notif_service_due_title">แจ้งเตือนบริการ: %1$s</string>
+    <string name="notif_service_single_body">%1$s (%2$s) แตะเพื่อดู</string>
+    <string name="notif_service_multi_body">%1$s และอีก %2$d รายการครบกำหนด</string>
+
+    <!-- PDF, Backup & Vehicle Types -->
+    <string name="pdf_report_title">รายงาน MotorSonar</string>
+    <string name="pdf_report_subtitle">สรุปเสียงและภาพเครื่องยนต์</string>
+    <string name="pdf_captured_label">วันที่: %1$s</string>
+    <string name="pdf_footer_text">MotorSonar · รายงาน</string>
+    <string name="pdf_page_number">หน้า %1$d</string>
+    <string name="pdf_continued_header">%1$s (ต่อ)</string>
+    <string name="pdf_section_profile">1. รถและบันทึก</string>
+    <string name="pdf_label_vehicle">รถ</string>
+    <string name="pdf_label_tag">แท็ก</string>
+    <string name="pdf_label_notes">บันทึก</string>
+    <string name="pdf_year_suffix">ปี %1$d</string>
+    <string name="pdf_tag_baseline">ข้อมูลอ้างอิง</string>
+    <string name="pdf_tag_standard">ตรวจมาตรฐาน</string>
+    <string name="pdf_no_notes">ไม่มีบันทึก</string>
+    <string name="pdf_section_summary">2. สรุป</string>
+    <string name="pdf_no_description">ไม่มีรายละเอียด</string>
+    <string name="pdf_health_score_label">สภาพ</string>
+    <string name="pdf_urgency_cost_line">%1$s · ประมาณ: %2$s</string>
+    <string name="pdf_section_mechanic">3. ถึงช่าง</string>
+    <string name="pdf_label_advisor_phrase">คำพูดสำหรับช่าง</string>
+    <string name="pdf_label_next_steps">ขั้นตอนต่อไป</string>
+    <string name="pdf_default_phrase">ตรวจสอบเสียงเครื่องยนต์</string>
+    <string name="pdf_default_next_steps">นำรถให้ช่างตรวจสอบ</string>
+    <string name="pdf_section_telemetry">4. ข้อมูลเสียง</string>
+    <string name="pdf_label_engine">วิธี</string>
+    <string name="pdf_label_metrics">ค่าสัญญาณ</string>
+    <string name="pdf_default_method">วิเคราะห์เสียงด้วย AI</string>
+    <string name="pdf_no_telemetry">ไม่มีค่าสัญญาณเสียง</string>
+    <string name="pdf_section_ai_insight">5. ความเห็น AI</string>
+    <string name="pdf_share_subject">รายงานเครื่องยนต์ MotorSonar</string>
+    <string name="pdf_share_body">แนบรายงานเครื่องยนต์ของฉัน</string>
+    <string name="pdf_share_chooser">แชร์ PDF</string>
+    <string name="backup_open_dest_error">เปิดไฟล์ปลายทางไม่ได้</string>
+    <string name="backup_export_error">ส่งออกไม่สำเร็จ</string>
+    <string name="backup_invalid_file">ไฟล์สำรองไม่ถูกต้อง</string>
+    <string name="backup_restore_error">กู้คืนไม่สำเร็จ</string>
+    <string name="backup_read_error">อ่านไฟล์สำรองไม่ได้</string>
+    <string name="backup_saved_summary">บันทึกแล้ว: รถ %1$d, ตรวจ %2$d, บริการ %3$d</string>
+    <string name="backup_restored_summary">กู้คืนแล้ว: รถ %1$d, ตรวจ %2$d, บริการ %3$d</string>
+    <string name="backup_restored_with_dups">กู้คืนแล้ว: รถ %1$d, ตรวจ %2$d, บริการ %3$d (ข้าม %4$d)</string>
+    <string name="camera_capture_error">ถ่ายภาพไม่สำเร็จ</string>
+    <string name="logbook_vs_ref">%1$s%2$d%% เทียบเกณฑ์</string>
+    <string name="hourly_labor_rate_value">ค่าแรง: $%1$d/ชม.</string>
+    <string name="default_vehicle_name">%1$s ของฉัน</string>
+    <string name="engine_inline_4">4 สูบเรียง</string>
+    <string name="engine_v6">V6</string>
+    <string name="engine_v8">V8</string>
+    <string name="engine_turbo_diesel">เทอร์โบดีเซล</string>
+    <string name="engine_hybrid">ไฮบริด</string>
+    <string name="engine_single_cyl">1 สูบ</string>
+    <string name="engine_parallel_twin">2 สูบเรียง</string>
+    <string name="engine_v_twin">V-Twin</string>
+    <string name="engine_inline_4_sport">4 สูบสปอร์ต</string>
+    <string name="engine_50cc_2stroke">50cc 2 จังหวะ</string>
+    <string name="engine_125_cvt">125–150cc CVT</string>
+    <string name="engine_maxi_scooter">บิ๊กสกู๊ตเตอร์</string>
+    <string name="engine_electric">ไฟฟ้า</string>
 </resources>

@@ -417,7 +417,7 @@ fun ReportDetailsScreen(
                                 }
                             }
                             Text(
-                                text = "${appString(R.string.hourly_labor_rate_label)}$${hourlyRate.roundToInt()}/hr",
+                                text = appString(R.string.hourly_labor_rate_value, hourlyRate.roundToInt()),
                                 style = MaterialTheme.typography.bodySmall,
                                 color = MaterialTheme.colorScheme.onSurfaceVariant
                             )

@@ -160,7 +160,7 @@ fun SettingsTab(
                         color = MaterialTheme.colorScheme.onSurface
                     )
                     Text(
-                        text = "$vehicleType · ${appString(R.string.settings_garage_count, vehicles.size.coerceAtLeast(1))}",
+                        text = "${localizedVehicleType(vehicleType)} · ${appString(R.string.settings_garage_count, vehicles.size.coerceAtLeast(1))}",
                         style = MaterialTheme.typography.bodySmall,
                         color = MaterialTheme.colorScheme.onSurfaceVariant
                     )

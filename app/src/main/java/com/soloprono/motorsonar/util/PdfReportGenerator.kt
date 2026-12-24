@@ -10,7 +10,9 @@ import android.graphics.pdf.PdfDocument
 import android.net.Uri
 import android.util.Log
 import androidx.core.content.FileProvider
+import com.soloprono.motorsonar.R
 import com.soloprono.motorsonar.data.EngineScan
+import com.soloprono.motorsonar.data.TranslationManager
 import com.soloprono.motorsonar.data.VehicleProfile
 import java.io.File
 import java.io.FileOutputStream
@@ -28,7 +30,7 @@ object PdfReportGenerator {
     private const val BOTTOM_SAFE_Y = 785f
 
     /**
-     * Generates a multi-page auto-wrapped PDF diagnostic report with real DSP telemetry,
+     * Generates a localized multi-page auto-wrapped PDF diagnostic report with real DSP telemetry,
      * vehicle garage metadata, full user/camera inspection notes, and Gemini AI insights.
      */
     fun generatePdfReport(
@@ -46,8 +48,12 @@ object PdfReportGenerator {
         var canvas: Canvas = currentPage.canvas
         var y = 0f
 
-        val dateFormat = SimpleDateFormat("MMM dd, yyyy 'at' HH:mm", Locale.getDefault())
+        val langLocale = Locale.forLanguageTag(TranslationManager.selectedLanguage.value)
+        val dateFormat = SimpleDateFormat("MMM dd, yyyy HH:mm", langLocale)
         val dateStr = dateFormat.format(Date(scan.timestamp))
+
+        fun str(resId: Int, vararg args: Any): String =
+            TranslationManager.getString(context, resId, *args)
 
         val cardBgPaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
             color = Color.parseColor("#F8FAFC")
@@ -80,12 +86,18 @@ object PdfReportGenerator {
 
         fun drawFooter(targetCanvas: Canvas, pageNum: Int) {
             targetCanvas.drawText(
-                "MotorSonar AI Engine Acoustic Diagnostics · Mechanic Report",
+                str(R.string.pdf_footer_text),
                 MARGIN_X,
                 815f,
                 footerPaint
             )
-            targetCanvas.drawText("Page $pageNum", PAGE_WIDTH - MARGIN_X - 42f, 815f, footerPaint)
+            val pageText = str(R.string.pdf_page_number, pageNum)
+            targetCanvas.drawText(
+                pageText,
+                PAGE_WIDTH - MARGIN_X - footerPaint.measureText(pageText),
+                815f,
+                footerPaint
+            )
         }
 
         fun ensureSpace(neededHeight: Float) {
@@ -97,7 +109,6 @@ object PdfReportGenerator {
                     PdfDocument.PageInfo.Builder(PAGE_WIDTH, PAGE_HEIGHT, pageNumber).create()
                 )
                 canvas = currentPage.canvas
-                // Compact continuation header
                 val barPaint = Paint().apply {
                     color = Color.parseColor("#1E293B")
                     style = Paint.Style.FILL
@@ -109,7 +120,7 @@ object PdfReportGenerator {
                     isFakeBoldText = true
                 }
                 canvas.drawText(
-                    "MotorSonar Diagnostic Report · ${scan.vehicleName} (continued)",
+                    str(R.string.pdf_continued_header, scan.vehicleName),
                     MARGIN_X,
                     27f,
                     contTitle
@@ -187,14 +198,14 @@ object PdfReportGenerator {
                 textSize = 21f
                 isFakeBoldText = true
             }
-            canvas.drawText("MotorSonar Diagnostic Report", MARGIN_X, 44f, titlePaint)
+            canvas.drawText(str(R.string.pdf_report_title), MARGIN_X, 44f, titlePaint)
 
             val subtitlePaint = Paint(Paint.ANTI_ALIAS_FLAG).apply {
                 color = Color.parseColor("#CBD5E1")
                 textSize = 10.5f
             }
-            canvas.drawText("Multimodal AI Engine Acoustic & Visual Inspection Summary", MARGIN_X, 66f, subtitlePaint)
-            canvas.drawText("Captured: $dateStr", MARGIN_X, 82f, subtitlePaint)
+            canvas.drawText(str(R.string.pdf_report_subtitle), MARGIN_X, 66f, subtitlePaint)
+            canvas.drawText(str(R.string.pdf_captured_label, dateStr), MARGIN_X, 82f, subtitlePaint)
 
             y = 124f
 
@@ -203,7 +214,7 @@ object PdfReportGenerator {
             val profileLine = buildString {
                 append("${scan.vehicleName} · ${scan.vehicleType}")
                 if (vehicleProfile != null && vehicleProfile.year > 0) {
-                    append(" · Year ${vehicleProfile.year}")
+                    append(" · ${str(R.string.pdf_year_suffix, vehicleProfile.year)}")
                 }
                 if (vehicleProfile != null && vehicleProfile.odometer > 0) {
                     append(" · ${vehicleProfile.odometer} $unitSuffix")
@@ -211,33 +222,33 @@ object PdfReportGenerator {
             }
             val tagText = when {
                 scan.customTag.isNotBlank() -> scan.customTag
-                scan.isBaseline -> "Baseline Reference Scan"
-                else -> "Standard Diagnostic Check"
+                scan.isBaseline -> str(R.string.pdf_tag_baseline)
+                else -> str(R.string.pdf_tag_standard)
             }
             val notesText = when {
                 scan.userNotes.isNotBlank() -> scan.userNotes
                 scan.symptomNotes.isNotBlank() -> scan.symptomNotes
-                else -> "No additional driver or visual inspection notes recorded."
+                else -> str(R.string.pdf_no_notes)
             }
 
             drawWrappedCard(
-                sectionTitle = "1. VEHICLE & RECORDING PROFILE",
+                sectionTitle = str(R.string.pdf_section_profile),
                 blocks = listOf(
-                    "Vehicle Details" to profileLine,
-                    "Operating Condition / Tag" to tagText,
-                    "Driver & Visual Inspection Notes" to notesText
+                    str(R.string.pdf_label_vehicle) to profileLine,
+                    str(R.string.pdf_label_tag) to tagText,
+                    str(R.string.pdf_label_notes) to notesText
                 )
             )
 
             // --- 3. HEALTH SCORE & DIAGNOSTIC SUMMARY ---
             val summaryInnerWidth = CONTENT_WIDTH - 150f
             val issueLines = wrapTextByWidth(scan.issueName, sectionHeaderPaint, summaryInnerWidth)
-            val descText = scan.issueDescription.ifBlank { "No additional diagnostic description." }
+            val descText = scan.issueDescription.ifBlank { str(R.string.pdf_no_description) }
             val descLines = wrapTextByWidth(descText, bodyPaint, summaryInnerWidth)
             val summaryBoxHeight = (62f + (issueLines.size * 16f) + (descLines.size * 14f)).coerceAtLeast(108f)
 
             ensureSpace(24f + summaryBoxHeight + 16f)
-            canvas.drawText("2. ACOUSTIC DIAGNOSTIC SUMMARY", MARGIN_X, y, sectionHeaderPaint)
+            canvas.drawText(str(R.string.pdf_section_summary), MARGIN_X, y, sectionHeaderPaint)
             y += 10f
 
             val healthColor = when {
@@ -265,7 +276,7 @@ object PdfReportGenerator {
             }
             val tileCenterX = MARGIN_X + 59f
             canvas.drawText("${scan.healthScore}%", tileCenterX, y + (summaryBoxHeight / 2f) + 2f, scorePaint)
-            canvas.drawText("HEALTH SCORE", tileCenterX, y + (summaryBoxHeight / 2f) + 22f, scoreLabelPaint)
+            canvas.drawText(str(R.string.pdf_health_score_label), tileCenterX, y + (summaryBoxHeight / 2f) + 22f, scoreLabelPaint)
 
             val summaryCardLeft = MARGIN_X + 130f
             val summaryCardRect = RectF(summaryCardLeft, y, MARGIN_X + CONTENT_WIDTH, y + summaryBoxHeight)
@@ -278,8 +289,13 @@ object PdfReportGenerator {
                 canvas.drawText(line, sx, sy, sectionHeaderPaint)
                 sy += 16f
             }
+            val localizedUrgency = when (scan.urgency) {
+                "SAFE" -> str(R.string.status_healthy_plain)
+                "STOP_DRIVING" -> str(R.string.status_urgent_plain)
+                else -> str(R.string.status_attention_plain)
+            }
             canvas.drawText(
-                "Urgency: ${scan.urgency.replace("_", " ")}   ·   Est. Repair: ${scan.repairCostEstimate.ifBlank { "N/A" }}",
+                str(R.string.pdf_urgency_cost_line, localizedUrgency, scan.repairCostEstimate.ifBlank { "—" }),
                 sx,
                 sy + 4f,
                 labelPaint
@@ -293,34 +309,34 @@ object PdfReportGenerator {
             y += summaryBoxHeight + 18f
 
             // --- 4. MECHANIC ADVISORY & RECOMMENDED ACTION ---
-            val mechanicText = scan.mechanicPhrase.ifBlank { scan.issueDescription.ifBlank { "Inspect engine acoustics." } }
-            val recText = scan.mechanicRecommendation.ifBlank { "Schedule a mechanical inspection with a certified technician." }
+            val mechanicText = scan.mechanicPhrase.ifBlank {
+                scan.issueDescription.ifBlank { str(R.string.pdf_default_phrase) }
+            }
+            val recText = scan.mechanicRecommendation.ifBlank { str(R.string.pdf_default_next_steps) }
             drawWrappedCard(
-                sectionTitle = "3. TECHNICAL MECHANIC ADVISORY",
+                sectionTitle = str(R.string.pdf_section_mechanic),
                 blocks = listOf(
-                    "Service Advisor Technical Phrase" to "\"$mechanicText\"",
-                    "Recommended Next Steps" to recText
+                    str(R.string.pdf_label_advisor_phrase) to "\"$mechanicText\"",
+                    str(R.string.pdf_label_next_steps) to recText
                 ),
                 accentColorHex = "#D97706"
             )
 
             // --- 5. MEASURED DSP TELEMETRY ---
-            val acousticSummary = scan.rawAudioAnalysisSummary.ifBlank {
-                "On-device DSP telemetry was not captured for this scan."
-            }
-            val methodLine = scan.symptomNotes.ifBlank { "Gemini AI Multimodal Acoustic Analysis" }
+            val acousticSummary = scan.rawAudioAnalysisSummary.ifBlank { str(R.string.pdf_no_telemetry) }
+            val methodLine = scan.symptomNotes.ifBlank { str(R.string.pdf_default_method) }
             drawWrappedCard(
-                sectionTitle = "4. MEASURED ACOUSTIC TELEMETRY",
+                sectionTitle = str(R.string.pdf_section_telemetry),
                 blocks = listOf(
-                    "Analysis Engine" to methodLine,
-                    "Measured On-Device Signal Metrics" to acousticSummary
+                    str(R.string.pdf_label_engine) to methodLine,
+                    str(R.string.pdf_label_metrics) to acousticSummary
                 )
             )
 
             // --- 6. OPTIONAL GEMINI AI EXPERT DEEP-DIVE ---
             if (!aiExpertInsight.isNullOrBlank()) {
                 drawWrappedCard(
-                    sectionTitle = "5. GEMINI AI MASTER TECHNICIAN INSIGHT",
+                    sectionTitle = str(R.string.pdf_section_ai_insight),
                     blocks = listOf("" to aiExpertInsight.trim()),
                     accentColorHex = "#2563EB"
                 )
@@ -359,12 +375,14 @@ object PdfReportGenerator {
             val shareIntent = Intent(Intent.ACTION_SEND).apply {
                 type = "application/pdf"
                 putExtra(Intent.EXTRA_STREAM, uri)
-                putExtra(Intent.EXTRA_SUBJECT, "MotorSonar Engine Diagnostic Report")
-                putExtra(Intent.EXTRA_TEXT, "Attached is the MotorSonar AI acoustic diagnostic report for my vehicle engine.")
+                putExtra(Intent.EXTRA_SUBJECT, TranslationManager.getString(context, R.string.pdf_share_subject))
+                putExtra(Intent.EXTRA_TEXT, TranslationManager.getString(context, R.string.pdf_share_body))
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
 
-            context.startActivity(Intent.createChooser(shareIntent, "Share Engine Diagnostic PDF Report"))
+            context.startActivity(
+                Intent.createChooser(shareIntent, TranslationManager.getString(context, R.string.pdf_share_chooser))
+            )
         } catch (e: Exception) {
             Log.e(TAG, "Error sharing PDF report", e)
         }
@@ -389,7 +407,6 @@ object PdfReportGenerator {
                     if (currentLine.isNotEmpty()) {
                         result.add(currentLine)
                     }
-                    // Handle single very long tokens safely
                     if (paint.measureText(word) > maxWidthPx) {
                         var chunk = ""
                         for (ch in word) {

@@ -18,14 +18,14 @@
     <!-- Check / Engine Listening -->
     <string name="check_hero_cta">इंजन सुनें</string>
     <string name="stop_scan">रोकें</string>
-    <string name="check_hero_idle_hint">फ़ोन इंजन के पास रखें और सुनने के लिए टैप करें</string>
+    <string name="check_hero_idle_hint">इंजन के पास रखकर टैप करें</string>
     <string name="check_hero_listening">सुन रहा है… %1$d सेकंड शेष</string>
     <string name="check_photo_action">फ़ोटो जाँच</string>
     <string name="check_mechanic_action">मैकेनिक खोजें</string>
     <string name="check_add_details">विवरण जोड़ें</string>
     <string name="check_hide_details">विवरण छिपाएँ</string>
     <string name="check_save_reference_label">संदर्भ के रूप में सहेजें</string>
-    <string name="check_save_reference_desc">भविष्य की जाँच की इस ध्वनि से तुलना करें</string>
+    <string name="check_save_reference_desc">आगामी जांच का आधार</string>
     <string name="due_maintenance_view_planner">देखें</string>
 
     <!-- Live Audio Status & Visualizer -->
@@ -45,7 +45,7 @@
 
     <!-- Optional Scan Context -->
     <string name="diagnostic_context_notes">नोट्स</string>
-    <string name="scan_context_placeholder">जैसे: आइडल पर खटखट, ठंडे स्टार्ट पर सीटी</string>
+    <string name="scan_context_placeholder">खड़खड़ाहट, चीख, नोट्स…</string>
     <string name="tag_cold_start">कोल्ड स्टार्ट</string>
     <string name="tag_idling">आइडलिंग</string>
     <string name="tag_accelerating">त्वरण</string>
@@ -59,24 +59,24 @@
     <string name="onboarding_finish">शुरू करें</string>
     <string name="onboarding_step1_badge">सुरक्षा</string>
     <string name="onboarding_step1_title">1. सुरक्षित पार्क करें</string>
-    <string name="onboarding_step1_desc">हैंडब्रेक लगाकर P या न्यूट्रल में रखें। खुली व हवादार जगह पर चलाएँ।</string>
+    <string name="onboarding_step1_desc">खुले में समतल जगह पर पार्क करें।</string>
     <string name="onboarding_step2_badge">दूरी</string>
     <string name="onboarding_step2_title">2. स्थिर पकड़ें</string>
-    <string name="onboarding_step2_desc">फ़ोन इंजन से 30–60 सेमी दूर रखें। गर्म हिस्सों व बेल्ट से बचें।</string>
+    <string name="onboarding_step2_desc">इंजन से 30–60 सेमी दूर रखें।</string>
     <string name="onboarding_step3_badge">माइक दिशा</string>
     <string name="onboarding_step3_title">3. माइक की दिशा रखें</string>
-    <string name="onboarding_step3_desc">साफ़ रिकॉर्डिंग के लिए निचला माइक इंजन ब्लॉक की ओर रखें।</string>
+    <string name="onboarding_step3_desc">नीचे का माइक इंजन की ओर रखें।</string>
     <string name="onboarding_step4_badge">शांति</string>
     <string name="onboarding_step4_title">4. शोर कम रखें</string>
-    <string name="onboarding_step4_desc">सुनते समय बातचीत, तेज़ हवा और ट्रैफ़िक से बचें।</string>
+    <string name="onboarding_step4_desc">हवा और शोर से बचें।</string>
 
     <!-- Logbook (Scans & Service) -->
     <string name="logbook_scans">जाँच</string>
     <string name="logbook_service">सर्विस</string>
     <string name="logbook_no_scans_title">अभी कोई जाँच नहीं</string>
-    <string name="logbook_no_scans_desc">समय के साथ इंजन स्वास्थ्य ट्रैक करने के लिए पहली जाँच करें।</string>
+    <string name="logbook_no_scans_desc">स्थिति देखने के लिए जांच करें।</string>
     <string name="logbook_no_service_title">कोई सर्विस दर्ज नहीं</string>
-    <string name="logbook_no_service_desc">तिथि और दूरी रिमाइंडर के लिए ऑयल चेंज या जाँच दर्ज करें।</string>
+    <string name="logbook_no_service_desc">रिमाइंडर के लिए सर्विस जोड़ें।</string>
     <string name="logbook_add_service">सर्विस जोड़ें</string>
     <string name="logbook_reference_badge">संदर्भ</string>
     <string name="logbook_mark_done">पूर्ण</string>
@@ -98,7 +98,7 @@
 
     <!-- Scan Comparison -->
     <string name="compare_noise_title">जाँच की तुलना</string>
-    <string name="compare_noise_subtitle">दो जाँचों के बीच ध्वनि और स्वास्थ्य अंतर देखें</string>
+    <string name="compare_noise_subtitle">ध्वनि और स्थिति की तुलना करें</string>
     <string name="select_scan_1">पहली जाँच (A)</string>
     <string name="select_scan_2">दूसरी जाँच (B)</string>
     <string name="comparison_acoustic_delta_header">बदलाव</string>
@@ -125,7 +125,6 @@
     <string name="report_ask_ai_more">अधिक विवरण</string>
     <string name="set_as_baseline_action">संदर्भ बनाएँ</string>
     <string name="baseline_updated_toast">संदर्भ जाँच अपडेट हो गई</string>
-    <string name="hourly_labor_rate_label">घंटे की दर: </string>
     <string name="parts_label_value">पुर्जे: %1$s</string>
     <string name="labor_label_value">मजदूरी: %1$s (%2$.1f घं)</string>
     <string name="parts_quality_budget">बजट</string>
@@ -134,7 +133,7 @@
     <string name="export_pdf_report">PDF साझा करें</string>
     <string name="pdf_failed_toast">PDF रिपोर्ट नहीं बन सकी।</string>
     <string name="delete_diagnostic_scan">जाँच हटाएँ?</string>
-    <string name="delete_confirm_desc">यह इस जाँच और इसकी रिकॉर्डिंग को स्थायी रूप से हटा देगा।</string>
+    <string name="delete_confirm_desc">जांच और रिकॉर्डिंग हट जाएगी।</string>
 
     <!-- Camera & Photo Check -->
     <string name="align_engine_component">इंजन का हिस्सा फ़्रेम करें</string>
@@ -145,7 +144,7 @@
     <string name="use_inspection_notes">नोट्स में सहेजें</string>
     <string name="toast_visual_note_added">फ़ोटो के निष्कर्ष नोट्स में जोड़े गए</string>
     <string name="camera_permission_required">कैमरा अनुमति</string>
-    <string name="camera_permission_desc">बेल्ट, पाइप और रिसाव देखने के लिए कैमरे की अनुमति दें, या गैलरी से फ़ोटो चुनें।</string>
+    <string name="camera_permission_desc">कैमरा अनुमति दें या फोटो चुनें।</string>
     <string name="grant_camera_access">कैमरा अनुमति दें</string>
     <string name="camera_photo_process_error">फ़ोटो पढ़ा नहीं जा सका। कृपया पुनः प्रयास करें।</string>
     <string name="camera_init_error">कैमरा शुरू नहीं हो सका।</string>
@@ -159,7 +158,7 @@
     <string name="open_in_maps">मैप्स खोलें</string>
     <string name="search_on_google_maps">Google Maps पर खोजें</string>
     <string name="locate_mechanics_gps">मैप्स में नज़दीकी वर्कशॉप खोलें</string>
-    <string name="enable_gps_mechanics_hint">दूरी के अनुसार शॉप क्रमबद्ध करने के लिए लोकेशन की अनुमति दें।</string>
+    <string name="enable_gps_mechanics_hint">दूरी से छांटने के लिए स्थान दें।</string>
     <string name="allow_gps">अनुमति दें</string>
     <string name="searching_nearby_mechanics">नज़दीकी शॉप खोजी जा रही हैं…</string>
     <string name="source_gemini_maps">Google Maps</string>
@@ -193,9 +192,9 @@
     <string name="vehicle_scans_count">%1$d जाँच</string>
     <string name="edit_vehicle_cd">संपादित करें</string>
     <string name="delete_vehicle_cd">हटाएँ</string>
-    <string name="configure_vehicle_profile_desc">बेहतर जाँच और रिमाइंडर के लिए वाहन विवरण भरें।</string>
+    <string name="configure_vehicle_profile_desc">विवरण से जांच बेहतर होती है।</string>
     <string name="vehicle_name_label">वाहन का नाम</string>
-    <string name="vehicle_name_placeholder">जैसे: Honda Civic, Yamaha MT-07</string>
+    <string name="vehicle_name_placeholder">जैसे: मेरी कार</string>
     <string name="vehicle_year_label">वर्ष</string>
     <string name="vehicle_odometer_label">ओडोमीटर (%1$s)</string>
     <string name="vehicle_category">प्रकार</string>
@@ -216,13 +215,90 @@
     <string name="settings_maintenance_alerts_title">सर्विस अलर्ट</string>
     <string name="settings_maintenance_alerts_desc">सर्विस देय होने पर याद दिलाएँ</string>
     <string name="settings_local_backup_title">बैकअप व रिस्टोर</string>
-    <string name="settings_about_backup_hint">अपने वाहन, जाँच और सर्विस लॉग सहेजें या रिस्टोर करें।</string>
+    <string name="settings_about_backup_hint">डेटा निर्यात या पुनर्स्थापित करें।</string>
     <string name="export_backup_action">एक्सपोर्ट</string>
     <string name="restore_backup_action">रिस्टोर</string>
     <string name="settings_scans_stored_count">%1$d जाँच सहेजी गईं</string>
     <string name="settings_clear_action">साफ़ करें</string>
     <string name="clear_history_confirm_title">सारा इतिहास हटाएँ?</string>
-    <string name="clear_history_confirm_desc">%1$d सहेजी गई जाँच और सर्विस लॉग हटाएँ? आपके वाहन सुरक्षित रहेंगे।</string>
-    <string name="toast_notifications_off_inapp">सूचनाएँ बंद हैं। ऐप के भीतर रिमाइंडर सक्रिय रहेंगे।</string>
-    <string name="toast_mic_permission_required">इंजन सुनने के लिए माइक्रोफ़ोन अनुमति आवश्यक है।</string>
+    <string name="clear_history_confirm_desc">%1$d जांच और लॉग हटाएं? वाहन रहेंगे।</string>
+    <string name="toast_notifications_off_inapp">सूचनाएं बंद। ऐप अलर्ट चालू।</string>
+    <string name="toast_mic_permission_required">माइक्रोफ़ोन की अनुमति दें।</string>
+
+    <!-- AI Retry, Status & Localized Alerts -->
+    <string name="retry_analysis_saved_hint">रिकॉर्डिंग सहेजी गई। ऑनलाइन होने पर पुनः प्रयास करें।</string>
+    <string name="status_good">अच्छा</string>
+    <string name="status_attention">ध्यान दें</string>
+    <string name="status_critical">गंभीर</string>
+    <string name="edit_service_title">सर्विस संपादित करें</string>
+    <string name="service_renewed_toast">पूर्ण। अगली सर्विस शेड्यूल हो गई।</string>
+    <string name="due_overdue_distance">%1$d %2$s से अतिदेय</string>
+    <string name="due_overdue_days">%1$d दिन अतिदेय</string>
+    <string name="due_in_distance">%1$d %2$s में देय</string>
+    <string name="due_today">आज देय</string>
+    <string name="due_in_days">%1$d दिन में देय</string>
+    <string name="due_soon">जल्द देय</string>
+    <string name="notif_service_overdue_title">सर्विस अतिदेय: %1$s</string>
+    <string name="notif_service_due_title">सर्विस अनुस्मारक: %1$s</string>
+    <string name="notif_service_single_body">%1$s (%2$s)। देखने के लिए टैप करें।</string>
+    <string name="notif_service_multi_body">%1$s और %2$d अन्य देय।</string>
+
+    <!-- PDF, Backup & Vehicle Types -->
+    <string name="pdf_report_title">MotorSonar रिपोर्ट</string>
+    <string name="pdf_report_subtitle">ऑडियो और दृश्य इंजन सारांश</string>
+    <string name="pdf_captured_label">तारीख: %1$s</string>
+    <string name="pdf_footer_text">MotorSonar · इंजन रिपोर्ट</string>
+    <string name="pdf_page_number">पृष्ठ %1$d</string>
+    <string name="pdf_continued_header">%1$s (जारी)</string>
+    <string name="pdf_section_profile">1. वाहन और नोट्स</string>
+    <string name="pdf_label_vehicle">वाहन</string>
+    <string name="pdf_label_tag">टैग</string>
+    <string name="pdf_label_notes">नोट्स</string>
+    <string name="pdf_year_suffix">वर्ष %1$d</string>
+    <string name="pdf_tag_baseline">संदर्भ जांच</string>
+    <string name="pdf_tag_standard">सामान्य जांच</string>
+    <string name="pdf_no_notes">कोई नोट नहीं।</string>
+    <string name="pdf_section_summary">2. सारांश</string>
+    <string name="pdf_no_description">कोई विवरण नहीं।</string>
+    <string name="pdf_health_score_label">स्वास्थ्य</string>
+    <string name="pdf_urgency_cost_line">%1$s · अनुमान: %2$s</string>
+    <string name="pdf_section_mechanic">3. मैकेनिक नोट्स</string>
+    <string name="pdf_label_advisor_phrase">मैकेनिक से कहें</string>
+    <string name="pdf_label_next_steps">अगले कदम</string>
+    <string name="pdf_default_phrase">इंजन की आवाज जांचें।</string>
+    <string name="pdf_default_next_steps">मैकेनिक से जांच कराएं।</string>
+    <string name="pdf_section_telemetry">4. ऑडियो डेटा</string>
+    <string name="pdf_label_engine">विधि</string>
+    <string name="pdf_label_metrics">सिग्नल मान</string>
+    <string name="pdf_default_method">AI ऑडियो विश्लेषण</string>
+    <string name="pdf_no_telemetry">कोई ऑडियो मान नहीं।</string>
+    <string name="pdf_section_ai_insight">5. AI सुझाव</string>
+    <string name="pdf_share_subject">MotorSonar इंजन रिपोर्ट</string>
+    <string name="pdf_share_body">मेरी इंजन रिपोर्ट संलग्न है।</string>
+    <string name="pdf_share_chooser">PDF साझा करें</string>
+    <string name="backup_open_dest_error">फ़ाइल नहीं खुल सकी।</string>
+    <string name="backup_export_error">निर्यात विफल।</string>
+    <string name="backup_invalid_file">अमान्य बैकअप फ़ाइल।</string>
+    <string name="backup_restore_error">पुनर्स्थापना विफल।</string>
+    <string name="backup_read_error">बैकअप पढ़ा नहीं जा सका।</string>
+    <string name="backup_saved_summary">सहेजा: %1$d वाहन, %2$d जांच, %3$d सर्विस।</string>
+    <string name="backup_restored_summary">लौटाया: %1$d वाहन, %2$d जांच, %3$d सर्विस।</string>
+    <string name="backup_restored_with_dups">लौटाया: %1$d वाहन, %2$d जांच, %3$d सर्विस (%4$d छोड़े)।</string>
+    <string name="camera_capture_error">फोटो नहीं खींची जा सकी।</string>
+    <string name="logbook_vs_ref">संदर्भ से %1$s%2$d%%</string>
+    <string name="hourly_labor_rate_value">दर: $%1$d/घंटा</string>
+    <string name="default_vehicle_name">मेरा %1$s</string>
+    <string name="engine_inline_4">इनलाइन-4</string>
+    <string name="engine_v6">V6</string>
+    <string name="engine_v8">V8</string>
+    <string name="engine_turbo_diesel">टर्बो डीज़ल</string>
+    <string name="engine_hybrid">हाइब्रिड</string>
+    <string name="engine_single_cyl">सिंगल-सिलेंडर</string>
+    <string name="engine_parallel_twin">पैरेलल-ट्विन</string>
+    <string name="engine_v_twin">V-ट्विन</string>
+    <string name="engine_inline_4_sport">इनलाइन-4 स्पोर्ट</string>
+    <string name="engine_50cc_2stroke">50cc 2-स्ट्रोक</string>
+    <string name="engine_125_cvt">125–150cc CVT</string>
+    <string name="engine_maxi_scooter">मैक्सी स्कूटर</string>
+    <string name="engine_electric">इलेक्ट्रिक</string>
 </resources>

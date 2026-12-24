@@ -71,6 +71,9 @@ import com.soloprono.motorsonar.ui.theme.AmberOrange
 import com.soloprono.motorsonar.ui.theme.MonoFontFamily
 import com.soloprono.motorsonar.ui.theme.SafeGreen
 import com.soloprono.motorsonar.ui.theme.WarnYellow
+import android.widget.Toast
+import androidx.compose.ui.platform.LocalContext
+import com.soloprono.motorsonar.data.TranslationManager
 import com.soloprono.motorsonar.util.DueMaintenanceItem
 import com.soloprono.motorsonar.util.MaintenanceAlertManager
 import java.text.SimpleDateFormat
@@ -146,7 +149,10 @@ private fun ScansListSection(viewModel: EngineSoundViewModel) {
     }
 
     val latest = scans.first()
-    val dateFormat = remember { SimpleDateFormat("MMM d, h:mm a", Locale.getDefault()) }
+    val selectedLang by TranslationManager.selectedLanguage.collectAsStateWithLifecycle()
+    val dateFormat = remember(selectedLang) {
+        SimpleDateFormat("MMM d, h:mm a", Locale.forLanguageTag(selectedLang))
+    }
 
     LazyColumn(
         verticalArrangement = Arrangement.spacedBy(10.dp),
@@ -166,7 +172,7 @@ private fun ScansListSection(viewModel: EngineSoundViewModel) {
                     if (ref.id != latest.id) {
                         val delta = latest.healthScore - ref.healthScore
                         val sign = if (delta >= 0) "+" else ""
-                        " · $sign$delta% vs ref"
+                        " · ${appString(R.string.logbook_vs_ref, sign, delta)}"
                     } else ""
                 } ?: ""
 
@@ -313,18 +319,24 @@ private fun SimpleScanCard(
 
 @Composable
 private fun ServiceLogSection(viewModel: EngineSoundViewModel) {
+    val context = LocalContext.current
     val activities by viewModel.currentVehicleActivities.collectAsStateWithLifecycle()
     val activeVehicle by viewModel.activeVehicle.collectAsStateWithLifecycle()
     val dueItems by viewModel.dueMaintenanceItems.collectAsStateWithLifecycle()
     val unitsOfMeasurement by viewModel.unitsOfMeasurement.collectAsStateWithLifecycle()
+    val selectedLang by TranslationManager.selectedLanguage.collectAsStateWithLifecycle()
     val distanceUnit = if (unitsOfMeasurement == "Imperial") "mi" else "km"
+    val renewedToastMsg = appString(R.string.service_renewed_toast)
 
     var showAddDialog by remember { mutableStateOf(false) }
+    var editingActivity by remember { mutableStateOf<MaintenanceActivity?>(null) }
 
     val dueByActivityId = remember(dueItems) { dueItems.associateBy { it.activity.id } }
     val upcoming = remember(activities) { activities.filter { it.status == "PLANNED" } }
     val completed = remember(activities) { activities.filter { it.status == "COMPLETED" } }
-    val dateFormat = remember { SimpleDateFormat("MMM d, yyyy", Locale.getDefault()) }
+    val dateFormat = remember(selectedLang) {
+        SimpleDateFormat("MMM d, yyyy", Locale.forLanguageTag(selectedLang))
+    }
 
     Column(modifier = Modifier.fillMaxSize()) {
         Button(
@@ -369,13 +381,16 @@ private fun ServiceLogSection(viewModel: EngineSoundViewModel) {
                             dueInfo = dueByActivityId[item.id],
                             distanceUnit = distanceUnit,
                             dateLabel = dateFormat.format(Date(item.dateEpochMs)),
+                            onClick = { editingActivity = item },
                             onMarkDone = {
-                                viewModel.updateActivity(
-                                    item.copy(
-                                        status = "COMPLETED",
-                                        dateEpochMs = System.currentTimeMillis(),
-                                        mileage = activeVehicle?.odometer?.takeIf { it > 0 } ?: item.mileage
-                                    )
+                                viewModel.completeActivityAndRenew(
+                                    activity = item,
+                                    completedOdometer = activeVehicle?.odometer ?: 0,
+                                    onRenewed = { renewed ->
+                                        if (renewed) {
+                                            Toast.makeText(context, renewedToastMsg, Toast.LENGTH_SHORT).show()
+                                        }
+                                    }
                                 )
                             },
                             onDelete = { viewModel.deleteActivity(item.id) }
@@ -398,6 +413,7 @@ private fun ServiceLogSection(viewModel: EngineSoundViewModel) {
                             dueInfo = dueByActivityId[item.id],
                             distanceUnit = distanceUnit,
                             dateLabel = dateFormat.format(Date(item.dateEpochMs)),
+                            onClick = { editingActivity = item },
                             onMarkDone = null,
                             onDelete = { viewModel.deleteActivity(item.id) }
                         )
@@ -407,24 +423,44 @@ private fun ServiceLogSection(viewModel: EngineSoundViewModel) {
         }
     }
 
-    if (showAddDialog) {
+    if (showAddDialog || editingActivity != null) {
+        val currentEdit = editingActivity
         AddServiceDialog(
             currentOdometer = activeVehicle?.odometer ?: 0,
             distanceUnit = distanceUnit,
-            onDismiss = { showAddDialog = false },
-            onSave = { title, status, cost, mileage, intervalDist, intervalDays, dueDateMs ->
-                viewModel.addActivity(
-                    title = title,
-                    type = "MAINTENANCE",
-                    status = status,
-                    cost = cost,
-                    notes = "",
-                    mileage = mileage,
-                    dateEpochMs = dueDateMs,
-                    intervalMiles = intervalDist,
-                    intervalDays = intervalDays
-                )
+            editingActivity = currentEdit,
+            onDismiss = {
                 showAddDialog = false
+                editingActivity = null
+            },
+            onSave = { title, status, cost, mileage, intervalDist, intervalDays, dueDateMs ->
+                if (currentEdit != null) {
+                    viewModel.updateActivity(
+                        currentEdit.copy(
+                            title = title,
+                            status = status,
+                            cost = cost,
+                            mileage = mileage,
+                            intervalMiles = intervalDist,
+                            intervalDays = intervalDays,
+                            dateEpochMs = dueDateMs
+                        )
+                    )
+                } else {
+                    viewModel.addActivity(
+                        title = title,
+                        type = "MAINTENANCE",
+                        status = status,
+                        cost = cost,
+                        notes = "",
+                        mileage = mileage,
+                        dateEpochMs = dueDateMs,
+                        intervalMiles = intervalDist,
+                        intervalDays = intervalDays
+                    )
+                }
+                showAddDialog = false
+                editingActivity = null
             }
         )
     }
@@ -436,9 +472,11 @@ private fun SimpleServiceCard(
     dueInfo: DueMaintenanceItem?,
     distanceUnit: String,
     dateLabel: String,
+    onClick: () -> Unit,
     onMarkDone: (() -> Unit)?,
     onDelete: () -> Unit
 ) {
+    val context = LocalContext.current
     val isCompleted = activity.status == "COMPLETED"
     val badgeColor = when {
         dueInfo?.isOverdue == true -> AlertRed
@@ -448,6 +486,7 @@ private fun SimpleServiceCard(
     }
 
     Card(
+        onClick = onClick,
         modifier = Modifier
             .fillMaxWidth()
             .testTag("service_card_${activity.id}"),
@@ -490,7 +529,7 @@ private fun SimpleServiceCard(
                 if (dueInfo != null) {
                     Spacer(modifier = Modifier.height(3.dp))
                     Text(
-                        text = MaintenanceAlertManager.formatDueSummary(dueInfo, distanceUnit),
+                        text = MaintenanceAlertManager.formatDueSummary(context, dueInfo, distanceUnit),
                         style = MaterialTheme.typography.labelSmall,
                         fontWeight = FontWeight.Bold,
                         color = badgeColor
@@ -526,15 +565,33 @@ private fun SimpleServiceCard(
 private fun AddServiceDialog(
     currentOdometer: Int,
     distanceUnit: String,
+    editingActivity: MaintenanceActivity? = null,
     onDismiss: () -> Unit,
     onSave: (title: String, status: String, cost: Double, mileage: Int, intervalDist: Int, intervalDays: Int, dateEpochMs: Long) -> Unit
 ) {
-    var title by remember { mutableStateOf("") }
-    var status by remember { mutableStateOf("PLANNED") }
-    var costText by remember { mutableStateOf("") }
-    var mileageText by remember { mutableStateOf(if (currentOdometer > 0) currentOdometer.toString() else "") }
-    var intervalDistText by remember { mutableStateOf("") }
-    var intervalDaysText by remember { mutableStateOf("30") }
+    val initialDaysRemaining = remember(editingActivity) {
+        if (editingActivity != null && editingActivity.status == "PLANNED") {
+            val diffDays = ((editingActivity.dateEpochMs - System.currentTimeMillis()) / 86_400_000L).toInt()
+            diffDays.coerceAtLeast(1).toString()
+        } else if (editingActivity != null && editingActivity.intervalDays > 0) {
+            editingActivity.intervalDays.toString()
+        } else {
+            "30"
+        }
+    }
+    var title by remember(editingActivity) { mutableStateOf(editingActivity?.title ?: "") }
+    var status by remember(editingActivity) { mutableStateOf(editingActivity?.status ?: "PLANNED") }
+    var costText by remember(editingActivity) {
+        mutableStateOf(editingActivity?.cost?.takeIf { it > 0 }?.let { if (it % 1.0 == 0.0) it.toInt().toString() else it.toString() } ?: "")
+    }
+    var mileageText by remember(editingActivity, currentOdometer) {
+        val m = editingActivity?.mileage?.takeIf { it > 0 } ?: currentOdometer
+        mutableStateOf(if (m > 0) m.toString() else "")
+    }
+    var intervalDistText by remember(editingActivity) {
+        mutableStateOf(editingActivity?.intervalMiles?.takeIf { it > 0 }?.toString() ?: "")
+    }
+    var intervalDaysText by remember(editingActivity) { mutableStateOf(initialDaysRemaining) }
 
     val oilPreset = appString(R.string.preset_oil_change)
     val brakePreset = appString(R.string.preset_brake_check)
@@ -544,7 +601,12 @@ private fun AddServiceDialog(
 
     AlertDialog(
         onDismissRequest = onDismiss,
-        title = { Text(appString(R.string.logbook_add_service), fontWeight = FontWeight.Bold) },
+        title = {
+            Text(
+                text = if (editingActivity != null) appString(R.string.edit_service_title) else appString(R.string.logbook_add_service),
+                fontWeight = FontWeight.Bold
+            )
+        },
         text = {
             Column(
                 modifier = Modifier
@@ -647,13 +709,15 @@ private fun AddServiceDialog(
                     val parsedDays = intervalDaysText.toIntOrNull() ?: 0
                     val parsedDist = intervalDistText.toIntOrNull() ?: 0
                     val parsedMileage = mileageText.toIntOrNull() ?: 0
-                    val targetDateMs = if (status == "PLANNED") {
+                    val targetDateMs = if (editingActivity != null && editingActivity.status == status && status == "COMPLETED") {
+                        editingActivity.dateEpochMs
+                    } else if (status == "PLANNED") {
                         val daysAhead = if (parsedDays > 0) parsedDays else 30
                         nowMs + daysAhead * 86_400_000L
                     } else {
                         nowMs
                     }
-                    val effectiveMileage = if (status == "PLANNED" && parsedMileage == currentOdometer && parsedDist > 0) {
+                    val effectiveMileage = if (editingActivity == null && status == "PLANNED" && parsedMileage == currentOdometer && parsedDist > 0) {
                         currentOdometer + parsedDist
                     } else {
                         parsedMileage

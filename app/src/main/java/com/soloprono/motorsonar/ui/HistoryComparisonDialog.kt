@@ -373,7 +373,11 @@ fun EngineNoiseComparisonDialog(
                                         )
                                         Spacer(modifier = Modifier.height(2.dp))
                                         Text(
-                                            text = scan1.urgency.replace("_", " "),
+                                            text = when (scan1.urgency) {
+                                                "SAFE" -> appString(R.string.status_healthy_plain)
+                                                "STOP_DRIVING" -> appString(R.string.status_urgent_plain)
+                                                else -> appString(R.string.status_attention_plain)
+                                            },
                                             fontSize = 10.sp,
                                             color = if (scan1.healthScore >= 80) SafeGreen else AlertRed,
                                             fontWeight = FontWeight.SemiBold
@@ -403,7 +407,11 @@ fun EngineNoiseComparisonDialog(
                                         )
                                         Spacer(modifier = Modifier.height(2.dp))
                                         Text(
-                                            text = scan2.urgency.replace("_", " "),
+                                            text = when (scan2.urgency) {
+                                                "SAFE" -> appString(R.string.status_healthy_plain)
+                                                "STOP_DRIVING" -> appString(R.string.status_urgent_plain)
+                                                else -> appString(R.string.status_attention_plain)
+                                            },
                                             fontSize = 10.sp,
                                             color = if (scan2.healthScore >= 80) SafeGreen else AlertRed,
                                             fontWeight = FontWeight.SemiBold

@@ -11,9 +11,13 @@ import android.os.Build
 import androidx.core.app.NotificationCompat
 import androidx.core.app.NotificationManagerCompat
 import androidx.core.content.ContextCompat
+import androidx.work.ExistingPeriodicWorkPolicy
+import androidx.work.PeriodicWorkRequestBuilder
+import androidx.work.WorkManager
 import com.soloprono.motorsonar.MainActivity
 import com.soloprono.motorsonar.R
 import com.soloprono.motorsonar.data.MaintenanceActivity
+import com.soloprono.motorsonar.data.TranslationManager
 import com.soloprono.motorsonar.data.VehicleProfile
 import java.util.concurrent.TimeUnit
 
@@ -30,8 +34,7 @@ object MaintenanceAlertManager {
     const val DESTINATION_PLANNER = "maintenance_planner"
 
     private const val CHANNEL_ID = "motorsonar_maintenance_alerts"
-    private const val CHANNEL_NAME = "Service Reminders"
-    private const val CHANNEL_DESC = "Alerts when scheduled vehicle maintenance or mileage service is due"
+    private const val UNIQUE_WORK_NAME = "motorsonar_daily_service_check"
     private const val NOTIFICATION_ID = 4102
     private const val PREFS_NAME = "motosonar_prefs"
     private const val KEY_LAST_NOTIFIED_SIGNATURE = "last_maintenance_notified_sig"
@@ -95,6 +98,36 @@ object MaintenanceAlertManager {
         )
     }
 
+    fun buildNextRecurringActivity(
+        completed: MaintenanceActivity,
+        nowMs: Long = System.currentTimeMillis()
+    ): MaintenanceActivity? {
+        if (completed.intervalDays <= 0 && completed.intervalMiles <= 0) return null
+        val dayMs = TimeUnit.DAYS.toMillis(1)
+        val nextDateMs = if (completed.intervalDays > 0) {
+            nowMs + completed.intervalDays * dayMs
+        } else {
+            nowMs + 90L * dayMs
+        }
+        val nextMileage = if (completed.intervalMiles > 0 && completed.mileage > 0) {
+            completed.mileage + completed.intervalMiles
+        } else {
+            0
+        }
+        return MaintenanceActivity(
+            vehicleName = completed.vehicleName,
+            title = completed.title,
+            type = completed.type,
+            status = "PLANNED",
+            dateEpochMs = nextDateMs,
+            cost = completed.cost,
+            notes = completed.notes,
+            mileage = nextMileage,
+            intervalMiles = completed.intervalMiles,
+            intervalDays = completed.intervalDays
+        )
+    }
+
     fun formatDueSummary(item: DueMaintenanceItem, distanceUnit: String = "km"): String {
         val dist = item.distanceRemaining
         val days = item.daysRemaining
@@ -105,6 +138,25 @@ object MaintenanceAlertManager {
             days != null && days == 0 -> "Due today"
             days != null -> "Due in ${days}d"
             else -> "Due soon"
+        }
+    }
+
+    fun formatDueSummary(context: Context, item: DueMaintenanceItem, distanceUnit: String = "km"): String {
+        val dist = item.distanceRemaining
+        val days = item.daysRemaining
+        return when {
+            dist != null && dist <= 0 ->
+                TranslationManager.getString(context, R.string.due_overdue_distance, kotlin.math.abs(dist), distanceUnit)
+            days != null && days < 0 ->
+                TranslationManager.getString(context, R.string.due_overdue_days, kotlin.math.abs(days).coerceAtLeast(1))
+            dist != null ->
+                TranslationManager.getString(context, R.string.due_in_distance, dist, distanceUnit)
+            days != null && days == 0 ->
+                TranslationManager.getString(context, R.string.due_today)
+            days != null ->
+                TranslationManager.getString(context, R.string.due_in_days, days)
+            else ->
+                TranslationManager.getString(context, R.string.due_soon)
         }
     }
 
@@ -123,16 +175,39 @@ object MaintenanceAlertManager {
         if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
             val manager = context.getSystemService(Context.NOTIFICATION_SERVICE) as? NotificationManager
                 ?: return
+            val channelName = TranslationManager.getString(context, R.string.settings_maintenance_alerts_title)
+            val channelDesc = TranslationManager.getString(context, R.string.settings_maintenance_alerts_desc)
             if (manager.getNotificationChannel(CHANNEL_ID) == null) {
                 val channel = NotificationChannel(
                     CHANNEL_ID,
-                    CHANNEL_NAME,
+                    channelName,
                     NotificationManager.IMPORTANCE_DEFAULT
                 ).apply {
-                    description = CHANNEL_DESC
+                    description = channelDesc
                 }
                 manager.createNotificationChannel(channel)
             }
+        }
+    }
+
+    fun scheduleDailyCheck(context: Context) {
+        try {
+            val request = PeriodicWorkRequestBuilder<MaintenanceAlertWorker>(24, TimeUnit.HOURS)
+                .setInitialDelay(12, TimeUnit.HOURS)
+                .build()
+            WorkManager.getInstance(context.applicationContext).enqueueUniquePeriodicWork(
+                UNIQUE_WORK_NAME,
+                ExistingPeriodicWorkPolicy.KEEP,
+                request
+            )
+        } catch (_: Exception) {
+        }
+    }
+
+    fun cancelDailyCheck(context: Context) {
+        try {
+            WorkManager.getInstance(context.applicationContext).cancelUniqueWork(UNIQUE_WORK_NAME)
+        } catch (_: Exception) {
         }
     }
 
@@ -159,14 +234,15 @@ object MaintenanceAlertManager {
         val topItem = dueItems.first()
         val overdueCount = dueItems.count { it.isOverdue }
         val title = if (overdueCount > 0) {
-            "Service Overdue: ${topItem.activity.vehicleName}"
+            TranslationManager.getString(context, R.string.notif_service_overdue_title, topItem.activity.vehicleName)
         } else {
-            "Service Reminder: ${topItem.activity.vehicleName}"
+            TranslationManager.getString(context, R.string.notif_service_due_title, topItem.activity.vehicleName)
         }
+        val summary = formatDueSummary(context, topItem, distanceUnit)
         val body = if (dueItems.size == 1) {
-            "${topItem.activity.title} (${formatDueSummary(topItem, distanceUnit)}). Tap to open Service log."
+            TranslationManager.getString(context, R.string.notif_service_single_body, topItem.activity.title, summary)
         } else {
-            "${topItem.activity.title} and ${dueItems.size - 1} more service item(s) need attention."
+            TranslationManager.getString(context, R.string.notif_service_multi_body, topItem.activity.title, dueItems.size - 1)
         }
 
         val openIntent = Intent(context, MainActivity::class.java).apply {

@@ -7,6 +7,7 @@ import android.util.Log
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.ViewModelProvider
 import androidx.lifecycle.viewModelScope
+import com.soloprono.motorsonar.R
 import com.soloprono.motorsonar.audio.EngineSoundProcessor
 import com.soloprono.motorsonar.data.BackupOperationResult
 import com.soloprono.motorsonar.data.DiagnosticRecord
@@ -29,6 +30,21 @@ import kotlinx.coroutines.delay
 import kotlinx.coroutines.flow.*
 import kotlinx.coroutines.launch
 import java.io.File
+
+data class PendingAudioAnalysis(
+    val audioFile: File,
+    val vehicleName: String,
+    val vehicleType: String,
+    val vehicleYear: Int,
+    val vehicleOdometer: Int,
+    val distanceUnit: String,
+    val dspSummary: String,
+    val customTag: String,
+    val userNotes: String,
+    val sensitivity: String,
+    val isBaseline: Boolean,
+    val baselineScan: EngineScan?
+)
 
 @OptIn(ExperimentalCoroutinesApi::class)
 class EngineSoundViewModel(private val repository: EngineScanRepository) : ViewModel() {
@@ -73,8 +89,10 @@ class EngineSoundViewModel(private val repository: EngineScanRepository) : ViewM
         viewModelScope.launch {
             UserPreferencesManager.getInstance(context).setNotificationsEnabled(enabled)
             if (enabled) {
+                MaintenanceAlertManager.scheduleDailyCheck(context)
                 evaluateMaintenanceNotifications(context, force = true)
             } else {
+                MaintenanceAlertManager.cancelDailyCheck(context)
                 MaintenanceAlertManager.cancelNotifications(context)
             }
         }
@@ -119,6 +137,9 @@ class EngineSoundViewModel(private val repository: EngineScanRepository) : ViewM
     private val _scanError = MutableStateFlow<String?>(null)
     val scanError: StateFlow<String?> = _scanError
 
+    private val _pendingAudioAnalysis = MutableStateFlow<PendingAudioAnalysis?>(null)
+    val pendingAudioAnalysis: StateFlow<PendingAudioAnalysis?> = _pendingAudioAnalysis
+
     private val _backupStatusMessage = MutableStateFlow<String?>(null)
     val backupStatusMessage: StateFlow<String?> = _backupStatusMessage
 
@@ -127,6 +148,17 @@ class EngineSoundViewModel(private val repository: EngineScanRepository) : ViewM
 
     fun clearScanError() {
         _scanError.value = null
+    }
+
+    fun discardPendingAnalysis() {
+        val pending = _pendingAudioAnalysis.value
+        _pendingAudioAnalysis.value = null
+        _scanError.value = null
+        if (pending != null) {
+            try {
+                if (pending.audioFile.exists()) pending.audioFile.delete()
+            } catch (_: Exception) {}
+        }
     }
 
     fun clearBackupStatusMessage() {
@@ -307,8 +339,13 @@ class EngineSoundViewModel(private val repository: EngineScanRepository) : ViewM
             )) {
                 is BackupOperationResult.Success -> {
                     val s = res.summary
-                    _backupStatusMessage.value =
-                        "Saved ${s.vehiclesCount} vehicle(s), ${s.scansCount} scan(s), and ${s.activitiesCount} service item(s)."
+                    _backupStatusMessage.value = TranslationManager.getString(
+                        context,
+                        R.string.backup_saved_summary,
+                        s.vehiclesCount,
+                        s.scansCount,
+                        s.activitiesCount
+                    )
                 }
                 is BackupOperationResult.Error -> {
                     _backupStatusMessage.value = res.message
@@ -327,9 +364,24 @@ class EngineSoundViewModel(private val repository: EngineScanRepository) : ViewM
                     val s = res.summary
                     refreshBaseline(_vehicleName.value)
                     evaluateMaintenanceNotifications(context, force = false)
-                    val dupNote = if (s.skippedDuplicates > 0) " (${s.skippedDuplicates} duplicates skipped)" else ""
-                    _backupStatusMessage.value =
-                        "Restored ${s.vehiclesCount} vehicle(s), ${s.scansCount} scan(s), and ${s.activitiesCount} service item(s)$dupNote."
+                    _backupStatusMessage.value = if (s.skippedDuplicates > 0) {
+                        TranslationManager.getString(
+                            context,
+                            R.string.backup_restored_with_dups,
+                            s.vehiclesCount,
+                            s.scansCount,
+                            s.activitiesCount,
+                            s.skippedDuplicates
+                        )
+                    } else {
+                        TranslationManager.getString(
+                            context,
+                            R.string.backup_restored_summary,
+                            s.vehiclesCount,
+                            s.scansCount,
+                            s.activitiesCount
+                        )
+                    }
                 }
                 is BackupOperationResult.Error -> {
                     _backupStatusMessage.value = res.message
@@ -483,6 +535,7 @@ class EngineSoundViewModel(private val repository: EngineScanRepository) : ViewM
 
     fun startScanning(context: Context) {
         stopAudio()
+        discardPendingAnalysis()
         _aiInsight.value = null
         _scanError.value = null
         val isBaseline = _isCustomBaselineRequested.value
@@ -493,58 +546,28 @@ class EngineSoundViewModel(private val repository: EngineScanRepository) : ViewM
         val tag = _currentRecordingTag.value
         val notes = _currentRecordingNotes.value
         val sensitivity = _diagnosticSensitivity.value
+        val baselineSnapshot = if (isBaseline) null else _currentVehicleBaseline.value
 
         processor.startScan(
             context = context,
             vehicleType = activeType,
             onAudioCaptured = { captured ->
+                val pending = PendingAudioAnalysis(
+                    audioFile = captured.wavFile,
+                    vehicleName = activeName,
+                    vehicleType = activeType,
+                    vehicleYear = activeProfile?.year ?: 0,
+                    vehicleOdometer = activeProfile?.odometer ?: 0,
+                    distanceUnit = distUnit,
+                    dspSummary = captured.dspSummary,
+                    customTag = tag,
+                    userNotes = notes,
+                    sensitivity = sensitivity,
+                    isBaseline = isBaseline,
+                    baselineScan = baselineSnapshot
+                )
                 viewModelScope.launch {
-                    _isAiAnalyzingAudio.value = true
-                    when (val aiResult = GeminiDiagnosticManager.analyzeRecordedAudio(
-                        context = context,
-                        audioFile = captured.wavFile,
-                        vehicleName = activeName,
-                        vehicleType = activeType,
-                        vehicleYear = activeProfile?.year ?: 0,
-                        vehicleOdometer = activeProfile?.odometer ?: 0,
-                        distanceUnit = distUnit,
-                        dspSummary = captured.dspSummary,
-                        customTag = tag,
-                        userNotes = notes,
-                        sensitivity = sensitivity,
-                        isBaseline = isBaseline
-                    )) {
-                        is GeminiResult.Success -> {
-                            if (isBaseline) {
-                                repository.clearBaselineForVehicle(activeName)
-                            }
-                            val completedScan = aiResult.data.copy(isBaseline = isBaseline)
-                            val rowId = repository.insertScan(completedScan)
-                            val savedScan = completedScan.copy(id = rowId.toInt())
-
-                            val diagRecord = DiagnosticRecord(
-                                vehicleName = savedScan.vehicleName,
-                                timestamp = savedScan.timestamp,
-                                soundFrequencyData = savedScan.rawAudioAnalysisSummary.ifBlank { captured.dspSummary },
-                                healthStatus = savedScan.urgency,
-                                healthScore = savedScan.healthScore,
-                                aiDiagnosticSummary = savedScan.issueName
-                            )
-                            repository.insertDiagnosticRecord(diagRecord)
-
-                            refreshBaseline(activeName)
-                            _selectedScan.value = savedScan
-                            _isCustomBaselineRequested.value = false
-                            _currentRecordingNotes.value = ""
-                        }
-                        is GeminiResult.Error -> {
-                            try {
-                                if (captured.wavFile.exists()) captured.wavFile.delete()
-                            } catch (_: Exception) {}
-                            _scanError.value = aiResult.userFriendlyMessage
-                        }
-                    }
-                    _isAiAnalyzingAudio.value = false
+                    runPendingAnalysis(context, pending)
                 }
             },
             onError = { errorMsg ->
@@ -554,11 +577,76 @@ class EngineSoundViewModel(private val repository: EngineScanRepository) : ViewM
         )
     }
 
+    fun retryPendingAnalysis(context: Context) {
+        val pending = _pendingAudioAnalysis.value ?: return
+        if (_isAiAnalyzingAudio.value) return
+        viewModelScope.launch {
+            runPendingAnalysis(context, pending)
+        }
+    }
+
+    private suspend fun runPendingAnalysis(context: Context, pending: PendingAudioAnalysis) {
+        _isAiAnalyzingAudio.value = true
+        _scanError.value = null
+        val languageCode = TranslationManager.selectedLanguage.value
+        when (val aiResult = GeminiDiagnosticManager.analyzeRecordedAudio(
+            context = context,
+            audioFile = pending.audioFile,
+            vehicleName = pending.vehicleName,
+            vehicleType = pending.vehicleType,
+            vehicleYear = pending.vehicleYear,
+            vehicleOdometer = pending.vehicleOdometer,
+            distanceUnit = pending.distanceUnit,
+            dspSummary = pending.dspSummary,
+            customTag = pending.customTag,
+            userNotes = pending.userNotes,
+            sensitivity = pending.sensitivity,
+            isBaseline = pending.isBaseline,
+            languageCode = languageCode,
+            baselineScan = pending.baselineScan
+        )) {
+            is GeminiResult.Success -> {
+                if (pending.isBaseline) {
+                    repository.clearBaselineForVehicle(pending.vehicleName)
+                }
+                val completedScan = aiResult.data.copy(isBaseline = pending.isBaseline)
+                val rowId = repository.insertScan(completedScan)
+                val savedScan = completedScan.copy(id = rowId.toInt())
+
+                val diagRecord = DiagnosticRecord(
+                    vehicleName = savedScan.vehicleName,
+                    timestamp = savedScan.timestamp,
+                    soundFrequencyData = savedScan.rawAudioAnalysisSummary.ifBlank { pending.dspSummary },
+                    healthStatus = savedScan.urgency,
+                    healthScore = savedScan.healthScore,
+                    aiDiagnosticSummary = savedScan.issueName
+                )
+                repository.insertDiagnosticRecord(diagRecord)
+
+                refreshBaseline(pending.vehicleName)
+                _pendingAudioAnalysis.value = null
+                _selectedScan.value = savedScan
+                _isCustomBaselineRequested.value = false
+                _currentRecordingNotes.value = ""
+            }
+            is GeminiResult.Error -> {
+                // Keep recorded WAV file so the user can retry analysis once back online
+                _pendingAudioAnalysis.value = pending
+                _scanError.value = aiResult.userFriendlyMessage
+            }
+        }
+        _isAiAnalyzingAudio.value = false
+    }
+
     fun fetchAiInsight(context: Context, scan: EngineScan) {
         viewModelScope.launch {
             _isAiLoading.value = true
             _aiInsight.value = null
-            when (val result = GeminiDiagnosticManager.analyzeEngineScan(context, scan)) {
+            when (val result = GeminiDiagnosticManager.analyzeEngineScan(
+                context = context,
+                scan = scan,
+                languageCode = TranslationManager.selectedLanguage.value
+            )) {
                 is GeminiResult.Success -> {
                     _aiInsight.value = result.data
                 }
@@ -678,6 +766,42 @@ class EngineSoundViewModel(private val repository: EngineScanRepository) : ViewM
         }
     }
 
+    /**
+     * Marks a planned activity as completed and, if it has a recurring interval (days or distance),
+     * automatically schedules the next planned occurrence. Returns true when a next cycle was created.
+     */
+    fun completeActivityAndRenew(
+        activity: MaintenanceActivity,
+        completedOdometer: Int,
+        onRenewed: (Boolean) -> Unit = {}
+    ) {
+        viewModelScope.launch {
+            val nowMs = System.currentTimeMillis()
+            val effectiveMileage = completedOdometer.takeIf { it > 0 } ?: activity.mileage
+            repository.insertActivity(
+                activity.copy(
+                    status = "COMPLETED",
+                    dateEpochMs = nowMs,
+                    mileage = effectiveMileage
+                )
+            )
+            val nextPlanned = MaintenanceAlertManager.buildNextRecurringActivity(
+                completed = activity.copy(
+                    status = "COMPLETED",
+                    dateEpochMs = nowMs,
+                    mileage = effectiveMileage
+                ),
+                nowMs = nowMs
+            )
+            if (nextPlanned != null) {
+                repository.insertActivity(nextPlanned)
+                onRenewed(true)
+            } else {
+                onRenewed(false)
+            }
+        }
+    }
+
     fun deleteActivity(id: Int) {
         viewModelScope.launch {
             repository.deleteActivityById(id)
@@ -687,6 +811,7 @@ class EngineSoundViewModel(private val repository: EngineScanRepository) : ViewM
     fun clearHistory() {
         stopAudio()
         stopScanning()
+        discardPendingAnalysis()
         viewModelScope.launch {
             repository.clearAll()
             _selectedScan.value = null

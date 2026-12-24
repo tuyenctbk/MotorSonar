@@ -45,6 +45,42 @@ object GeminiDiagnosticManager {
     private const val PRIMARY_TIMEOUT_MS = 25_000L
     private const val FALLBACK_TIMEOUT_MS = 35_000L
 
+    private val languageNames = mapOf(
+        "en" to "English",
+        "ar" to "Arabic",
+        "de" to "German",
+        "es" to "Spanish",
+        "fr" to "French",
+        "hi" to "Hindi",
+        "id" to "Indonesian",
+        "it" to "Italian",
+        "ja" to "Japanese",
+        "ko" to "Korean",
+        "nl" to "Dutch",
+        "pl" to "Polish",
+        "pt" to "Portuguese",
+        "ru" to "Russian",
+        "sv" to "Swedish",
+        "th" to "Thai",
+        "tr" to "Turkish",
+        "uk" to "Ukrainian",
+        "vi" to "Vietnamese",
+        "zh" to "Simplified Chinese"
+    )
+
+    internal fun languageDisplayName(langCode: String): String =
+        languageNames[langCode.lowercase()] ?: "English"
+
+    internal fun buildLanguageInstruction(langCode: String): String {
+        val code = langCode.lowercase()
+        val langName = languageDisplayName(code)
+        return if (code == "en") {
+            "Respond in plain, everyday English."
+        } else {
+            "Write ALL human-readable response text and JSON string values in $langName (keep JSON keys and enum values like SAFE/SCHEDULE_CHECK/STOP_DRIVING or GOOD/ATTENTION/CRITICAL strictly in English)."
+        }
+    }
+
     private fun hasConfiguredApiKey(): Boolean {
         val key = BuildConfig.GEMINI_API_KEY
         return key.isNotBlank() &&
@@ -329,10 +365,13 @@ object GeminiDiagnosticManager {
      */
     suspend fun analyzeEngineScan(
         context: Context,
-        scan: EngineScan
+        scan: EngineScan,
+        languageCode: String = TranslationManager.selectedLanguage.value
     ): GeminiResult<String> {
+        val langInstruction = buildLanguageInstruction(languageCode)
         val prompt = """
             You are an expert master automotive diagnostic mechanic and acoustic engineer.
+            $langInstruction
             Analyze the following vehicle engine sound report:
             - Vehicle: ${scan.vehicleName} (${scan.vehicleType})
             - Operating Condition Tag: ${scan.customTag.ifBlank { "Not specified" }}
@@ -358,6 +397,59 @@ object GeminiDiagnosticManager {
      * Sends a real recorded audio clip (WAV or M4A) plus measured DSP telemetry to Gemini multimodal AI
      * and returns a structured EngineScan. Never substitutes mock or random placeholder faults on failure.
      */
+    internal fun buildAudioDiagnosticPrompt(
+        vehicleDetails: String,
+        customTag: String,
+        userNotes: String,
+        dspSummary: String,
+        sensitivity: String,
+        languageCode: String,
+        baselineScan: EngineScan? = null
+    ): String {
+        val sensitivityInstruction = when (sensitivity) {
+            "High" -> "Use HIGH diagnostic sensitivity: report even subtle early-stage ticking, belt slip, bearing whine, or irregular idle rhythms."
+            "Low" -> "Use LOW diagnostic sensitivity: flag only clear, pronounced mechanical faults and ignore minor ambient noise."
+            else -> "Use STANDARD diagnostic sensitivity: balance precision and recall for real-world garage/driveway recordings."
+        }
+        val langInstruction = buildLanguageInstruction(languageCode)
+        val baselineSection = if (baselineScan != null) {
+            """
+            - Saved Healthy Reference Baseline for this Vehicle:
+              * Baseline Health Score: ${baselineScan.healthScore}/100
+              * Baseline Issue Label: ${baselineScan.issueName}
+              * Baseline Audio Telemetry: ${baselineScan.rawAudioAnalysisSummary.ifBlank { "Not recorded" }}
+              Compare the new recording directly against this baseline when judging acoustic drift, loudness change, RPM shift, or emerging wear.
+            """.trimIndent()
+        } else {
+            "- Saved Healthy Reference Baseline: None saved yet for this vehicle."
+        }
+
+        return """
+            You are a friendly, trustworthy master automotive mechanic explaining engine health in plain, everyday language.
+            $langInstruction
+            Listen carefully to the attached engine audio recording and evaluate it together with the telemetry below:
+            - Vehicle: $vehicleDetails
+            - Operating Condition: ${customTag.ifBlank { "Normal idle" }}
+            - Driver Notes: ${userNotes.ifBlank { "None provided" }}
+            - Measured Audio Telemetry: ${dspSummary.ifBlank { "Raw audio capture" }}
+            - Sensitivity Mode: $sensitivityInstruction
+            $baselineSection
+
+            If the audio contains mostly silence, voice, or non-engine background noise instead of an engine, state that clearly in issueName/issueDescription with urgency "SCHEDULE_CHECK" and advise re-recording closer to the engine.
+
+            Return ONLY a raw JSON object matching this exact schema:
+            {
+              "healthScore": integer between 0 and 100,
+              "issueName": "concise name of the detected acoustic signature or healthy idle summary",
+              "issueDescription": "detailed explanation grounded in what you actually hear in the clip (mentioning changes vs baseline if provided)",
+              "urgency": "exactly one of SAFE, SCHEDULE_CHECK, STOP_DRIVING",
+              "repairCostEstimate": "realistic USD repair range like '${'$'}0' or '${'$'}80 - ${'$'}180'",
+              "mechanicPhrase": "precise technical phrase to tell a shop service advisor",
+              "mechanicRecommendation": "actionable inspection and maintenance next steps"
+            }
+        """.trimIndent()
+    }
+
     suspend fun analyzeRecordedAudio(
         context: Context,
         audioFile: File,
@@ -370,7 +462,9 @@ object GeminiDiagnosticManager {
         customTag: String = "",
         userNotes: String = "",
         sensitivity: String = "Standard",
-        isBaseline: Boolean = false
+        isBaseline: Boolean = false,
+        languageCode: String = TranslationManager.selectedLanguage.value,
+        baselineScan: EngineScan? = null
     ): GeminiResult<EngineScan> = withContext(Dispatchers.IO) {
         if (!audioFile.exists() || audioFile.length() == 0L) {
             return@withContext GeminiResult.Error(
@@ -393,40 +487,21 @@ object GeminiDiagnosticManager {
             else -> "audio/wav"
         }
 
-        val sensitivityInstruction = when (sensitivity) {
-            "High" -> "Use HIGH diagnostic sensitivity: report even subtle early-stage ticking, belt slip, bearing whine, or irregular idle rhythms."
-            "Low" -> "Use LOW diagnostic sensitivity: flag only clear, pronounced mechanical faults and ignore minor ambient noise."
-            else -> "Use STANDARD diagnostic sensitivity: balance precision and recall for real-world garage/driveway recordings."
-        }
-
         val vehicleDetails = buildString {
             if (vehicleYear > 0) append("$vehicleYear ")
             append("$vehicleName ($vehicleType)")
             if (vehicleOdometer > 0) append(" — Odometer: $vehicleOdometer $distanceUnit")
         }
 
-        val promptText = """
-            You are a friendly, trustworthy master automotive mechanic explaining engine health in plain, everyday language.
-            Listen carefully to the attached engine audio recording and evaluate it together with the telemetry below:
-            - Vehicle: $vehicleDetails
-            - Operating Condition: ${customTag.ifBlank { "Normal idle" }}
-            - Driver Notes: ${userNotes.ifBlank { "None provided" }}
-            - Measured Audio Telemetry: ${dspSummary.ifBlank { "Raw audio capture" }}
-            - Sensitivity Mode: $sensitivityInstruction
-
-            If the audio contains mostly silence, voice, or non-engine background noise instead of an engine, state that clearly in issueName/issueDescription with urgency "SCHEDULE_CHECK" and advise re-recording closer to the engine.
-
-            Return ONLY a raw JSON object matching this exact schema:
-            {
-              "healthScore": integer between 0 and 100,
-              "issueName": "concise name of the detected acoustic signature or 'Healthy Engine Acoustics'",
-              "issueDescription": "detailed technical explanation grounded in what you actually hear in the clip",
-              "urgency": "exactly one of SAFE, SCHEDULE_CHECK, STOP_DRIVING",
-              "repairCostEstimate": "realistic USD repair range like '${'$'}0' or '${'$'}80 - ${'$'}180'",
-              "mechanicPhrase": "precise technical phrase to tell a shop service advisor",
-              "mechanicRecommendation": "actionable inspection and maintenance next steps"
-            }
-        """.trimIndent()
+        val promptText = buildAudioDiagnosticPrompt(
+            vehicleDetails = vehicleDetails,
+            customTag = customTag,
+            userNotes = userNotes,
+            dspSummary = dspSummary,
+            sensitivity = sensitivity,
+            languageCode = languageCode,
+            baselineScan = baselineScan
+        )
 
         val bytes = try {
             audioFile.readBytes()
@@ -497,14 +572,17 @@ object GeminiDiagnosticManager {
         context: Context,
         jpegBytes: ByteArray,
         vehicleName: String,
-        vehicleType: String
+        vehicleType: String,
+        languageCode: String = TranslationManager.selectedLanguage.value
     ): GeminiResult<CameraInspectionResult> = withContext(Dispatchers.IO) {
         if (jpegBytes.isEmpty()) {
             return@withContext GeminiResult.Error("Captured image was empty. Please try again.")
         }
 
+        val langInstruction = buildLanguageInstruction(languageCode)
         val promptText = """
             You are a certified automotive technician performing a visual engine bay inspection for a $vehicleName ($vehicleType).
+            $langInstruction
             Inspect the attached photograph carefully. Identify the visible engine component(s) (e.g., serpentine belt, alternator pulley, valve cover gasket, battery terminals, coolant hoses, air intake, brake fluid reservoir, or note if the photo is not an engine bay).
             Look for concrete visual signs of wear: belt cracking/fraying, oil seepage/leaks, coolant crust/residue, corroded terminals, loose clamps, or clean normal condition.
 

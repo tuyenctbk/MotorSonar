@@ -15,14 +15,14 @@
 
     <string name="check_hero_cta">Escuchar motor</string>
     <string name="stop_scan">Detener</string>
-    <string name="check_hero_idle_hint">Acerca el teléfono al motor y toca para escuchar</string>
+    <string name="check_hero_idle_hint">Acerca al motor y pulsa</string>
     <string name="check_hero_listening">Escuchando… %1$ds</string>
     <string name="check_photo_action">Foto</string>
     <string name="check_mechanic_action">Mecánicos</string>
     <string name="check_add_details">Añadir detalles</string>
     <string name="check_hide_details">Ocultar detalles</string>
     <string name="check_save_reference_label">Guardar como referencia</string>
-    <string name="check_save_reference_desc">Compara futuras revisiones con este sonido</string>
+    <string name="check_save_reference_desc">Base para futuros chequeos</string>
     <string name="due_maintenance_view_planner">Ver</string>
 
     <string name="visualizer_live_spectrum">ESPECTRO EN VIVO</string>
@@ -40,7 +40,7 @@
     <string name="status_cancelled">Revisión cancelada</string>
 
     <string name="diagnostic_context_notes">Notas</string>
-    <string name="scan_context_placeholder">ej. golpeteo al ralentí, chirrido en frío</string>
+    <string name="scan_context_placeholder">Ruido, chirrido, notas…</string>
     <string name="tag_cold_start">Arranque frío</string>
     <string name="tag_idling">Ralentí</string>
     <string name="tag_accelerating">Acelerando</string>
@@ -53,25 +53,25 @@
     <string name="onboarding_finish">Empezar</string>
     <string name="onboarding_step1_badge">SEGURIDAD</string>
     <string name="onboarding_step1_title">1. Estaciona seguro</string>
-    <string name="onboarding_step1_desc">Pon Parking o Neutro con el freno puesto. Deja el motor al ralentí en un espacio ventilado.</string>
+    <string name="onboarding_step1_desc">Estaciona plano al aire libre.</string>
     <string name="onboarding_step2_badge">DISTANCIA</string>
     <string name="onboarding_step2_title">2. Mantén firme</string>
-    <string name="onboarding_step2_desc">Sostén el teléfono a 30–60 cm del motor. Aléjate de piezas calientes y correas.</string>
+    <string name="onboarding_step2_desc">Mantén 30–60 cm del motor.</string>
     <string name="onboarding_step3_badge">MICRÓFONO</string>
     <string name="onboarding_step3_title">3. Apunta el micrófono</string>
-    <string name="onboarding_step3_desc">Apunta el micrófono inferior hacia el bloque del motor para una grabación clara.</string>
+    <string name="onboarding_step3_desc">Apunta el micro al motor.</string>
     <string name="onboarding_step4_badge">SILENCIO</string>
     <string name="onboarding_step4_title">4. Reduce el ruido</string>
-    <string name="onboarding_step4_desc">Evita hablar, el viento o el tráfico intenso mientras escucha.</string>
+    <string name="onboarding_step4_desc">Evita viento y ruido.</string>
 
     <string name="logbook_scans">Revisiones</string>
     <string name="logbook_service">Servicio</string>
     <string name="logbook_no_scans_title">Sin revisiones aún</string>
-    <string name="logbook_no_scans_desc">Haz tu primera revisión del motor para seguir su estado.</string>
+    <string name="logbook_no_scans_desc">Haz un chequeo para ver salud.</string>
     <string name="logbook_no_service_title">Sin servicios registrados</string>
-    <string name="logbook_no_service_desc">Registra cambios de aceite o revisiones para recibir recordatorios.</string>
+    <string name="logbook_no_service_desc">Registra servicios para alertas.</string>
     <string name="logbook_add_service">Añadir servicio</string>
-    <string name="logbook_reference_badge">Ref</string>
+    <string name="logbook_reference_badge">Base</string>
     <string name="logbook_mark_done">Listo</string>
     <string name="logbook_upcoming_header">Próximos y pendientes</string>
     <string name="logbook_completed_header">Completados</string>
@@ -90,7 +90,7 @@
     <string name="default_service_title">Servicio de rutina</string>
 
     <string name="compare_noise_title">Comparar revisiones</string>
-    <string name="compare_noise_subtitle">Observa cambios de sonido y salud entre dos revisiones</string>
+    <string name="compare_noise_subtitle">Compara sonido y salud</string>
     <string name="select_scan_1">Primera revisión (A)</string>
     <string name="select_scan_2">Segunda revisión (B)</string>
     <string name="comparison_acoustic_delta_header">CAMBIOS</string>
@@ -116,7 +116,6 @@
     <string name="report_ask_ai_more">Más detalles</string>
     <string name="set_as_baseline_action">Fijar como referencia</string>
     <string name="baseline_updated_toast">Referencia actualizada</string>
-    <string name="hourly_labor_rate_label">Tarifa taller: </string>
     <string name="parts_label_value">Piezas: %1$s</string>
     <string name="labor_label_value">Mano de obra: %1$s (%2$.1f h)</string>
     <string name="parts_quality_budget">Económicas</string>
@@ -125,7 +124,7 @@
     <string name="export_pdf_report">Compartir PDF</string>
     <string name="pdf_failed_toast">No se pudo crear el informe PDF.</string>
     <string name="delete_diagnostic_scan">¿Eliminar revisión?</string>
-    <string name="delete_confirm_desc">Esto elimina permanentemente esta revisión y su audio.</string>
+    <string name="delete_confirm_desc">Elimina el chequeo y audio.</string>
 
     <string name="align_engine_component">Encuadra la pieza del motor</string>
     <string name="camera_toggle_torch">Linterna</string>
@@ -135,7 +134,7 @@
     <string name="use_inspection_notes">Guardar en notas</string>
     <string name="toast_visual_note_added">Hallazgos de foto añadidos a notas</string>
     <string name="camera_permission_required">Acceso a cámara</string>
-    <string name="camera_permission_desc">Permite la cámara para revisar correas, mangueras y fugas, o elige una foto de tu galería.</string>
+    <string name="camera_permission_desc">Permite cámara o elige foto.</string>
     <string name="grant_camera_access">Permitir cámara</string>
     <string name="camera_photo_process_error">No se pudo leer la foto. Intenta de nuevo.</string>
     <string name="camera_init_error">No se pudo iniciar la cámara.</string>
@@ -148,7 +147,7 @@
     <string name="open_in_maps">Abrir Maps</string>
     <string name="search_on_google_maps">Buscar en Google Maps</string>
     <string name="locate_mechanics_gps">Abrir talleres cercanos en Maps</string>
-    <string name="enable_gps_mechanics_hint">Permite ubicación para ordenar talleres por distancia.</string>
+    <string name="enable_gps_mechanics_hint">Permite ubicación para ordenar.</string>
     <string name="allow_gps">Permitir</string>
     <string name="searching_nearby_mechanics">Buscando talleres…</string>
     <string name="source_gemini_maps">Google Maps</string>
@@ -181,21 +180,21 @@
     <string name="vehicle_scans_count">%1$d revisiones</string>
     <string name="edit_vehicle_cd">Editar</string>
     <string name="delete_vehicle_cd">Eliminar</string>
-    <string name="configure_vehicle_profile_desc">Configura tu vehículo para mejores diagnósticos y alertas.</string>
+    <string name="configure_vehicle_profile_desc">Mejora chequeos y alertas.</string>
     <string name="vehicle_name_label">Nombre del vehículo</string>
-    <string name="vehicle_name_placeholder">ej. Honda Civic, Yamaha MT-07</string>
+    <string name="vehicle_name_placeholder">ej. Mi coche</string>
     <string name="vehicle_year_label">Año</string>
     <string name="vehicle_odometer_label">Odómetro (%1$s)</string>
     <string name="vehicle_category">Tipo</string>
     <string name="car">Coche</string>
     <string name="motorcycle">Moto</string>
-    <string name="scooter">Scooter</string>
+    <string name="scooter">Escúter</string>
     <string name="vehicle_profile_suffix">Motor de %1$s</string>
 
     <string name="settings_title">Ajustes</string>
     <string name="settings_garage_count">%1$d guardados</string>
     <string name="settings_display_theme_section">Tema</string>
-    <string name="theme_system_adaptive">Auto</string>
+    <string name="theme_system_adaptive">Sistema</string>
     <string name="theme_light">Claro</string>
     <string name="theme_dark">Oscuro</string>
     <string name="settings_language_title">Idioma</string>
@@ -203,13 +202,90 @@
     <string name="settings_maintenance_alerts_title">Alertas de servicio</string>
     <string name="settings_maintenance_alerts_desc">Avisar cuando toque mantenimiento</string>
     <string name="settings_local_backup_title">Copia y restauración</string>
-    <string name="settings_about_backup_hint">Guarda o restaura tus vehículos, revisiones y servicios.</string>
+    <string name="settings_about_backup_hint">Exporta o restaura datos.</string>
     <string name="export_backup_action">Exportar</string>
     <string name="restore_backup_action">Restaurar</string>
     <string name="settings_scans_stored_count">%1$d revisiones guardadas</string>
     <string name="settings_clear_action">Borrar</string>
     <string name="clear_history_confirm_title">¿Borrar todo el historial?</string>
-    <string name="clear_history_confirm_desc">¿Eliminar %1$d revisiones y registros de servicio? Tus vehículos seguirán guardados.</string>
-    <string name="toast_notifications_off_inapp">Notificaciones desactivadas. Los avisos internos siguen activos.</string>
-    <string name="toast_mic_permission_required">Se necesita permiso de micrófono para escuchar el motor.</string>
+    <string name="clear_history_confirm_desc">¿Borrar %1$d chequeos y registros? Tus vehículos quedan.</string>
+    <string name="toast_notifications_off_inapp">Avisos apagados. Alertas en app activas.</string>
+    <string name="toast_mic_permission_required">Permite el micrófono.</string>
+
+    <!-- AI Retry, Status & Localized Alerts -->
+    <string name="retry_analysis_saved_hint">Audio guardado. Reintenta con conexión.</string>
+    <string name="status_good">Bien</string>
+    <string name="status_attention">Atención</string>
+    <string name="status_critical">Crítico</string>
+    <string name="edit_service_title">Editar servicio</string>
+    <string name="service_renewed_toast">Listo. Próximo servicio programado.</string>
+    <string name="due_overdue_distance">Vencido por %1$d %2$s</string>
+    <string name="due_overdue_days">Vencido %1$d d</string>
+    <string name="due_in_distance">Vence en %1$d %2$s</string>
+    <string name="due_today">Vence hoy</string>
+    <string name="due_in_days">Vence en %1$d d</string>
+    <string name="due_soon">Próximo</string>
+    <string name="notif_service_overdue_title">Servicio vencido: %1$s</string>
+    <string name="notif_service_due_title">Recordatorio: %1$s</string>
+    <string name="notif_service_single_body">%1$s (%2$s). Toca para ver.</string>
+    <string name="notif_service_multi_body">%1$s y %2$d más pendientes.</string>
+
+    <!-- PDF, Backup & Vehicle Types -->
+    <string name="pdf_report_title">Informe MotorSonar</string>
+    <string name="pdf_report_subtitle">Resumen acústico y visual</string>
+    <string name="pdf_captured_label">Fecha: %1$s</string>
+    <string name="pdf_footer_text">MotorSonar · Informe</string>
+    <string name="pdf_page_number">Página %1$d</string>
+    <string name="pdf_continued_header">%1$s (cont.)</string>
+    <string name="pdf_section_profile">1. VEHÍCULO Y NOTAS</string>
+    <string name="pdf_label_vehicle">Vehículo</string>
+    <string name="pdf_label_tag">Etiqueta</string>
+    <string name="pdf_label_notes">Notas</string>
+    <string name="pdf_year_suffix">Año %1$d</string>
+    <string name="pdf_tag_baseline">Referencia</string>
+    <string name="pdf_tag_standard">Chequeo normal</string>
+    <string name="pdf_no_notes">Sin notas.</string>
+    <string name="pdf_section_summary">2. RESUMEN</string>
+    <string name="pdf_no_description">Sin detalles.</string>
+    <string name="pdf_health_score_label">SALUD</string>
+    <string name="pdf_urgency_cost_line">%1$s · Est.: %2$s</string>
+    <string name="pdf_section_mechanic">3. NOTAS PARA MECÁNICO</string>
+    <string name="pdf_label_advisor_phrase">Qué decir</string>
+    <string name="pdf_label_next_steps">Próximos pasos</string>
+    <string name="pdf_default_phrase">Revisar ruido del motor.</string>
+    <string name="pdf_default_next_steps">Acudir a un mecánico.</string>
+    <string name="pdf_section_telemetry">4. DATOS DE AUDIO</string>
+    <string name="pdf_label_engine">Método</string>
+    <string name="pdf_label_metrics">Señal medida</string>
+    <string name="pdf_default_method">Análisis IA de audio</string>
+    <string name="pdf_no_telemetry">Sin métricas de audio.</string>
+    <string name="pdf_section_ai_insight">5. ANÁLISIS IA</string>
+    <string name="pdf_share_subject">Informe de MotorSonar</string>
+    <string name="pdf_share_body">Adjunto mi informe de motor.</string>
+    <string name="pdf_share_chooser">Compartir PDF</string>
+    <string name="backup_open_dest_error">No se pudo abrir el archivo.</string>
+    <string name="backup_export_error">Error al exportar.</string>
+    <string name="backup_invalid_file">Copia no válida.</string>
+    <string name="backup_restore_error">Error al restaurar.</string>
+    <string name="backup_read_error">No se pudo leer la copia.</string>
+    <string name="backup_saved_summary">Guardados: %1$d vehículos, %2$d chequeos, %3$d servicios.</string>
+    <string name="backup_restored_summary">Restaurados: %1$d vehículos, %2$d chequeos, %3$d servicios.</string>
+    <string name="backup_restored_with_dups">Restaurados: %1$d vehículos, %2$d chequeos, %3$d servicios (%4$d omitidos).</string>
+    <string name="camera_capture_error">Error al tomar foto.</string>
+    <string name="logbook_vs_ref">%1$s%2$d%% vs base</string>
+    <string name="hourly_labor_rate_value">Tarifa: $%1$d/h</string>
+    <string name="default_vehicle_name">Mi %1$s</string>
+    <string name="engine_inline_4">4 en línea</string>
+    <string name="engine_v6">V6</string>
+    <string name="engine_v8">V8</string>
+    <string name="engine_turbo_diesel">Turbodiésel</string>
+    <string name="engine_hybrid">Híbrido</string>
+    <string name="engine_single_cyl">Monocilíndrico</string>
+    <string name="engine_parallel_twin">Bicilíndrico paralelo</string>
+    <string name="engine_v_twin">V-Twin</string>
+    <string name="engine_inline_4_sport">4 en línea sport</string>
+    <string name="engine_50cc_2stroke">50cc 2 tiempos</string>
+    <string name="engine_125_cvt">125–150cc CVT</string>
+    <string name="engine_maxi_scooter">Maxi escúter</string>
+    <string name="engine_electric">Eléctrico</string>
 </resources>

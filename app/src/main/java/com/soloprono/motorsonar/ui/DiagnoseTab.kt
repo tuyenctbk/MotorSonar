@@ -108,6 +108,7 @@ fun DiagnoseTab(
     val unitsOfMeasurement by viewModel.unitsOfMeasurement.collectAsStateWithLifecycle()
     val isAiAnalyzingAudio by viewModel.isAiAnalyzingAudio.collectAsStateWithLifecycle()
     val scanError by viewModel.scanError.collectAsStateWithLifecycle()
+    val pendingRetry by viewModel.pendingAudioAnalysis.collectAsStateWithLifecycle()
     val currentTag by viewModel.currentRecordingTag.collectAsStateWithLifecycle()
     val currentNotes by viewModel.currentRecordingNotes.collectAsStateWithLifecycle()
 
@@ -176,7 +177,7 @@ fun DiagnoseTab(
                             style = MaterialTheme.typography.titleSmall,
                             color = contentColor
                         )
-                        val summary = MaintenanceAlertManager.formatDueSummary(topDue, distanceUnit)
+                        val summary = MaintenanceAlertManager.formatDueSummary(context, topDue, distanceUnit)
                         val extra = if (dueMaintenanceItems.size > 1) " (+${dueMaintenanceItems.size - 1})" else ""
                         Text(
                             text = "$summary$extra",
@@ -392,7 +393,7 @@ fun DiagnoseTab(
             }
         }
 
-        // Transparent Error Banner
+        // Transparent Error Banner with Offline Retry
         if (!scanError.isNullOrBlank()) {
             Spacer(modifier = Modifier.height(16.dp))
             Card(
@@ -411,25 +412,52 @@ fun DiagnoseTab(
                             modifier = Modifier.size(20.dp)
                         )
                         Spacer(modifier = Modifier.width(10.dp))
-                        Text(
-                            text = scanError ?: "",
-                            style = MaterialTheme.typography.bodySmall,
-                            color = MaterialTheme.colorScheme.onErrorContainer,
-                            modifier = Modifier.weight(1f)
-                        )
+                        Column(modifier = Modifier.weight(1f)) {
+                            Text(
+                                text = scanError ?: "",
+                                style = MaterialTheme.typography.bodySmall,
+                                color = MaterialTheme.colorScheme.onErrorContainer
+                            )
+                            if (pendingRetry != null) {
+                                Spacer(modifier = Modifier.height(4.dp))
+                                Text(
+                                    text = appString(R.string.retry_analysis_saved_hint),
+                                    style = MaterialTheme.typography.labelSmall,
+                                    color = MaterialTheme.colorScheme.onErrorContainer.copy(alpha = 0.8f)
+                                )
+                            }
+                        }
                     }
                     Row(
                         modifier = Modifier.fillMaxWidth(),
                         horizontalArrangement = Arrangement.End
                     ) {
+                        if (pendingRetry != null) {
+                            TextButton(
+                                onClick = { viewModel.retryPendingAnalysis(context) },
+                                enabled = !isAiAnalyzingAudio,
+                                modifier = Modifier
+                                    .heightIn(min = 48.dp)
+                                    .testTag("retry_analysis_button")
+                            ) {
+                                Text(
+                                    text = appString(R.string.retry),
+                                    color = MaterialTheme.colorScheme.onErrorContainer,
+                                    fontWeight = FontWeight.Bold
+                                )
+                            }
+                        }
                         TextButton(
-                            onClick = { viewModel.clearScanError() },
+                            onClick = {
+                                if (pendingRetry != null) viewModel.discardPendingAnalysis()
+                                else viewModel.clearScanError()
+                            },
                             modifier = Modifier.heightIn(min = 48.dp)
                         ) {
                             Text(
                                 text = appString(R.string.dismiss),
                                 color = MaterialTheme.colorScheme.onErrorContainer,
-                                fontWeight = FontWeight.Bold
+                                fontWeight = FontWeight.SemiBold
                             )
                         }
                     }

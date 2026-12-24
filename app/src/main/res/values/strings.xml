@@ -18,14 +18,14 @@
     <!-- Check / Engine Listening -->
     <string name="check_hero_cta">Listen to Engine</string>
     <string name="stop_scan">Stop</string>
-    <string name="check_hero_idle_hint">Hold phone near engine and tap to listen</string>
+    <string name="check_hero_idle_hint">Hold near engine and tap</string>
     <string name="check_hero_listening">Listening… %1$ds left</string>
     <string name="check_photo_action">Photo Check</string>
     <string name="check_mechanic_action">Find Mechanic</string>
     <string name="check_add_details">Add details</string>
     <string name="check_hide_details">Hide details</string>
     <string name="check_save_reference_label">Save as reference</string>
-    <string name="check_save_reference_desc">Compare future checks against this sound</string>
+    <string name="check_save_reference_desc">Baseline for future checks</string>
     <string name="due_maintenance_view_planner">View</string>
 
     <!-- Live Audio Status & Visualizer -->
@@ -45,7 +45,7 @@
 
     <!-- Optional Scan Context -->
     <string name="diagnostic_context_notes">Notes</string>
-    <string name="scan_context_placeholder">e.g. rattling at idle, squeak on cold start</string>
+    <string name="scan_context_placeholder">Rattle, squeak, notes…</string>
     <string name="tag_cold_start">Cold start</string>
     <string name="tag_idling">Idling</string>
     <string name="tag_accelerating">Accelerating</string>
@@ -59,24 +59,24 @@
     <string name="onboarding_finish">Start</string>
     <string name="onboarding_step1_badge">SAFETY</string>
     <string name="onboarding_step1_title">1. Park Safely</string>
-    <string name="onboarding_step1_desc">Shift to Park or Neutral with the brake set. Idle in an open, ventilated area.</string>
+    <string name="onboarding_step1_desc">Park flat with brake set in open air.</string>
     <string name="onboarding_step2_badge">DISTANCE</string>
     <string name="onboarding_step2_title">2. Hold Steady</string>
-    <string name="onboarding_step2_desc">Keep your phone 30–60 cm (12–24 in) from the engine. Stay clear of hot parts and belts.</string>
+    <string name="onboarding_step2_desc">Hold 30–60 cm from engine, away from heat.</string>
     <string name="onboarding_step3_badge">MIC AIM</string>
     <string name="onboarding_step3_title">3. Aim Microphone</string>
-    <string name="onboarding_step3_desc">Point the bottom mic toward the engine block for a clear recording.</string>
+    <string name="onboarding_step3_desc">Point bottom mic toward the engine.</string>
     <string name="onboarding_step4_badge">QUIET</string>
     <string name="onboarding_step4_title">4. Reduce Noise</string>
-    <string name="onboarding_step4_desc">Avoid talking, wind, or heavy traffic while listening.</string>
+    <string name="onboarding_step4_desc">Avoid wind, voices, and traffic.</string>
 
     <!-- Logbook (Scans & Service) -->
     <string name="logbook_scans">Scans</string>
     <string name="logbook_service">Service</string>
     <string name="logbook_no_scans_title">No checks yet</string>
-    <string name="logbook_no_scans_desc">Run your first engine check to track health over time.</string>
+    <string name="logbook_no_scans_desc">Run a check to track health.</string>
     <string name="logbook_no_service_title">No service logged</string>
-    <string name="logbook_no_service_desc">Log oil changes or inspections to get date and distance reminders.</string>
+    <string name="logbook_no_service_desc">Log services for reminders.</string>
     <string name="logbook_add_service">Add Service</string>
     <string name="logbook_reference_badge">Ref</string>
     <string name="logbook_mark_done">Done</string>
@@ -98,7 +98,7 @@
 
     <!-- Scan Comparison -->
     <string name="compare_noise_title">Compare Checks</string>
-    <string name="compare_noise_subtitle">See sound and health changes between two checks</string>
+    <string name="compare_noise_subtitle">Compare sound and health changes</string>
     <string name="select_scan_1">First Check (A)</string>
     <string name="select_scan_2">Second Check (B)</string>
     <string name="comparison_acoustic_delta_header">CHANGES</string>
@@ -125,7 +125,6 @@
     <string name="report_ask_ai_more">More details</string>
     <string name="set_as_baseline_action">Set as reference</string>
     <string name="baseline_updated_toast">Reference scan updated</string>
-    <string name="hourly_labor_rate_label">Shop rate: </string>
     <string name="parts_label_value">Parts: %1$s</string>
     <string name="labor_label_value">Labor: %1$s (%2$.1f h)</string>
     <string name="parts_quality_budget">Budget</string>
@@ -134,7 +133,7 @@
     <string name="export_pdf_report">Share PDF</string>
     <string name="pdf_failed_toast">Could not create PDF report.</string>
     <string name="delete_diagnostic_scan">Delete Check?</string>
-    <string name="delete_confirm_desc">This permanently removes this check and its recording.</string>
+    <string name="delete_confirm_desc">Removes this check and recording.</string>
 
     <!-- Camera & Photo Check -->
     <string name="align_engine_component">Frame engine part</string>
@@ -145,7 +144,7 @@
     <string name="use_inspection_notes">Save to Notes</string>
     <string name="toast_visual_note_added">Photo findings added to notes</string>
     <string name="camera_permission_required">Camera Access</string>
-    <string name="camera_permission_desc">Allow camera access to inspect belts, hoses, and leaks, or pick a photo from your gallery.</string>
+    <string name="camera_permission_desc">Allow camera or pick from gallery.</string>
     <string name="grant_camera_access">Allow Camera</string>
     <string name="camera_photo_process_error">Could not read photo. Please try again.</string>
     <string name="camera_init_error">Camera could not start.</string>
@@ -159,7 +158,7 @@
     <string name="open_in_maps">Open Maps</string>
     <string name="search_on_google_maps">Search on Google Maps</string>
     <string name="locate_mechanics_gps">Open nearby repair shops in Maps</string>
-    <string name="enable_gps_mechanics_hint">Allow location to sort nearby shops by distance.</string>
+    <string name="enable_gps_mechanics_hint">Allow location to sort by distance.</string>
     <string name="allow_gps">Allow</string>
     <string name="searching_nearby_mechanics">Finding nearby shops…</string>
     <string name="source_gemini_maps">Google Maps</string>
@@ -193,9 +192,9 @@
     <string name="vehicle_scans_count">%1$d scans</string>
     <string name="edit_vehicle_cd">Edit</string>
     <string name="delete_vehicle_cd">Delete</string>
-    <string name="configure_vehicle_profile_desc">Set your vehicle details for better checks and reminders.</string>
+    <string name="configure_vehicle_profile_desc">Details improve checks and alerts.</string>
     <string name="vehicle_name_label">Vehicle name</string>
-    <string name="vehicle_name_placeholder">e.g. Honda Civic, Yamaha MT-07</string>
+    <string name="vehicle_name_placeholder">e.g. Daily Car</string>
     <string name="vehicle_year_label">Year</string>
     <string name="vehicle_odometer_label">Odometer (%1$s)</string>
     <string name="vehicle_category">Type</string>
@@ -216,13 +215,90 @@
     <string name="settings_maintenance_alerts_title">Service Alerts</string>
     <string name="settings_maintenance_alerts_desc">Remind when maintenance is due</string>
     <string name="settings_local_backup_title">Backup &amp; Restore</string>
-    <string name="settings_about_backup_hint">Save or restore your vehicles, checks, and service log.</string>
+    <string name="settings_about_backup_hint">Export or restore saved data.</string>
     <string name="export_backup_action">Export</string>
     <string name="restore_backup_action">Restore</string>
     <string name="settings_scans_stored_count">%1$d checks stored</string>
     <string name="settings_clear_action">Clear</string>
     <string name="clear_history_confirm_title">Clear All History?</string>
-    <string name="clear_history_confirm_desc">Remove %1$d saved checks and service logs? Your vehicles stay saved.</string>
-    <string name="toast_notifications_off_inapp">Notifications off. In-app reminders remain active.</string>
-    <string name="toast_mic_permission_required">Microphone permission is needed to listen to your engine.</string>
+    <string name="clear_history_confirm_desc">Delete %1$d checks and logs? Vehicles stay.</string>
+    <string name="toast_notifications_off_inapp">Notifications off. In-app alerts on.</string>
+    <string name="toast_mic_permission_required">Allow microphone to listen.</string>
+
+    <!-- AI Retry, Status & Localized Alerts -->
+    <string name="retry_analysis_saved_hint">Recording saved. Retry when online.</string>
+    <string name="status_good">Good</string>
+    <string name="status_attention">Attention</string>
+    <string name="status_critical">Critical</string>
+    <string name="edit_service_title">Edit Service</string>
+    <string name="service_renewed_toast">Done. Next service scheduled.</string>
+    <string name="due_overdue_distance">Overdue by %1$d %2$s</string>
+    <string name="due_overdue_days">%1$dd overdue</string>
+    <string name="due_in_distance">Due in %1$d %2$s</string>
+    <string name="due_today">Due today</string>
+    <string name="due_in_days">Due in %1$dd</string>
+    <string name="due_soon">Due soon</string>
+    <string name="notif_service_overdue_title">Service Overdue: %1$s</string>
+    <string name="notif_service_due_title">Service Reminder: %1$s</string>
+    <string name="notif_service_single_body">%1$s (%2$s). Tap to view.</string>
+    <string name="notif_service_multi_body">%1$s and %2$d more due.</string>
+
+    <!-- PDF, Backup & Vehicle Types -->
+    <string name="pdf_report_title">MotorSonar Report</string>
+    <string name="pdf_report_subtitle">Acoustic &amp; visual engine summary</string>
+    <string name="pdf_captured_label">Captured: %1$s</string>
+    <string name="pdf_footer_text">MotorSonar · Engine Report</string>
+    <string name="pdf_page_number">Page %1$d</string>
+    <string name="pdf_continued_header">%1$s (cont.)</string>
+    <string name="pdf_section_profile">1. VEHICLE &amp; NOTES</string>
+    <string name="pdf_label_vehicle">Vehicle</string>
+    <string name="pdf_label_tag">Tag</string>
+    <string name="pdf_label_notes">Notes</string>
+    <string name="pdf_year_suffix">Year %1$d</string>
+    <string name="pdf_tag_baseline">Reference scan</string>
+    <string name="pdf_tag_standard">Standard check</string>
+    <string name="pdf_no_notes">No notes recorded.</string>
+    <string name="pdf_section_summary">2. SUMMARY</string>
+    <string name="pdf_no_description">No details available.</string>
+    <string name="pdf_health_score_label">HEALTH</string>
+    <string name="pdf_urgency_cost_line">%1$s · Est.: %2$s</string>
+    <string name="pdf_section_mechanic">3. MECHANIC NOTES</string>
+    <string name="pdf_label_advisor_phrase">Say to mechanic</string>
+    <string name="pdf_label_next_steps">Next steps</string>
+    <string name="pdf_default_phrase">Inspect engine noise.</string>
+    <string name="pdf_default_next_steps">Have a mechanic inspect it.</string>
+    <string name="pdf_section_telemetry">4. AUDIO DATA</string>
+    <string name="pdf_label_engine">Method</string>
+    <string name="pdf_label_metrics">Signal metrics</string>
+    <string name="pdf_default_method">AI audio analysis</string>
+    <string name="pdf_no_telemetry">No audio metrics saved.</string>
+    <string name="pdf_section_ai_insight">5. AI INSIGHT</string>
+    <string name="pdf_share_subject">MotorSonar Engine Report</string>
+    <string name="pdf_share_body">Attached is my engine report.</string>
+    <string name="pdf_share_chooser">Share PDF Report</string>
+    <string name="backup_open_dest_error">Cannot open destination file.</string>
+    <string name="backup_export_error">Export failed.</string>
+    <string name="backup_invalid_file">Invalid backup file.</string>
+    <string name="backup_restore_error">Restore failed.</string>
+    <string name="backup_read_error">Cannot read backup file.</string>
+    <string name="backup_saved_summary">Saved %1$d vehicles, %2$d scans, %3$d services.</string>
+    <string name="backup_restored_summary">Restored %1$d vehicles, %2$d scans, %3$d services.</string>
+    <string name="backup_restored_with_dups">Restored %1$d vehicles, %2$d scans, %3$d services (%4$d skipped).</string>
+    <string name="camera_capture_error">Photo capture failed.</string>
+    <string name="logbook_vs_ref">%1$s%2$d%% vs ref</string>
+    <string name="hourly_labor_rate_value">Shop rate: $%1$d/h</string>
+    <string name="default_vehicle_name">My %1$s</string>
+    <string name="engine_inline_4">Inline-4</string>
+    <string name="engine_v6">V6</string>
+    <string name="engine_v8">V8</string>
+    <string name="engine_turbo_diesel">Turbo Diesel</string>
+    <string name="engine_hybrid">Hybrid</string>
+    <string name="engine_single_cyl">Single-Cyl</string>
+    <string name="engine_parallel_twin">Parallel-Twin</string>
+    <string name="engine_v_twin">V-Twin</string>
+    <string name="engine_inline_4_sport">Inline-4 Sport</string>
+    <string name="engine_50cc_2stroke">50cc 2-Stroke</string>
+    <string name="engine_125_cvt">125–150cc CVT</string>
+    <string name="engine_maxi_scooter">Maxi Scooter</string>
+    <string name="engine_electric">Electric</string>
 </resources>

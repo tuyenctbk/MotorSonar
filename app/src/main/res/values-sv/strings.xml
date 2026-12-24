@@ -18,14 +18,14 @@
     <!-- Check / Engine Listening -->
     <string name="check_hero_cta">Lyssna på motorn</string>
     <string name="stop_scan">Stoppa</string>
-    <string name="check_hero_idle_hint">Håll telefonen nära motorn och tryck för att lyssna</string>
+    <string name="check_hero_idle_hint">Håll nära motorn och tryck</string>
     <string name="check_hero_listening">Lyssnar… %1$ds kvar</string>
     <string name="check_photo_action">Fotokoll</string>
     <string name="check_mechanic_action">Hitta verkstad</string>
     <string name="check_add_details">Lägg till detaljer</string>
     <string name="check_hide_details">Dölj detaljer</string>
     <string name="check_save_reference_label">Spara som referens</string>
-    <string name="check_save_reference_desc">Jämför framtida kollar med detta ljud</string>
+    <string name="check_save_reference_desc">Bas för framtida kontroller</string>
     <string name="due_maintenance_view_planner">Visa</string>
 
     <!-- Live Audio Status & Visualizer -->
@@ -45,7 +45,7 @@
 
     <!-- Optional Scan Context -->
     <string name="diagnostic_context_notes">Anteckningar</string>
-    <string name="scan_context_placeholder">t.ex. skrammel på tomgång, gnissel vid kallstart</string>
+    <string name="scan_context_placeholder">Skrammel, gnissel, noter…</string>
     <string name="tag_cold_start">Kallstart</string>
     <string name="tag_idling">Tomgång</string>
     <string name="tag_accelerating">Acceleration</string>
@@ -59,26 +59,26 @@
     <string name="onboarding_finish">Starta</string>
     <string name="onboarding_step1_badge">SÄKERHET</string>
     <string name="onboarding_step1_title">1. Parkera säkert</string>
-    <string name="onboarding_step1_desc">Lägg i P eller friläge med handbromsen åtdragen. Ha motorn igång utomhus.</string>
+    <string name="onboarding_step1_desc">Parkera plant utomhus.</string>
     <string name="onboarding_step2_badge">AVSTÅND</string>
     <string name="onboarding_step2_title">2. Håll stadigt</string>
-    <string name="onboarding_step2_desc">Håll telefonen 30–60 cm från motorn. Undvik varma delar och remmar.</string>
+    <string name="onboarding_step2_desc">Håll 30–60 cm från motorn.</string>
     <string name="onboarding_step3_badge">MIKROFON</string>
     <string name="onboarding_step3_title">3. Rikta mikrofonen</string>
-    <string name="onboarding_step3_desc">Rikta den nedre mikrofonen mot motorblocket för tydlig inspelning.</string>
+    <string name="onboarding_step3_desc">Rikta mikrofonen mot motorn.</string>
     <string name="onboarding_step4_badge">TYSTNAD</string>
     <string name="onboarding_step4_title">4. Minska bakgrundsljud</string>
-    <string name="onboarding_step4_desc">Undvik prat, vind och tung trafik medan appen lyssnar.</string>
+    <string name="onboarding_step4_desc">Undvik vind och buller.</string>
 
     <!-- Logbook (Scans & Service) -->
     <string name="logbook_scans">Kollar</string>
-    <string name="logbook_service">Service</string>
+    <string name="logbook_service">Underhåll</string>
     <string name="logbook_no_scans_title">Inga kollar än</string>
-    <string name="logbook_no_scans_desc">Gör din första motorkoll för att följa hälsan över tid.</string>
+    <string name="logbook_no_scans_desc">Gör en kontroll för historik.</string>
     <string name="logbook_no_service_title">Ingen service loggad</string>
-    <string name="logbook_no_service_desc">Logga oljebyten och service för datum- och milpåminnelser.</string>
+    <string name="logbook_no_service_desc">Logga service för påminnelser.</string>
     <string name="logbook_add_service">Lägg till service</string>
-    <string name="logbook_reference_badge">Ref</string>
+    <string name="logbook_reference_badge">Bas</string>
     <string name="logbook_mark_done">Klar</string>
     <string name="logbook_upcoming_header">Kommande &amp; förfallen</string>
     <string name="logbook_completed_header">Utfört</string>
@@ -98,7 +98,7 @@
 
     <!-- Scan Comparison -->
     <string name="compare_noise_title">Jämför kollar</string>
-    <string name="compare_noise_subtitle">Se ljud- och hälsoförändringar mellan två kollar</string>
+    <string name="compare_noise_subtitle">Jämför ljud och skick</string>
     <string name="select_scan_1">Första koll (A)</string>
     <string name="select_scan_2">Andra koll (B)</string>
     <string name="comparison_acoustic_delta_header">ÄNDRINGAR</string>
@@ -125,16 +125,15 @@
     <string name="report_ask_ai_more">Mer detaljer</string>
     <string name="set_as_baseline_action">Spara som referens</string>
     <string name="baseline_updated_toast">Referenskoll uppdaterad</string>
-    <string name="hourly_labor_rate_label">Timpris: </string>
     <string name="parts_label_value">Delar: %1$s</string>
     <string name="labor_label_value">Arbete: %1$s (%2$.1f h)</string>
-    <string name="parts_quality_budget">Budget</string>
-    <string name="parts_quality_standard">Standard</string>
+    <string name="parts_quality_budget">Ekonomi</string>
+    <string name="parts_quality_standard">Normal</string>
     <string name="parts_quality_oem">OEM</string>
     <string name="export_pdf_report">Dela PDF</string>
     <string name="pdf_failed_toast">Kunde inte skapa PDF-rapport.</string>
     <string name="delete_diagnostic_scan">Ta bort koll?</string>
-    <string name="delete_confirm_desc">Detta raderar kontrollen och dess inspelning permanent.</string>
+    <string name="delete_confirm_desc">Tar bort kontroll och ljud.</string>
 
     <!-- Camera & Photo Check -->
     <string name="align_engine_component">Rama in motordel</string>
@@ -145,7 +144,7 @@
     <string name="use_inspection_notes">Spara i anteckningar</string>
     <string name="toast_visual_note_added">Fotofynd tillagda i anteckningar</string>
     <string name="camera_permission_required">Kameraåtkomst</string>
-    <string name="camera_permission_desc">Tillåt kamera för att kontrollera remmar, slangar och läckor, eller välj en bild från galleriet.</string>
+    <string name="camera_permission_desc">Tillåt kamera eller välj bild.</string>
     <string name="grant_camera_access">Tillåt kamera</string>
     <string name="camera_photo_process_error">Kunde inte läsa fotot. Försök igen.</string>
     <string name="camera_init_error">Kameran kunde inte starta.</string>
@@ -159,7 +158,7 @@
     <string name="open_in_maps">Öppna Kartor</string>
     <string name="search_on_google_maps">Sök på Google Maps</string>
     <string name="locate_mechanics_gps">Öppna närliggande verkstäder i Kartor</string>
-    <string name="enable_gps_mechanics_hint">Tillåt plats för att sortera verkstäder efter avstånd.</string>
+    <string name="enable_gps_mechanics_hint">Tillåt plats för avstånd.</string>
     <string name="allow_gps">Tillåt</string>
     <string name="searching_nearby_mechanics">Söker verkstäder…</string>
     <string name="source_gemini_maps">Google Maps</string>
@@ -193,9 +192,9 @@
     <string name="vehicle_scans_count">%1$d kollar</string>
     <string name="edit_vehicle_cd">Redigera</string>
     <string name="delete_vehicle_cd">Ta bort</string>
-    <string name="configure_vehicle_profile_desc">Ange fordonsuppgifter för bättre kontroller och påminnelser.</string>
+    <string name="configure_vehicle_profile_desc">Detaljer förbättrar kontroller.</string>
     <string name="vehicle_name_label">Fordonsnamn</string>
-    <string name="vehicle_name_placeholder">t.ex. Honda Civic, Yamaha MT-07</string>
+    <string name="vehicle_name_placeholder">t.ex. Min bil</string>
     <string name="vehicle_year_label">Årsmodell</string>
     <string name="vehicle_odometer_label">Mätarställning (%1$s)</string>
     <string name="vehicle_category">Typ</string>
@@ -208,7 +207,7 @@
     <string name="settings_title">Inställningar</string>
     <string name="settings_garage_count">%1$d sparade</string>
     <string name="settings_display_theme_section">Tema</string>
-    <string name="theme_system_adaptive">Auto</string>
+    <string name="theme_system_adaptive">System</string>
     <string name="theme_light">Ljust</string>
     <string name="theme_dark">Mörkt</string>
     <string name="settings_language_title">Språk</string>
@@ -216,13 +215,90 @@
     <string name="settings_maintenance_alerts_title">Servicepåminnelser</string>
     <string name="settings_maintenance_alerts_desc">Påminn när service är dags</string>
     <string name="settings_local_backup_title">Säkerhetskopia</string>
-    <string name="settings_about_backup_hint">Spara eller återställ fordon, kollar och servicelogg.</string>
+    <string name="settings_about_backup_hint">Exportera eller återställ data.</string>
     <string name="export_backup_action">Exportera</string>
     <string name="restore_backup_action">Återställ</string>
     <string name="settings_scans_stored_count">%1$d kollar sparade</string>
     <string name="settings_clear_action">Rensa</string>
     <string name="clear_history_confirm_title">Rensa all historik?</string>
-    <string name="clear_history_confirm_desc">Ta bort %1$d sparade kollar och serviceloggar? Dina fordon behålls.</string>
-    <string name="toast_notifications_off_inapp">Aviseringar av. Påminnelser i appen är fortfarande aktiva.</string>
-    <string name="toast_mic_permission_required">Mikrofonbehörighet krävs för att lyssna på motorn.</string>
+    <string name="clear_history_confirm_desc">Radera %1$d poster? Fordon sparas.</string>
+    <string name="toast_notifications_off_inapp">Notiser av. App-påminnelser på.</string>
+    <string name="toast_mic_permission_required">Tillåt mikrofonen.</string>
+
+    <!-- AI Retry, Status & Localized Alerts -->
+    <string name="retry_analysis_saved_hint">Inspelning sparad. Försök igen online.</string>
+    <string name="status_good">Bra</string>
+    <string name="status_attention">Uppmärksamhet</string>
+    <string name="status_critical">Kritisk</string>
+    <string name="edit_service_title">Redigera service</string>
+    <string name="service_renewed_toast">Klart. Nästa service schemalagd.</string>
+    <string name="due_overdue_distance">Försenad med %1$d %2$s</string>
+    <string name="due_overdue_days">%1$d d försenad</string>
+    <string name="due_in_distance">Om %1$d %2$s</string>
+    <string name="due_today">Idag</string>
+    <string name="due_in_days">Om %1$d d</string>
+    <string name="due_soon">Snart dags</string>
+    <string name="notif_service_overdue_title">Service försenad: %1$s</string>
+    <string name="notif_service_due_title">Servicepåminnelse: %1$s</string>
+    <string name="notif_service_single_body">%1$s (%2$s). Tryck för att visa.</string>
+    <string name="notif_service_multi_body">%1$s och %2$d till väntar.</string>
+
+    <!-- PDF, Backup & Vehicle Types -->
+    <string name="pdf_report_title">MotorSonar-rapport</string>
+    <string name="pdf_report_subtitle">Ljud- &amp; bildöversikt</string>
+    <string name="pdf_captured_label">Datum: %1$s</string>
+    <string name="pdf_footer_text">MotorSonar · Rapport</string>
+    <string name="pdf_page_number">Sida %1$d</string>
+    <string name="pdf_continued_header">%1$s (forts.)</string>
+    <string name="pdf_section_profile">1. FORDON &amp; NOTERINGAR</string>
+    <string name="pdf_label_vehicle">Fordon</string>
+    <string name="pdf_label_tag">Tagg</string>
+    <string name="pdf_label_notes">Noteringar</string>
+    <string name="pdf_year_suffix">År %1$d</string>
+    <string name="pdf_tag_baseline">Referens</string>
+    <string name="pdf_tag_standard">Standardkontroll</string>
+    <string name="pdf_no_notes">Inga noteringar.</string>
+    <string name="pdf_section_summary">2. ÖVERSIKT</string>
+    <string name="pdf_no_description">Inga detaljer.</string>
+    <string name="pdf_health_score_label">SKICK</string>
+    <string name="pdf_urgency_cost_line">%1$s · Uppsk.: %2$s</string>
+    <string name="pdf_section_mechanic">3. TILL MEKANIKER</string>
+    <string name="pdf_label_advisor_phrase">Säg till mekanikern</string>
+    <string name="pdf_label_next_steps">Nästa steg</string>
+    <string name="pdf_default_phrase">Kontrollera motorljud.</string>
+    <string name="pdf_default_next_steps">Boka tid hos mekaniker.</string>
+    <string name="pdf_section_telemetry">4. LJUDDATA</string>
+    <string name="pdf_label_engine">Metod</string>
+    <string name="pdf_label_metrics">Uppmätt signal</string>
+    <string name="pdf_default_method">AI-ljudanalys</string>
+    <string name="pdf_no_telemetry">Inga mätvärden sparade.</string>
+    <string name="pdf_section_ai_insight">5. AI-INSIKT</string>
+    <string name="pdf_share_subject">MotorSonar-rapport</string>
+    <string name="pdf_share_body">Bifogar min motorrapport.</string>
+    <string name="pdf_share_chooser">Dela PDF</string>
+    <string name="backup_open_dest_error">Kan inte öppna filen.</string>
+    <string name="backup_export_error">Export misslyckades.</string>
+    <string name="backup_invalid_file">Ogiltig säkerhetskopia.</string>
+    <string name="backup_restore_error">Återställning misslyckades.</string>
+    <string name="backup_read_error">Kan inte läsa filen.</string>
+    <string name="backup_saved_summary">Sparat: %1$d fordon, %2$d tester, %3$d service.</string>
+    <string name="backup_restored_summary">Återställt: %1$d fordon, %2$d tester, %3$d service.</string>
+    <string name="backup_restored_with_dups">Återställt: %1$d fordon, %2$d tester, %3$d service (%4$d hoppades).</string>
+    <string name="camera_capture_error">Kunde inte ta bild.</string>
+    <string name="logbook_vs_ref">%1$s%2$d%% vs bas</string>
+    <string name="hourly_labor_rate_value">Timpris: $%1$d/tim</string>
+    <string name="default_vehicle_name">Min %1$s</string>
+    <string name="engine_inline_4">Rak 4</string>
+    <string name="engine_v6">V6</string>
+    <string name="engine_v8">V8</string>
+    <string name="engine_turbo_diesel">Turbodiesel</string>
+    <string name="engine_hybrid">Hybrid</string>
+    <string name="engine_single_cyl">Encylindrig</string>
+    <string name="engine_parallel_twin">Parallelltwin</string>
+    <string name="engine_v_twin">V-Twin</string>
+    <string name="engine_inline_4_sport">Rak 4 Sport</string>
+    <string name="engine_50cc_2stroke">50cc 2-takt</string>
+    <string name="engine_125_cvt">125–150cc CVT</string>
+    <string name="engine_maxi_scooter">Maxiscooter</string>
+    <string name="engine_electric">El</string>
 </resources>

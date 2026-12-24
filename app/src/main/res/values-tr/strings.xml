@@ -18,14 +18,14 @@
     <!-- Check / Engine Listening -->
     <string name="check_hero_cta">Motoru Dinle</string>
     <string name="stop_scan">Durdur</string>
-    <string name="check_hero_idle_hint">Telefonu motora yaklaştırın ve dinlemek için dokunun</string>
+    <string name="check_hero_idle_hint">Motora yaklaştırıp dokun</string>
     <string name="check_hero_listening">Dinleniyor… %1$ds kaldı</string>
     <string name="check_photo_action">Fotoğraf</string>
     <string name="check_mechanic_action">Usta Bul</string>
     <string name="check_add_details">Detay ekle</string>
     <string name="check_hide_details">Detayları gizle</string>
     <string name="check_save_reference_label">Referans olarak kaydet</string>
-    <string name="check_save_reference_desc">Gelecek kontrolleri bu sesle karşılaştırın</string>
+    <string name="check_save_reference_desc">Sonraki kontroller için baz</string>
     <string name="due_maintenance_view_planner">Görüntüle</string>
 
     <!-- Live Audio Status & Visualizer -->
@@ -45,7 +45,7 @@
 
     <!-- Optional Scan Context -->
     <string name="diagnostic_context_notes">Notlar</string>
-    <string name="scan_context_placeholder">örn. rölantide tıkırtı, soğukken ıslık sesi</string>
+    <string name="scan_context_placeholder">Tıkırtı, gıcırtı, not…</string>
     <string name="tag_cold_start">Soğuk çalıştırma</string>
     <string name="tag_idling">Rölanti</string>
     <string name="tag_accelerating">Hızlanma</string>
@@ -59,26 +59,26 @@
     <string name="onboarding_finish">Başla</string>
     <string name="onboarding_step1_badge">GÜVENLİK</string>
     <string name="onboarding_step1_title">1. Güvenle Park Edin</string>
-    <string name="onboarding_step1_desc">Vitesi P veya boşa alıp el frenini çekin. Açık ve havadar bir alanda çalıştırın.</string>
+    <string name="onboarding_step1_desc">Açık alanda düz park edin.</string>
     <string name="onboarding_step2_badge">MESAFE</string>
     <string name="onboarding_step2_title">2. Sabit Tutun</string>
-    <string name="onboarding_step2_desc">Telefonu motordan 30–60 cm uzakta tutun. Sıcak parçalardan ve kayışlardan uzak durun.</string>
+    <string name="onboarding_step2_desc">Motordan 30–60 cm uzakta tutun.</string>
     <string name="onboarding_step3_badge">MİKROFON</string>
     <string name="onboarding_step3_title">3. Mikrofonu Yöneltin</string>
-    <string name="onboarding_step3_desc">Net kayıt için alt mikrofonu motor bloğuna doğru tutun.</string>
+    <string name="onboarding_step3_desc">Alt mikrofonu motora çevirin.</string>
     <string name="onboarding_step4_badge">SESSİZLİK</string>
     <string name="onboarding_step4_title">4. Gürültüyü Azaltın</string>
-    <string name="onboarding_step4_desc">Dinleme sırasında konuşmaktan, rüzgârdan ve yoğun trafikten kaçının.</string>
+    <string name="onboarding_step4_desc">Rüzgar ve gürültüden kaçının.</string>
 
     <!-- Logbook (Scans & Service) -->
     <string name="logbook_scans">Kontroller</string>
     <string name="logbook_service">Bakım</string>
     <string name="logbook_no_scans_title">Henüz kontrol yok</string>
-    <string name="logbook_no_scans_desc">Motor sağlığını takip etmek için ilk kontrolünüzü yapın.</string>
+    <string name="logbook_no_scans_desc">Takip için kontrol yapın.</string>
     <string name="logbook_no_service_title">Bakım kaydı yok</string>
-    <string name="logbook_no_service_desc">Tarih ve kilometre hatırlatıcıları için yağ değişimi veya bakım ekleyin.</string>
+    <string name="logbook_no_service_desc">Hatırlatma için bakım ekleyin.</string>
     <string name="logbook_add_service">Bakım Ekle</string>
-    <string name="logbook_reference_badge">Ref</string>
+    <string name="logbook_reference_badge">Baz</string>
     <string name="logbook_mark_done">Tamam</string>
     <string name="logbook_upcoming_header">Yaklaşan &amp; Geciken</string>
     <string name="logbook_completed_header">Tamamlanan</string>
@@ -98,7 +98,7 @@
 
     <!-- Scan Comparison -->
     <string name="compare_noise_title">Kontrolleri Karşılaştır</string>
-    <string name="compare_noise_subtitle">İki kontrol arasındaki ses ve sağlık değişimini görün</string>
+    <string name="compare_noise_subtitle">Ses ve durumu karşılaştır</string>
     <string name="select_scan_1">İlk Kontrol (A)</string>
     <string name="select_scan_2">İkinci Kontrol (B)</string>
     <string name="comparison_acoustic_delta_header">DEĞİŞİMLER</string>
@@ -125,7 +125,6 @@
     <string name="report_ask_ai_more">Daha fazla detay</string>
     <string name="set_as_baseline_action">Referans yap</string>
     <string name="baseline_updated_toast">Referans kontrol güncellendi</string>
-    <string name="hourly_labor_rate_label">Saatlik işçilik: </string>
     <string name="parts_label_value">Parça: %1$s</string>
     <string name="labor_label_value">İşçilik: %1$s (%2$.1f sa)</string>
     <string name="parts_quality_budget">Ekonomik</string>
@@ -134,7 +133,7 @@
     <string name="export_pdf_report">PDF Paylaş</string>
     <string name="pdf_failed_toast">PDF raporu oluşturulamadı.</string>
     <string name="delete_diagnostic_scan">Kontrol silinsin mi?</string>
-    <string name="delete_confirm_desc">Bu işlem kontrolü ve ses kaydını kalıcı olarak siler.</string>
+    <string name="delete_confirm_desc">Kontrol ve kaydı siler.</string>
 
     <!-- Camera & Photo Check -->
     <string name="align_engine_component">Motor parçasını kadrajlayın</string>
@@ -145,7 +144,7 @@
     <string name="use_inspection_notes">Notlara Kaydet</string>
     <string name="toast_visual_note_added">Fotoğraf bulguları notlara eklendi</string>
     <string name="camera_permission_required">Kamera İzni</string>
-    <string name="camera_permission_desc">Kayış, hortum ve sızıntıları incelemek için kameraya izin verin veya galeriden fotoğraf seçin.</string>
+    <string name="camera_permission_desc">Kamera izni ver veya seç.</string>
     <string name="grant_camera_access">Kameraya İzin Ver</string>
     <string name="camera_photo_process_error">Fotoğraf okunamadı. Lütfen tekrar deneyin.</string>
     <string name="camera_init_error">Kamera başlatılamadı.</string>
@@ -159,7 +158,7 @@
     <string name="open_in_maps">Haritayı Aç</string>
     <string name="search_on_google_maps">Google Haritalar\'da Ara</string>
     <string name="locate_mechanics_gps">Yakındaki servisleri Haritalar\'da aç</string>
-    <string name="enable_gps_mechanics_hint">Servisleri mesafeye göre sıralamak için konuma izin verin.</string>
+    <string name="enable_gps_mechanics_hint">Mesafe için konuma izin ver.</string>
     <string name="allow_gps">İzin Ver</string>
     <string name="searching_nearby_mechanics">Servisler aranıyor…</string>
     <string name="source_gemini_maps">Google Haritalar</string>
@@ -193,15 +192,15 @@
     <string name="vehicle_scans_count">%1$d kontrol</string>
     <string name="edit_vehicle_cd">Düzenle</string>
     <string name="delete_vehicle_cd">Sil</string>
-    <string name="configure_vehicle_profile_desc">Daha iyi kontrol ve hatırlatıcılar için araç bilgilerini girin.</string>
+    <string name="configure_vehicle_profile_desc">Detaylar doğruluğu artırır.</string>
     <string name="vehicle_name_label">Araç adı</string>
-    <string name="vehicle_name_placeholder">örn. Honda Civic, Yamaha MT-07</string>
+    <string name="vehicle_name_placeholder">örn. Günlük araç</string>
     <string name="vehicle_year_label">Yıl</string>
     <string name="vehicle_odometer_label">Kilometre (%1$s)</string>
     <string name="vehicle_category">Tür</string>
     <string name="car">Otomobil</string>
     <string name="motorcycle">Motosiklet</string>
-    <string name="scooter">Scooter</string>
+    <string name="scooter">Skuter</string>
     <string name="vehicle_profile_suffix">%1$s motoru</string>
 
     <!-- Settings -->
@@ -216,13 +215,90 @@
     <string name="settings_maintenance_alerts_title">Bakım Uyarıları</string>
     <string name="settings_maintenance_alerts_desc">Bakım zamanı geldiğinde hatırlat</string>
     <string name="settings_local_backup_title">Yedekle &amp; Geri Yükle</string>
-    <string name="settings_about_backup_hint">Araçlarınızı, kontrollerinizi ve bakım kayıtlarınızı yedekleyin.</string>
+    <string name="settings_about_backup_hint">Veriyi dışa aktar veya yükle.</string>
     <string name="export_backup_action">Dışa Aktar</string>
     <string name="restore_backup_action">Geri Yükle</string>
     <string name="settings_scans_stored_count">%1$d kontrol kayıtlı</string>
     <string name="settings_clear_action">Temizle</string>
     <string name="clear_history_confirm_title">Tüm Geçmiş Silinsin mi?</string>
-    <string name="clear_history_confirm_desc">%1$d kontrol ve bakım kaydı silinsin mi? Araçlarınız korunur.</string>
-    <string name="toast_notifications_off_inapp">Bildirimler kapalı. Uygulama içi hatırlatıcılar aktif.</string>
-    <string name="toast_mic_permission_required">Motoru dinlemek için mikrofon izni gerekli.</string>
+    <string name="clear_history_confirm_desc">%1$d kayıt silinsin mi? Araçlar kalır.</string>
+    <string name="toast_notifications_off_inapp">Bildirimler kapalı. Uygulama içi açık.</string>
+    <string name="toast_mic_permission_required">Mikrofon izni gerekli.</string>
+
+    <!-- AI Retry, Status & Localized Alerts -->
+    <string name="retry_analysis_saved_hint">Kayıt saklandı. Çevrimiçi olunca yeniden dene.</string>
+    <string name="status_good">İyi</string>
+    <string name="status_attention">Dikkat</string>
+    <string name="status_critical">Kritik</string>
+    <string name="edit_service_title">Bakımı düzenle</string>
+    <string name="service_renewed_toast">Tamam. Sonraki bakım planlandı.</string>
+    <string name="due_overdue_distance">%1$d %2$s gecikti</string>
+    <string name="due_overdue_days">%1$d g gecikti</string>
+    <string name="due_in_distance">%1$d %2$s sonra</string>
+    <string name="due_today">Bugün gerekli</string>
+    <string name="due_in_days">%1$d g sonra</string>
+    <string name="due_soon">Yakında</string>
+    <string name="notif_service_overdue_title">Bakım gecikti: %1$s</string>
+    <string name="notif_service_due_title">Bakım hatırlatması: %1$s</string>
+    <string name="notif_service_single_body">%1$s (%2$s). Görmek için dokun.</string>
+    <string name="notif_service_multi_body">%1$s ve %2$d bakım daha var.</string>
+
+    <!-- PDF, Backup & Vehicle Types -->
+    <string name="pdf_report_title">MotorSonar Raporu</string>
+    <string name="pdf_report_subtitle">Ses ve görsel motor özeti</string>
+    <string name="pdf_captured_label">Tarih: %1$s</string>
+    <string name="pdf_footer_text">MotorSonar · Rapor</string>
+    <string name="pdf_page_number">Sayfa %1$d</string>
+    <string name="pdf_continued_header">%1$s (dev.)</string>
+    <string name="pdf_section_profile">1. ARAÇ VE NOTLAR</string>
+    <string name="pdf_label_vehicle">Araç</string>
+    <string name="pdf_label_tag">Etiket</string>
+    <string name="pdf_label_notes">Notlar</string>
+    <string name="pdf_year_suffix">Yıl %1$d</string>
+    <string name="pdf_tag_baseline">Referans</string>
+    <string name="pdf_tag_standard">Standart kontrol</string>
+    <string name="pdf_no_notes">Not yok.</string>
+    <string name="pdf_section_summary">2. ÖZET</string>
+    <string name="pdf_no_description">Detay yok.</string>
+    <string name="pdf_health_score_label">SAĞLIK</string>
+    <string name="pdf_urgency_cost_line">%1$s · Tahm.: %2$s</string>
+    <string name="pdf_section_mechanic">3. USTA NOTLARI</string>
+    <string name="pdf_label_advisor_phrase">Ustaya söylenecek</string>
+    <string name="pdf_label_next_steps">Sonraki adımlar</string>
+    <string name="pdf_default_phrase">Motor sesini kontrol edin.</string>
+    <string name="pdf_default_next_steps">Bir ustaya gösterin.</string>
+    <string name="pdf_section_telemetry">4. SES VERİSİ</string>
+    <string name="pdf_label_engine">Yöntem</string>
+    <string name="pdf_label_metrics">Ölçülen sinyal</string>
+    <string name="pdf_default_method">Yapay zeka ses analizi</string>
+    <string name="pdf_no_telemetry">Ses verisi yok.</string>
+    <string name="pdf_section_ai_insight">5. AI GÖRÜŞÜ</string>
+    <string name="pdf_share_subject">MotorSonar Motor Raporu</string>
+    <string name="pdf_share_body">Motor raporum ektedir.</string>
+    <string name="pdf_share_chooser">PDF Paylaş</string>
+    <string name="backup_open_dest_error">Hedef dosya açılamadı.</string>
+    <string name="backup_export_error">Dışa aktarma başarısız.</string>
+    <string name="backup_invalid_file">Geçersiz yedek dosyası.</string>
+    <string name="backup_restore_error">Geri yükleme başarısız.</string>
+    <string name="backup_read_error">Yedek okunamadı.</string>
+    <string name="backup_saved_summary">Kaydedildi: %1$d araç, %2$d tarama, %3$d bakım.</string>
+    <string name="backup_restored_summary">Yüklendi: %1$d araç, %2$d tarama, %3$d bakım.</string>
+    <string name="backup_restored_with_dups">Yüklendi: %1$d araç, %2$d tarama, %3$d bakım (%4$d atlandı).</string>
+    <string name="camera_capture_error">Fotoğraf çekilemedi.</string>
+    <string name="logbook_vs_ref">Baza göre %1$s%2$d%%</string>
+    <string name="hourly_labor_rate_value">Ücret: $%1$d/sa</string>
+    <string name="default_vehicle_name">%1$sım</string>
+    <string name="engine_inline_4">Sıralı 4</string>
+    <string name="engine_v6">V6</string>
+    <string name="engine_v8">V8</string>
+    <string name="engine_turbo_diesel">Turbo Dizel</string>
+    <string name="engine_hybrid">Hibrit</string>
+    <string name="engine_single_cyl">Tek Silindir</string>
+    <string name="engine_parallel_twin">Paralel İki</string>
+    <string name="engine_v_twin">V-Twin</string>
+    <string name="engine_inline_4_sport">Sıralı 4 Spor</string>
+    <string name="engine_50cc_2stroke">50cc 2 Zamanlı</string>
+    <string name="engine_125_cvt">125–150cc CVT</string>
+    <string name="engine_maxi_scooter">Maxi Skuter</string>
+    <string name="engine_electric">Elektrikli</string>
 </resources>
