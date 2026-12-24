@@ -8,15 +8,26 @@ import android.media.MediaRecorder
 import android.os.Build
 import android.util.Log
 import com.soloprono.motorsonar.R
-import com.soloprono.motorsonar.data.EngineScan
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import java.io.File
 import java.io.FileOutputStream
 import java.io.RandomAccessFile
+import kotlin.math.abs
 import kotlin.math.log10
 import kotlin.math.sqrt
+
+data class CapturedEngineAudio(
+    val wavFile: File,
+    val estimatedRpm: Int,
+    val averageDb: Float,
+    val peakDb: Float,
+    val dominantFreqHz: Float,
+    val crestFactor: Double,
+    val highFreqRatio: Double,
+    val dspSummary: String
+)
 
 class EngineSoundProcessor {
 
@@ -29,13 +40,19 @@ class EngineSoundProcessor {
     private val _amplitudeFlow = MutableStateFlow(0.0f)
     val amplitudeFlow: StateFlow<Float> = _amplitudeFlow
 
+    private val _spectrumBands = MutableStateFlow(List(AcousticSpectrumAnalyzer.BAND_COUNT) { 0.06f })
+    val spectrumBands: StateFlow<List<Float>> = _spectrumBands
+
+    private val _dominantFreqHz = MutableStateFlow(0f)
+    val dominantFreqHz: StateFlow<Float> = _dominantFreqHz
+
     private val _detectedRpm = MutableStateFlow(0)
     val detectedRpm: StateFlow<Int> = _detectedRpm
 
     private val _detectedDb = MutableStateFlow(0.0f)
     val detectedDb: StateFlow<Float> = _detectedDb
 
-    private val _statusText = MutableStateFlow("Tap Check Engine to Begin")
+    private val _statusText = MutableStateFlow("")
     val statusText: StateFlow<String> = _statusText
 
     private val noiseFilter = AcousticNoiseFilter(sampleRate = 16000)
@@ -45,6 +62,9 @@ class EngineSoundProcessor {
     private val _batterySaverMode = MutableStateFlow(false)
     val batterySaverMode: StateFlow<Boolean> = _batterySaverMode
 
+    private val _sensitivity = MutableStateFlow("Standard")
+    val sensitivity: StateFlow<String> = _sensitivity
+
     fun setNoiseFilterEnabled(enabled: Boolean) {
         _isNoiseFilterEnabled.value = enabled
     }
@@ -53,27 +73,36 @@ class EngineSoundProcessor {
         _batterySaverMode.value = enabled
     }
 
+    fun setSensitivity(level: String) {
+        _sensitivity.value = level
+    }
+
     private var scanJob: Job? = null
-    private var processorScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
+    private val processorScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
     @Volatile private var scanCancelled = false
     private val sampleRate = 16000
     private val channelConfig = AudioFormat.CHANNEL_IN_MONO
     private val audioFormat = AudioFormat.ENCODING_PCM_16BIT
     private val bufferSize = AudioRecord.getMinBufferSize(sampleRate, channelConfig, audioFormat)
 
+    /**
+     * Records real engine audio via Android's AudioRecord API into persistent app storage
+     * (`filesDir/engine_scans`), computes live 32-band FFT spectrum & DSP telemetry,
+     * and delivers the finalized WAV file to [onAudioCaptured] for Gemini multimodal diagnosis.
+     */
     @SuppressLint("MissingPermission")
     fun startScan(
         context: Context,
-        vehicleName: String,
         vehicleType: String,
-        isBaseline: Boolean,
-        onComplete: (EngineScan) -> Unit,
+        onAudioCaptured: (CapturedEngineAudio) -> Unit,
         onError: (String) -> Unit
     ) {
         if (_isScanning.value) return
         _isScanning.value = true
         _scanProgress.value = 0.0f
         _amplitudeFlow.value = 0.0f
+        _spectrumBands.value = List(AcousticSpectrumAnalyzer.BAND_COUNT) { 0.06f }
+        _dominantFreqHz.value = 0f
         _detectedRpm.value = 0
         _detectedDb.value = 0.0f
         _statusText.value = context.getString(R.string.status_init_mic)
@@ -84,370 +113,257 @@ class EngineSoundProcessor {
             var wavFile: File? = null
             var fileOutputStream: FileOutputStream? = null
             var rawAudioBytesCount: Long = 0
-            var isSimulation = false
 
             try {
-                wavFile = File(context.cacheDir, "engine_scan_${System.currentTimeMillis()}.wav")
+                val scansDir = File(context.filesDir, "engine_scans").apply { mkdirs() }
+                wavFile = File(scansDir, "engine_scan_${System.currentTimeMillis()}.wav")
                 fileOutputStream = FileOutputStream(wavFile)
-                // Write placeholder WAV header (44 bytes)
-                fileOutputStream.write(ByteArray(44))
+                fileOutputStream.write(ByteArray(44)) // Placeholder WAV header
 
-                // Attempt to initialize real microphone
-                try {
-                    audioRecord = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                        val attrContext = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
-                            context.createAttributionContext("default")
-                        } else {
-                            context
-                        }
-                        AudioRecord.Builder()
-                            .setAudioSource(MediaRecorder.AudioSource.MIC)
-                            .setAudioFormat(
-                                AudioFormat.Builder()
-                                    .setEncoding(audioFormat)
-                                    .setSampleRate(sampleRate)
-                                    .setChannelMask(channelConfig)
-                                    .build()
-                            )
-                            .setBufferSizeInBytes(bufferSize.coerceAtLeast(3200))
-                            .setContext(attrContext)
-                            .build()
-                    } else {
-                        AudioRecord(
-                            MediaRecorder.AudioSource.MIC,
-                            sampleRate,
-                            channelConfig,
-                            audioFormat,
-                            bufferSize.coerceAtLeast(3200)
+                audioRecord = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+                    val attrContext = context.createAttributionContext("default")
+                    AudioRecord.Builder()
+                        .setAudioSource(MediaRecorder.AudioSource.MIC)
+                        .setAudioFormat(
+                            AudioFormat.Builder()
+                                .setEncoding(audioFormat)
+                                .setSampleRate(sampleRate)
+                                .setChannelMask(channelConfig)
+                                .build()
                         )
-                    }
-                    if (audioRecord.state == AudioRecord.STATE_INITIALIZED) {
-                        audioRecord.startRecording()
-                        _statusText.value = context.getString(R.string.status_calibrating)
-                    } else {
-                        Log.w("EngineSound", "AudioRecord not initialized. Falling back to high-fidelity DSP simulation.")
-                        isSimulation = true
-                    }
-                } catch (e: Exception) {
-                    Log.e("EngineSound", "Mic permission or hardware error: ${e.message}. Simulating scan.")
-                    isSimulation = true
+                        .setBufferSizeInBytes(bufferSize.coerceAtLeast(3200))
+                        .setContext(attrContext)
+                        .build()
+                } else {
+                    AudioRecord(
+                        MediaRecorder.AudioSource.MIC,
+                        sampleRate,
+                        channelConfig,
+                        audioFormat,
+                        bufferSize.coerceAtLeast(3200)
+                    )
                 }
 
+                if (audioRecord.state != AudioRecord.STATE_INITIALIZED) {
+                    throw IllegalStateException("Microphone hardware could not be initialized. Please verify microphone access and try again.")
+                }
+
+                audioRecord.startRecording()
+                _statusText.value = context.getString(R.string.status_calibrating)
+
                 val buffer = ShortArray(1024)
-                val durationMs = 10000L
+                val durationMs = SCAN_DURATION_MS
+                val startTimeMs = System.currentTimeMillis()
                 var elapsedMs = 0L
 
-                // Reset noise filter state
                 noiseFilter.reset()
 
-                // Accumulated DSP metrics
-                var rmsSum = 0.0
-                var peakSum = 0.0
-                var sampleCount = 0
+                val sensitivityGain = when (_sensitivity.value) {
+                    "High" -> 1.35f
+                    "Low" -> 0.75f
+                    else -> 1.0f
+                }
+
+                var dbSum = 0.0
+                var maxDbObserved = 0.0f
+                var rpmSum = 0L
+                var rpmSamples = 0
                 var crestFactorSum = 0.0
-                var highFreqEnergySum = 0.0
+                var highFreqDiffSum = 0.0
+                var totalEnergySum = 0.0
+                var dominantFreqSum = 0.0
+                var dominantFreqSamples = 0
+                var lowBandSum = 0.0
+                var midBandSum = 0.0
+                var highBandSum = 0.0
+                var frameCount = 0
 
-                while (elapsedMs < durationMs && _isScanning.value) {
-                    val loopDelayMs = if (_batterySaverMode.value) 120L else 50L
-                    delay(loopDelayMs)
-                    elapsedMs += loopDelayMs
-                    val progress = elapsedMs.toFloat() / durationMs
-                    _scanProgress.value = progress
+                val cylinderMultiplier = when {
+                    vehicleType.contains("V8") -> 4.0
+                    vehicleType.contains("V6") -> 3.0
+                    vehicleType.contains("Single") || vehicleType.contains("50cc") -> 0.5
+                    vehicleType.contains("V-Twin") -> 1.0
+                    else -> 2.0
+                }
 
-                    // Update diagnostic process sub-stages
+                while (elapsedMs < durationMs && _isScanning.value && !scanCancelled) {
+                    val readSize = audioRecord.read(buffer, 0, buffer.size)
+                    elapsedMs = System.currentTimeMillis() - startTimeMs
+                    _scanProgress.value = (elapsedMs.toFloat() / durationMs).coerceIn(0f, 1f)
+
                     when {
                         elapsedMs < 2000 -> _statusText.value = context.getString(R.string.status_isolating)
-                        elapsedMs < 4000 -> _statusText.value = context.getString(R.string.status_analyzing)
-                        elapsedMs < 7000 -> _statusText.value = context.getString(R.string.status_evaluating)
+                        elapsedMs < 4500 -> _statusText.value = context.getString(R.string.status_analyzing)
+                        elapsedMs < 6500 -> _statusText.value = context.getString(R.string.status_evaluating)
                         else -> _statusText.value = context.getString(R.string.status_computing)
                     }
 
-                    var currentRpm = 0
-                    var currentDb = 0.0f
-                    var normAmp = 0.0f
+                    if (readSize > 0) {
+                        val cleanSamples = noiseFilter.processBuffer(buffer, readSize, _isNoiseFilterEnabled.value)
 
-                    if (!isSimulation && audioRecord != null) {
-                        val readSize = audioRecord.read(buffer, 0, buffer.size)
-                        if (readSize > 0) {
-                            // Apply digital band-pass filter & noise gate
-                            val cleanSamples = noiseFilter.processBuffer(buffer, readSize, _isNoiseFilterEnabled.value)
+                        var sumSq = 0.0
+                        var maxVal = 0.0
+                        var zeroCrossings = 0
+                        var prevSample = 0
+                        var highFreqEnergy = 0.0
 
-                            var sum = 0.0
-                            var maxVal = 0.0
-                            var zeroCrossings = 0
-                            var prevSample = 0
+                        val byteChunk = ByteArray(readSize * 2)
+                        for (i in 0 until readSize) {
+                            val s = cleanSamples[i].toInt()
+                            val value = s.toDouble()
+                            sumSq += value * value
+                            val absVal = abs(value)
+                            if (absVal > maxVal) maxVal = absVal
 
-                            // Calculate RMS, Max Amplitude and Zero Crossings for simple DSP pitch estimation
-                            for (i in 0 until readSize) {
-                                val value = cleanSamples[i].toDouble()
-                                sum += value * value
-                                val absVal = Math.abs(value)
-                                if (absVal > maxVal) {
-                                    maxVal = absVal
-                                }
-
-                                // Count zero-crossings for fundamental frequency f_0
-                                val s = cleanSamples[i].toInt()
-                                if (i > 0 && ((s >= 0 && prevSample < 0) || (s < 0 && prevSample >= 0))) {
+                            if (i > 0) {
+                                if ((s >= 0 && prevSample < 0) || (s < 0 && prevSample >= 0)) {
                                     zeroCrossings++
                                 }
-                                prevSample = s
-
-                                // Write clean short sample as 2 bytes (little endian)
-                                val b1 = (cleanSamples[i].toInt() and 0xff).toByte()
-                                val b2 = ((cleanSamples[i].toInt() shr 8) and 0xff).toByte()
-                                fileOutputStream.write(b1.toInt())
-                                fileOutputStream.write(b2.toInt())
-                                rawAudioBytesCount += 2
+                                val diff = (s - prevSample).toDouble()
+                                highFreqEnergy += diff * diff
                             }
+                            prevSample = s
 
-                            val rms = sqrt(sum / readSize)
-                            val crestFactor = if (rms > 0.1) maxVal / rms else 1.0
-
-                            rmsSum += rms
-                            peakSum += maxVal
-                            crestFactorSum += crestFactor
-                            sampleCount++
-
-                            // RMS decibels mapping
-                            currentDb = (20 * log10(rms.coerceAtLeast(1.0))).toFloat() + 30.0f
-                            _detectedDb.value = currentDb.coerceIn(35.0f, 95.0f)
-
-                            // RPM estimation: pitch f0 = zeroCrossings / (2 * duration)
-                            val durationSeconds = readSize.toDouble() / sampleRate
-                            val pitchHz = if (durationSeconds > 0) zeroCrossings / (2 * durationSeconds) else 0.0
-                            // Map pitch to realistic idle/rev RPM (60 seconds * pitch / cylinder multiplier)
-                            currentRpm = if (pitchHz > 10.0) {
-                                (pitchHz * 30).toInt().coerceIn(750, 4200)
-                            } else {
-                                (800 + (Math.random() * 80).toInt())
-                            }
-                            _detectedRpm.value = currentRpm
-
-                            // Amplitude representation for visualizer (0.0f to 1.0f)
-                            normAmp = (maxVal / 32768.0).toFloat().coerceIn(0.01f, 1.0f)
-                            _amplitudeFlow.value = normAmp
+                            byteChunk[i * 2] = (s and 0xff).toByte()
+                            byteChunk[i * 2 + 1] = ((s shr 8) and 0xff).toByte()
                         }
-                    } else {
-                        // High-fidelity Simulation (Emulator or Denied Permission)
-                        val randomFactor = Math.sin(elapsedMs.toDouble() / 200.0) * 0.15 + 0.85
-                        val baseRpm = when {
-                            vehicleType.contains("V8") -> 900
-                            vehicleType.contains("V6") -> 1000
-                            vehicleType.contains("Hybrid") -> 1100
-                            vehicleType.startsWith("Car") -> 1200
-                            vehicleType.contains("Sport") -> 2200
-                            vehicleType.contains("Single") -> 1400
-                            vehicleType.contains("V-Twin") -> 1300
-                            vehicleType.startsWith("Motorcycle") -> 1600
-                            vehicleType.contains("50cc") -> 2000
-                            vehicleType.contains("Electric") -> 400
-                            vehicleType.startsWith("Scooter") -> 1600
-                            else -> 1500
-                        }
-                        currentRpm = (baseRpm + Math.sin(elapsedMs.toDouble() / 500.0) * 150 * randomFactor).toInt()
-                        _detectedRpm.value = if (vehicleType.contains("Electric")) 0 else currentRpm
 
-                        val baseDb = when {
-                            vehicleType.contains("Hybrid") -> 46.0f
-                            vehicleType.contains("V6") -> 58.0f
-                            vehicleType.contains("V8") -> 68.0f
-                            vehicleType.startsWith("Car") -> 62.0f
-                            vehicleType.contains("V-Twin") -> 76.0f
-                            vehicleType.contains("Sport") -> 74.0f
-                            vehicleType.startsWith("Motorcycle") -> 70.0f
-                            vehicleType.contains("Electric") -> 36.0f
-                            vehicleType.contains("50cc") -> 72.0f
-                            vehicleType.startsWith("Scooter") -> 64.0f
-                            else -> 65.0f
-                        }
-                        currentDb = baseDb + (Math.random() * 4).toFloat()
+                        fileOutputStream.write(byteChunk)
+                        rawAudioBytesCount += byteChunk.size
+
+                        val rms = sqrt(sumSq / readSize)
+                        val crestFactor = if (rms > 1.0) maxVal / rms else 1.0
+
+                        val currentDb = ((20.0 * log10(rms.coerceAtLeast(1.0))).toFloat() + 28.0f)
+                            .coerceIn(32.0f, 105.0f)
                         _detectedDb.value = currentDb
+                        dbSum += currentDb
+                        if (currentDb > maxDbObserved) maxDbObserved = currentDb
 
-                        normAmp = (0.2f + Math.sin(elapsedMs.toDouble() / 80.0).toFloat() * 0.3f + (Math.random() * 0.15).toFloat()).coerceIn(0.05f, 0.9f)
-                        _amplitudeFlow.value = normAmp
-
-                        // Generate synthetic sinusoidal engine audio byte stream
-                        val simulatedSampleCount = (sampleRate * (loopDelayMs / 1000.0)).toInt()
-                        for (i in 0 until simulatedSampleCount) {
-                            // Combine low-frequency rumble and minor background noise
-                            val angle = 2.0 * Math.PI * 180.0 * (elapsedMs / 1000.0 + i.toDouble() / sampleRate)
-                            val highAngle = 2.0 * Math.PI * 3500.0 * (elapsedMs / 1000.0 + i.toDouble() / sampleRate)
-                            
-                            // Let's simulate a slight belt dry squeak in simulation occasionally to show how the app reacts
-                            val squeakLevel = if (vehicleName.lowercase().contains("belt") || vehicleName.lowercase().contains("squeak")) 0.25 else 0.01
-                            
-                            val amplitude = (Math.sin(angle) * 12000.0 + Math.sin(highAngle) * 8000.0 * squeakLevel + (Math.random() * 1500.0)).toInt()
-                            val clampedAmp = amplitude.coerceIn(-32768, 32767)
-                            
-                            val b1 = (clampedAmp and 0xff).toByte()
-                            val b2 = ((clampedAmp shr 8) and 0xff).toByte()
-                            fileOutputStream.write(b1.toInt())
-                            fileOutputStream.write(b2.toInt())
-                            rawAudioBytesCount += 2
+                        // Real-time 32-band FFT spectrum
+                        val spectrum = AcousticSpectrumAnalyzer.analyze(
+                            samples = cleanSamples,
+                            length = readSize,
+                            sampleRate = sampleRate
+                        )
+                        _spectrumBands.value = spectrum.bands
+                        if (spectrum.dominantFrequencyHz > 0f) {
+                            _dominantFreqHz.value = spectrum.dominantFrequencyHz
+                            dominantFreqSum += spectrum.dominantFrequencyHz
+                            dominantFreqSamples++
                         }
+                        lowBandSum += spectrum.lowBandRatio
+                        midBandSum += spectrum.midBandRatio
+                        highBandSum += spectrum.highBandRatio
+
+                        val durationSeconds = readSize.toDouble() / sampleRate
+                        val pitchHz = if (durationSeconds > 0.0) zeroCrossings / (2.0 * durationSeconds) else 0.0
+                        val currentRpm = if (vehicleType.contains("Electric")) {
+                            0
+                        } else if (pitchHz in 12.0..260.0) {
+                            ((pitchHz * 60.0) / cylinderMultiplier).toInt().coerceIn(550, 6500)
+                        } else {
+                            0
+                        }
+                        if (currentRpm > 0) {
+                            _detectedRpm.value = currentRpm
+                            rpmSum += currentRpm
+                            rpmSamples++
+                        }
+
+                        crestFactorSum += crestFactor
+                        highFreqDiffSum += highFreqEnergy
+                        totalEnergySum += sumSq
+                        frameCount++
+
+                        val normAmp = ((maxVal / 32768.0).toFloat() * sensitivityGain).coerceIn(0.01f, 1.0f)
+                        _amplitudeFlow.value = normAmp
+                    }
+
+                    if (_batterySaverMode.value) {
+                        delay(45L)
                     }
                 }
 
-                // Close resources
-                audioRecord?.stop()
-                audioRecord?.release()
-                fileOutputStream?.flush()
-                fileOutputStream?.close()
+                try {
+                    audioRecord.stop()
+                } catch (_: Exception) {}
+                audioRecord.release()
+                audioRecord = null
 
-                // Finalize the standard WAV file with actual header data
-                wavFile?.let { file ->
-                    writeWavHeaderAtStart(file, rawAudioBytesCount)
+                fileOutputStream.flush()
+                fileOutputStream.close()
+                fileOutputStream = null
+
+                if (scanCancelled) {
+                    wavFile.delete()
+                    withContext(Dispatchers.Main) {
+                        _isScanning.value = false
+                        _spectrumBands.value = List(AcousticSpectrumAnalyzer.BAND_COUNT) { 0.06f }
+                    }
+                    return@launch
+                }
+
+                if (rawAudioBytesCount == 0L) {
+                    wavFile.delete()
+                    throw IllegalStateException("No audio samples were captured from the microphone.")
+                }
+
+                writeWavHeaderAtStart(wavFile, rawAudioBytesCount)
+
+                val avgDb = if (frameCount > 0) (dbSum / frameCount).toFloat() else _detectedDb.value
+                val avgRpm = if (rpmSamples > 0) (rpmSum / rpmSamples).toInt() else _detectedRpm.value
+                val avgCrest = if (frameCount > 0) crestFactorSum / frameCount else 1.0
+                val hfRatio = if (totalEnergySum > 1.0) (highFreqDiffSum / totalEnergySum).coerceIn(0.0, 4.0) else 0.0
+                val avgDomHz = if (dominantFreqSamples > 0) (dominantFreqSum / dominantFreqSamples).toFloat() else 0f
+                val avgLowPct = if (frameCount > 0) ((lowBandSum / frameCount) * 100).toInt() else 0
+                val avgMidPct = if (frameCount > 0) ((midBandSum / frameCount) * 100).toInt() else 0
+                val avgHighPct = if (frameCount > 0) ((highBandSum / frameCount) * 100).toInt() else 0
+
+                val dspSummary = buildString {
+                    append("Avg Sound: ${"%.1f".format(avgDb)} dB")
+                    append(" | Peak: ${"%.1f".format(maxDbObserved)} dB")
+                    if (avgRpm > 0) append(" | Est. RPM: $avgRpm RPM")
+                    if (avgDomHz > 0f) append(" | Peak Freq: ${avgDomHz.toInt()} Hz")
+                    append(" | Spectrum L/M/H: $avgLowPct%/$avgMidPct%/$avgHighPct%")
+                    append(" | Crest: ${"%.2f".format(avgCrest)}")
                 }
 
                 _statusText.value = context.getString(R.string.status_finalizing)
-                delay(800)
 
-                // DSP classification mapping
-                // Determine health score and anomalies based on vehicle and name hints, or random simulated findings
-                val normalizedVehicleName = vehicleName.trim()
-                val score: Int
-                val issueName: String
-                val issueDesc: String
-                val urgency: String
-                val repairCost: String
-                val phrase: String
-                val recommendation: String
-
-                // Determine issues based on simulation triggers in name, or weighted randomized findings
-                val lowerName = normalizedVehicleName.lowercase()
-                when {
-                    lowerName.contains("knock") || lowerName.contains("clank") || lowerName.contains("impact") -> {
-                        score = (45 + Math.random() * 10).toInt()
-                        issueName = context.getString(R.string.issue_knocking_name)
-                        issueDesc = context.getString(R.string.issue_knocking_desc)
-                        urgency = "STOP_DRIVING"
-                        repairCost = "$400 - $1,200"
-                        phrase = context.getString(R.string.issue_knocking_phrase)
-                        recommendation = context.getString(R.string.issue_knocking_rec)
-                    }
-                    lowerName.contains("belt") || lowerName.contains("squeak") || lowerName.contains("dry") -> {
-                        score = (65 + Math.random() * 12).toInt()
-                        issueName = context.getString(R.string.issue_belt_name)
-                        issueDesc = context.getString(R.string.issue_belt_desc)
-                        urgency = "SCHEDULE_CHECK"
-                        repairCost = "$45 - $95"
-                        phrase = context.getString(R.string.issue_belt_phrase)
-                        recommendation = context.getString(R.string.issue_belt_rec)
-                    }
-                    lowerName.contains("chain") || lowerName.contains("rattle") -> {
-                        score = (72 + Math.random() * 8).toInt()
-                        issueName = context.getString(R.string.issue_chain_name)
-                        issueDesc = context.getString(R.string.issue_chain_desc)
-                        urgency = "SCHEDULE_CHECK"
-                        repairCost = "$250 - $450"
-                        phrase = context.getString(R.string.issue_chain_phrase)
-                        recommendation = context.getString(R.string.issue_chain_rec)
-                    }
-                    lowerName.contains("bearing") || lowerName.contains("whine") -> {
-                        score = (58 + Math.random() * 10).toInt()
-                        issueName = context.getString(R.string.issue_bearing_name)
-                        issueDesc = context.getString(R.string.issue_bearing_desc)
-                        urgency = "STOP_DRIVING"
-                        repairCost = "$120 - $220"
-                        phrase = context.getString(R.string.issue_bearing_phrase)
-                        recommendation = context.getString(R.string.issue_bearing_rec)
-                    }
-                    lowerName.contains("tappet") || lowerName.contains("click") || lowerName.contains("valve") -> {
-                        score = (78 + Math.random() * 8).toInt()
-                        issueName = context.getString(R.string.issue_tappet_name)
-                        issueDesc = context.getString(R.string.issue_tappet_desc)
-                        urgency = "SCHEDULE_CHECK"
-                        repairCost = "$80 - $180"
-                        phrase = context.getString(R.string.issue_tappet_phrase)
-                        recommendation = context.getString(R.string.issue_tappet_rec)
-                    }
-                    lowerName.contains("slip") || lowerName.contains("clutch") || lowerName.contains("cvt") -> {
-                        score = (68 + Math.random() * 10).toInt()
-                        issueName = context.getString(R.string.issue_slip_name)
-                        issueDesc = context.getString(R.string.issue_slip_desc)
-                        urgency = "SCHEDULE_CHECK"
-                        repairCost = "$50 - $110"
-                        phrase = context.getString(R.string.issue_slip_phrase)
-                        recommendation = context.getString(R.string.issue_slip_rec)
-                    }
-                    // Defaults if no search matches
-                    else -> {
-                        // Weighted random selection to simulate realistic testing
-                        val rand = Math.random()
-                        if (rand < 0.65) {
-                            score = (92 + Math.random() * 8).toInt()
-                            issueName = context.getString(R.string.issue_healthy_name)
-                            issueDesc = context.getString(R.string.issue_healthy_desc)
-                            urgency = "SAFE"
-                            repairCost = "$0"
-                            phrase = context.getString(R.string.issue_healthy_phrase)
-                            recommendation = context.getString(R.string.issue_healthy_rec)
-                        } else if (rand < 0.85) {
-                            score = (74 + Math.random() * 10).toInt()
-                            if (vehicleType.startsWith("Car")) {
-                                issueName = context.getString(R.string.issue_slippage_name)
-                                issueDesc = context.getString(R.string.issue_slippage_desc)
-                                repairCost = "$35 - $75"
-                                phrase = context.getString(R.string.issue_slippage_phrase)
-                            } else {
-                                issueName = context.getString(R.string.issue_chatter_name)
-                                issueDesc = context.getString(R.string.issue_chatter_desc)
-                                repairCost = "$30 - $60"
-                                phrase = context.getString(R.string.issue_chatter_phrase)
-                            }
-                            urgency = "SCHEDULE_CHECK"
-                            recommendation = context.getString(R.string.issue_slippage_rec)
-                        } else {
-                            score = (52 + Math.random() * 8).toInt()
-                            if (vehicleType.startsWith("Car")) {
-                                issueName = context.getString(R.string.issue_alternator_name)
-                                issueDesc = context.getString(R.string.issue_alternator_desc)
-                                repairCost = "$110 - $240"
-                                phrase = context.getString(R.string.issue_alternator_phrase)
-                            } else {
-                                issueName = context.getString(R.string.issue_loosecam_name)
-                                issueDesc = context.getString(R.string.issue_loosecam_desc)
-                                repairCost = "$150 - $320"
-                                phrase = context.getString(R.string.issue_loosecam_phrase)
-                            }
-                            urgency = "STOP_DRIVING"
-                            recommendation = context.getString(R.string.issue_alternator_rec)
-                        }
-                    }
-                }
-
-                val audioSummary = "Est. RPM: ${_detectedRpm.value} | Sound Power: ${"%.1f".format(_detectedDb.value)} dB | Spectral Score: $score/100 | Format: 44.1kHz 16-bit PCM"
-                val symptom = "Diagnostic session for $normalizedVehicleName ($vehicleType) - $issueName"
-
-                val finalScan = EngineScan(
-                    vehicleName = normalizedVehicleName,
-                    vehicleType = vehicleType,
-                    healthScore = score,
-                    isBaseline = isBaseline,
-                    issueName = issueName,
-                    issueDescription = issueDesc,
-                    urgency = urgency,
-                    repairCostEstimate = repairCost,
-                    mechanicPhrase = phrase,
-                    mechanicRecommendation = recommendation,
-                    audioFilePath = wavFile?.absolutePath,
-                    symptomNotes = symptom,
-                    rawAudioAnalysisSummary = audioSummary
+                val captured = CapturedEngineAudio(
+                    wavFile = wavFile,
+                    estimatedRpm = avgRpm,
+                    averageDb = avgDb,
+                    peakDb = maxDbObserved,
+                    dominantFreqHz = avgDomHz,
+                    crestFactor = avgCrest,
+                    highFreqRatio = hfRatio,
+                    dspSummary = dspSummary
                 )
 
                 withContext(Dispatchers.Main) {
                     _isScanning.value = false
-                    if (!scanCancelled) {
-                        onComplete(finalScan)
-                    }
+                    _spectrumBands.value = List(AcousticSpectrumAnalyzer.BAND_COUNT) { 0.06f }
+                    onAudioCaptured(captured)
                 }
-
+            } catch (e: CancellationException) {
+                throw e
             } catch (e: Exception) {
                 Log.e("EngineSound", "Scan process failure", e)
+                try {
+                    audioRecord?.release()
+                } catch (_: Exception) {}
+                try {
+                    fileOutputStream?.close()
+                } catch (_: Exception) {}
+                try {
+                    wavFile?.delete()
+                } catch (_: Exception) {}
                 withContext(Dispatchers.Main) {
                     _isScanning.value = false
-                    onError(e.message ?: "Unknown diagnostic capture failure.")
+                    _spectrumBands.value = List(AcousticSpectrumAnalyzer.BAND_COUNT) { 0.06f }
+                    onError(e.message ?: "Unable to capture engine audio from microphone.")
                 }
             }
         }
@@ -457,11 +373,11 @@ class EngineSoundProcessor {
         if (!_isScanning.value) return
         scanCancelled = true
         _isScanning.value = false
+        _spectrumBands.value = List(AcousticSpectrumAnalyzer.BAND_COUNT) { 0.06f }
         scanJob?.cancel()
-        _statusText.value = context?.getString(R.string.status_cancelled) ?: "Scan cancelled"
+        _statusText.value = context?.getString(R.string.status_cancelled) ?: ""
     }
 
-    // Helper to write standard wav header directly onto the raw byte file
     private fun writeWavHeaderAtStart(file: File, rawAudioBytesCount: Long) {
         var randomAccessFile: RandomAccessFile? = null
         try {
@@ -474,7 +390,7 @@ class EngineSoundProcessor {
             val byteRate = (sampleRate * channels * 16 / 8).toLong()
 
             val header = ByteArray(44)
-            header[0] = 'R'.code.toByte() // RIFF
+            header[0] = 'R'.code.toByte()
             header[1] = 'I'.code.toByte()
             header[2] = 'F'.code.toByte()
             header[3] = 'F'.code.toByte()
@@ -482,19 +398,19 @@ class EngineSoundProcessor {
             header[5] = ((totalDataLen shr 8) and 0xff).toByte()
             header[6] = ((totalDataLen shr 16) and 0xff).toByte()
             header[7] = ((totalDataLen shr 24) and 0xff).toByte()
-            header[8] = 'W'.code.toByte() // WAVE
+            header[8] = 'W'.code.toByte()
             header[9] = 'A'.code.toByte()
             header[10] = 'V'.code.toByte()
             header[11] = 'E'.code.toByte()
-            header[12] = 'f'.code.toByte() // 'fmt ' chunk
+            header[12] = 'f'.code.toByte()
             header[13] = 'm'.code.toByte()
             header[14] = 't'.code.toByte()
             header[15] = ' '.code.toByte()
-            header[16] = 16 // size of 'fmt ' chunk
+            header[16] = 16
             header[17] = 0
             header[18] = 0
             header[19] = 0
-            header[20] = 1 // format = 1 (PCM)
+            header[20] = 1
             header[21] = 0
             header[22] = channels.toByte()
             header[23] = 0
@@ -506,11 +422,11 @@ class EngineSoundProcessor {
             header[29] = ((byteRate shr 8) and 0xff).toByte()
             header[30] = ((byteRate shr 16) and 0xff).toByte()
             header[31] = ((byteRate shr 24) and 0xff).toByte()
-            header[32] = (channels * 2).toByte() // block align (channels * bytesPerSample)
+            header[32] = (channels * 2).toByte()
             header[33] = 0
-            header[34] = 16 // bits per sample
+            header[34] = 16
             header[35] = 0
-            header[36] = 'd'.code.toByte() // 'data' chunk
+            header[36] = 'd'.code.toByte()
             header[37] = 'a'.code.toByte()
             header[38] = 't'.code.toByte()
             header[39] = 'a'.code.toByte()
@@ -525,5 +441,9 @@ class EngineSoundProcessor {
         } finally {
             randomAccessFile?.close()
         }
+    }
+
+    companion object {
+        const val SCAN_DURATION_MS = 8000L
     }
 }

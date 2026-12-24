@@ -1,61 +1,524 @@
 Language Code,Language Name,App Name (max 30),Short Description (max 80),Full Description (max 4000)
-en,English,MotorSonar,High-End Engine Acoustic Diagnostics,MotorSonar is a professional AI-powered engine diagnostic tool that uses acoustic analysis to detect engine wear, idle speed anomalies, mechanical degradation, and part failures in cars, motorcycles, and scooters. Featuring real-time oscilloscope tracking, multi-month baseline wear comparison, mechanic scam shield reports, and Gemini AI master mechanic insights.
-es,Spanish,MotorSonar,Diagnóstico acústico de motores con IA,MotorSonar es una herramienta profesional de diagnóstico de motores con IA que utiliza análisis acústico para detectar desgaste, anomalías en el ralentí y fallas mecánicas en automóviles, motocicletas y scooters en tiempo real.
-fr,French,MotorSonar,Diagnostic acoustique moteur par IA,MotorSonar est un outil professionnel de diagnostic de moteur alimenté par l'IA qui utilise l'analyse acoustique pour détecter l'usure, les anomalies de ralenti et les pannes sur les voitures et motos.
-de,German,MotorSonar,KI-gestützte Motoren-Akustikdiagnose,MotorSonar ist ein professionelles KI-gestütztes Motordiagnosetool zur Erkennung von Verschleiß, Leerlaufanomalien und mechanischen Defekten bei Autos und Motorrädern.
-it,Italian,MotorSonar,Diagnostica acustica motore con IA,MotorSonar è uno strumento professionale di diagnostica del motore basato sull'intelligenza artificiale per rilevare usura, anomalie del minimo e guasti meccanici tramite analisi acustica.
-pt,Portuguese,MotorSonar,Diagnóstico acústico de motores IA,MotorSonar é uma ferramenta profissional de diagnóstico de motores com IA para detectar desgaste, anomalias de marcha-lisa e falhas em carros, motos e scooters através de análise acústica.
-ru,Russian,MotorSonar,Акустическая диагностика двигателя ИИ,MotorSonar — профессиональный инструмент диагностики двигателей на базе ИИ для определения износа, аномалий холостого хода и неполадок автомобилей и мотоциклов.
-zh,Chinese (Simplified),MotorSonar,AI智能发动机声学诊断工具,MotorSonar 是一款基于人工智能的专业发动机诊断工具，可通过声学分析实时检测汽车、摩托车和踏板车的发动机磨损、怠速异常与机械故障。
-ja,Japanese,MotorSonar,AIエンジン音響・異音診断アプリ,MotorSonarは、音響解析により自動車やバイク、スクーターのエンジン摩耗や異常音、アイドリング不調を検知するプロフェッショナルなAI診断ツールです。
-ko,Korean,MotorSonar,AI 엔진 사운드 및 결함 진단 도구,MotorSonar는 음향 분석을 통해 자동차, 오토바이, 스쿠터의 엔진 마모와 이상 징후, 공회전 불안정을 감지하는 전문가용 AI 진단 도구입니다.
-ar,Arabic,MotorSonar,تشخيص صوت المحرك بالذكاء الاصطناعي,MotorSonar هو أداة احترافية لتشخيص المحركات تعتمد على الذكاء الاصطناعي لاكتشاف التآكل، وانحرافات سرعة الخمول، والأعطال الميكانيكية في السيارات والدراجات النارية عبر التحليل الصوتي.
-hi,Hindi,MotorSonar,AI इंजन ध्वनि निदान और विश्लेषण,MotorSonar एक पेशेवर AI-संचालित इंजन डायग्नोस्टिक टूल है जो कारों, मोटरसाइकिलों और स्कूटरों में इंजन पहनने और खराबी का पता लगाने के लिए ध्वनिक विश्लेषण का उपयोग करता है।
-tr,Turkish,MotorSonar,Yapay Zeka Motor Akustik Teşhisi,MotorSonar, otomobil, motosiklet ve scooter'larda aşınma, rölanti anomalileri ve mekanik arızaları tespit etmek için akustik analiz kullanan profesyonel bir araçtır.
-nl,Dutch,MotorSonar,AI-gedreven motor akoestische diagnose,MotorSonar is een professionele AI-gedreven motordiagnosetool die akoestische analyse gebruikt om slijtage en storingen te detecteren bij auto's, motoren en scooters.
-pl,Polish,MotorSonar,Akustyczna diagnoza silnika z AI,MotorSonar to profesjonalne narzędzie diagnostyczne oparte na AI, wykorzystujące analizę akustyczną do wykrywania zużycia silników samochodów i motocykli w czasie rzeczywistym.
-sv,Swedish,MotorSonar,AI-driven akustisk motordiagnos,MotorSonar är ett professionellt AI-drivet motordiagnosverktyg som använder akustisk analys för att upptäcka slitage och fel i bilar, motorcyklar och scootrar.
-vi,Vietnamese,MotorSonar,Chẩn đoán âm thanh động cơ AI,MotorSonar là công cụ chẩn đoán động cơ chuyên nghiệp tích hợp AI, sử dụng phân tích âm thanh để phát hiện hao mòn, bất ổn không tải và sự cố ở ô tô, xe máy và xe tay ga.
-th,Thai,MotorSonar,วินิจฉัยเสียงเครื่องยนต์ด้วย AI,MotorSonar เป็นเครื่องมือวินิจฉัยเครื่องยนต์ระดับมืออาชีพที่ขับเคลื่อนด้วย AI วิเคราะห์เสียงเพื่อตรวจจับการสึกหรอในรถยนต์ มอเตอร์ไซค์ และสกู๊ตเตอร์
-id,Indonesian,MotorSonar,Diagnostik Suara Mesin AI Profesional,MotorSonar adalah alat diagnostik mesin profesional berbasis AI yang menggunakan analisis akustik untuk mendeteksi keausan, anomali idle, dan kerusakan pada mobil dan sepeda motor.
-uk,Ukrainian,MotorSonar,Акустична діагностика двигуна ШІ,MotorSonar — професійний інструмент діагностики двигунів на основі ШІ для виявлення зносу, аномалій холостого ходу та несправностей автомобілів і мотоциклів.
-cs,Czech,MotorSonar,Akustická diagnóza motoru s AI,MotorSonar je profesionální diagnostický nástroj poháněný AI pro detekci opotřebení, volnoběžných anomálií a závad motorů pomocí akustické analýzy.
-el,Greek,MotorSonar,Ακουστική διάγνωση κινητήρα AI,Το MotorSonar είναι ένα επαγγελματικό εργαλείο διάγνωσης κινητήρα με τεχνητή νοημοσύνη για τον εντοπισμό φθοράς και βλαβών.
-hu,Hungarian,MotorSonar,AI-alapú motor akusztikus diagnosztika,A MotorSonar egy professzionális MI-alapú motordiagnosztikai eszköz kopások és hibák felismerésére.
-ro,Romanian,MotorSonar,Diagnostic acustic motor bazat pe AI,MotorSonar este o unealtă profesională de diagnosticare a motoarelor bazată pe IA pentru detectarea uzurii și defecțiunilor.
-da,Danish,MotorSonar,AI-drevet akustisk motordiagnose,MotorSonar er et professionelt AI-drevet motordiagnoseværktøj til detektion af slid og fejl i motorer.
-fi,Finnish,MotorSonar,Tekoälypohjainen moottoridiagnoosi,MotorSonar on ammattimainen tekoälypohjainen moottorin diagnostiikkatyökalu kulumisen ja vikojen havaitsemiseen.
-nb,Norwegian,MotorSonar,AI-drevet akustisk motordiagnose,MotorSonar er et profesjonelt AI-drevet motordiagnoseverktøy for deteksjon av slitasje og feil.
-sk,Slovak,MotorSonar,Akustická diagnóza motora s AI,MotorSonar je profesionálny diagnostický nástroj poháňaný AI na detekciu opotrebenia a porúch.
-bg,Bulgarian,MotorSonar,Акустична диагностика с AI,MotorSonar е професионален инструмент за диагностика на двигатели с изкуствен интелект за откриване на износване и неизправности.
-hr,Croatian,MotorSonar,AI akustična dijagnostika motora,MotorSonar je profesionalni alat za dijagnostiku motora pokret umjetnom inteligencijom za otkrivanje istrošenosti.
-lt,Lithuanian,MotorSonar,AI variklio akustinė diagnostika,MotorSonar yra profesionalus dirbtinio intelekto variklio diagnostikos įrankis nusidėvėjimui ir gedimams aptikti.
-sl,Slovenian,MotorSonar,AI akustična diagnostika motorja,MotorSonar je profesionalno orodje za diagnostiko motorja z umetno inteligenco za odkrivanje obrabe in okvar.
-et,Estonian,MotorSonar,AI-põhine mootori diagnostika,MotorSonar on professionaalne tehisintellekti mootori diagnostika tööriist kulumise ja rikete tuvastamiseks.
-lv,Latvian,MotorSonar,AI dzinēja akustiskā diagnostika,MotorSonar ir profesionāls mākslīgā intelekta dzinēja diagnostikas rīks nodiluma un kļūmju noteikšanai.
-sr,Serbian,MotorSonar,AI akustična dijagnostika motora,MotorSonar je profesionalni alat za dijagnostiku motora sa veštačkom inteligencijom za otkrivanje habanja.
-fil,Filipino,MotorSonar,AI Pagsusuri sa Tunog ng Makina,Ang MotorSonar ay isang propesyonal na tool sa pag-diagnose ng makina na pinapagana ng AI para sa pagsusuri ng tunog.
-ms,Malay,MotorSonar,Diagnostik Bunyi Enjin AI,MotorSonar ialah alat diagnostik enjin profesional berasaskan AI untuk mengesan keausan dan kerosakan melalui analisis akustik.
-bn,Bengali,MotorSonar,AI ভিত্তিক ইঞ্জিন সাউন্ড ডায়াগনস্টিক,MotorSonar হলো একটি পেশাদার AI চালিত ইঞ্জিন ডায়াগনস্টিক টুল যা ইঞ্জিনের সমস্যা সনাক্ত করে।
-ta,Tamil,MotorSonar,AI எஞ்சின் ஒலியியல் கண்டறிதல்,MotorSonar என்பது AI மூலம் இயங்கும் இயந்திர கண்டறிதல் கருவியாகும்.
-te,Telugu,MotorSonar,AI ఇంజన్ శబ్ద విశ్లేషణ సాధనం,MotorSonar అనేది AI ఆధారిత ఇంజన్ డయాగ్నస్టిక్ సాధనం.
-mr,Marathi,MotorSonar,AI इंजिन ध्वनी निदान साधन,MotorSonar एक व्यावसायिक AI-संचालित इंजिन निदान साधन आहे.
-gu,Gujarati,MotorSonar,AI એન્જિન સાઉન્ડ ડાયગ્નોસ્ટિક,MotorSonar એ AI સંચાલિત વ્યાવસાયિક એન્જિન ડાયગ્નોસ્ટિક સાધન છે.
-kn,Kannada,MotorSonar,AI ಇಂಜಿನಿಯನ್ ಧ್ವನಿ ವಿಶ್ಲೇಷಣೆ,MotorSonar ವೃತ್ತಿಪರ AI ಚಾಲಿತ ಎಂಜಿನ್ ಡಯಾಗ್ನೋಸ್ಟಿಕ್ ಸಾಧನವಾಗಿದೆ.
-ml,Malayalam,MotorSonar,AI എഞ്ചിൻ ശബ്ദ ഡയഗ്നോസ്റ്റിക്,MotorSonar ഒരു പ്രൊഫഷണൽ AI-അധിഷ്ഠിത എഞ്ചിൻ ഡയഗ്നോസ്റ്റിക് ടൂളാണ്.
-pa,Punjabi,MotorSonar,AI ਇੰਜਣ ਆਵਾਜ਼ ਨਿદાન,MotorSonar ਇੱਕ ਪੇਸ਼ੇਵਰ AI-ਸੰਚਾਲਿਤ ਇੰਜਣ ਨਿદાન ਸਾਧਨ ਹੈ।
-ur,Urdu,MotorSonar,AI انجن ساؤنڈ ڈائیگنوسٹک،,MotorSonar ایک پیشہ ور AI سے چلنے والا انجن تشخیصی ٹूल ہے۔
-fa,Persian,MotorSonar,تشخیص صوتی موتور با هوش مصنوعی,MotorSonar یک ابزار حرفه‌ای تشخیص موتور مبتنی بر هوش مصنوعی است.
-sw,Swahili,MotorSonar,Uchunguzi wa Sauti ya Injini ya AI,MotorSonar ni zana ya kitaalamu ya uchunguzi wa injini inayotumia AI kugundua kasoro.
-am,Amharic,MotorSonar,AI የሞተር ድምፅ ምርመራ መሳሪያ,MotorSonar በAI የሚሰራ პროፌሽናል የሞተር ምርመራ መሳሪያ ነው።
-zu,Zu,MotorSonar,AI Ukuxilongwa Komsindo Wenjini,I-MotorSonar iyithuluzi lochwepheshe lokuhlola injini elinikwe amandla yi-AI.
-af,Afrikaans,MotorSonar,AI Enjin Akoestiese Diagnose,MotorSonar is 'n professionele KI-gedrewe enjindiagnostiese hulpmiddel.
-sq,Albanian,MotorSonar,Diagnostikimi Akustik i Motorrit AI,MotorSonar është një mjet profesional i diagnostikimit të motorit i mundësuar nga AI.
-hy,Armenian,MotorSonar,AI շարժիչի ակուստիկ ախտորոշում,MotorSonar-ը արհեստական ​​ինտելեկտով աշխատող շարժիչի ախտորոշման պրոֆեսիոնալ գործիք է։
-az,Azerbaijani,MotorSonar,AI Mühərrik Akustik Diaqnostikası,MotorSonar, süni intellektə əsaslanan peşəkar mühərrik diaqnostika alətidir.
-eu,Basque,MotorSonar,AI Motoraren Diagnostika Akustikoa,MotorSonar AI bidezko motorrak diagnostikatzeko tresna profesionala da.
-be,Belarusian,MotorSonar,AI акустычная дыягностыка рухавіка,MotorSonar — гэта прафесійны інструмент дыягностыкі рухавікоў на базе штучнага інтэлекту.
-bs,Bosnian,MotorSonar,AI akustična dijagnostika motora,MotorSonar je profesionalni alat za dijagnostiku motora sa veštačkom inteligencijom.
-ka,Georgian,MotorSonar,AI ძრავის აკუსტიკური დიაგნოსტიკა,MotorSonar არის პროფესიონალური AI ძრავის დიაგნოსტიკური ინსტრუმენტი.
-kk,Kazakh,MotorSonar,AI қозғалтқышты диагностикалау,MotorSonar — жасанды интеллектпен жұмыс істейтін кәсіби қозғалтқышты диагностикалау құралы.
-mk,Macedonian,MotorSonar,AI акустична дијагностика на мотор,MotorSonar е професионална алатка за дијагностика на мотори со вештачка интелигенција.
+en,English,"MotorSonar: Engine Sound Check","Check engine sounds with AI, inspect parts by photo, track car & bike service.","Listen to your engine in seconds and understand unusual noises before they turn into costly repairs. MotorSonar turns your phone into an everyday engine sound checker, photo inspector, and maintenance logbook for cars, motorcycles, and scooters.
+
+KEY FEATURES
+
+• Engine Sound Check with Live Spectrum
+Hold your phone near a safely parked, idling engine to capture a short audio clip. MotorSonar renders a real-time frequency spectrum and uses AI acoustic analysis to flag knocking, rattling, squealing, ticking, or rough idle patterns in plain language.
+
+• Clear Reports & Mechanic Prep
+Every check gives you a straightforward status (Sounds Healthy, Check Soon, or Stop & Inspect), plain-language next steps, and a concise summary of what to tell a mechanic. Replay your recorded audio anytime or share a clean multi-page PDF report.
+
+• Reference Sound Comparison
+Save a healthy baseline sound for each vehicle. Compare future checks side by side to spot changes in sound level, idle speed, and overall engine health over time.
+
+• Engine Bay Photo Check
+Inspect belts, hoses, pulleys, and visible leaks with your camera (including built-in flashlight) or pick a photo from your gallery. Save AI photo observations directly into your scan notes.
+
+• Repair Cost Estimator
+Preview realistic parts and labor ranges before visiting a shop. Adjust hourly labor rates and compare Budget, Standard, and OEM part tiers.
+
+• Multi-Vehicle Garage & Service Logbook
+Manage multiple cars, motorcycles, and scooters. Log oil changes, brake inspections, tire rotations, and filters, and get timely local reminders based on both date and mileage intervals.
+
+• Nearby Mechanics Finder
+Search for local repair shops sorted by distance, filter by open hours or ratings, call directly, or launch turn-by-turn directions in Maps.
+
+• Local-First Privacy & Backup
+No account required. Your vehicles, recordings, and service history stay on your device, with one-tap JSON backup export and restore.
+
+Note: MotorSonar is an informational inspection aid and does not replace a hands-on inspection by a certified mechanic. Always inspect vehicles safely parked with the brake set."
+es,Spanish,"MotorSonar: Sonido de Motor","Analiza ruidos del motor con IA, inspecciona con foto y lleva tu mantenimiento.","Escucha tu motor en segundos y entiende ruidos inusuales antes de que se conviertan en averías costosas. MotorSonar convierte tu teléfono en un analizador acústico de motor, inspector fotográfico y libreta de mantenimiento para autos, motos y scooters.
+
+FUNCIONES PRINCIPALES
+
+• Análisis Acústico del Motor con Espectro en Vivo
+Acerca el teléfono a tu vehículo estacionado de forma segura al ralentí. MotorSonar muestra un espectro de frecuencias en tiempo real y analiza con IA golpes, chirridos, golpeteos o ralentí irregular en lenguaje claro.
+
+• Informes Claros y Guía para el Mecánico
+Cada revisión muestra un estado sencillo (Suena bien, Revisar pronto o Detener y revisar), próximos pasos prácticos y qué explicar al taller. Reproduce el audio grabado o comparte un informe PDF completo.
+
+• Comparación con Sonido de Referencia
+Guarda un sonido base saludable para cada vehículo y compara futuras revisiones lado a lado para detectar cambios de ruido, ralentí y salud del motor.
+
+• Inspección Fotográfica del Motor
+Revisa correas, mangueras y posibles fugas con la cámara (con linterna integrada) o desde tu galería, y guarda las observaciones de la IA en tus notas.
+
+• Simulador de Costos de Reparación
+Consulta rangos estimados de repuestos y mano de obra antes de ir al taller. Ajusta la tarifa por hora y compara repuestos Económicos, Estándar u Originales (OEM).
+
+• Garaje Multivehículo y Registro de Servicio
+Gestiona autos, motos y scooters. Registra cambios de aceite, frenos y filtros con recordatorios locales por fecha y kilometraje.
+
+• Talleres Cercanos y Copia de Seguridad Local
+Encuentra mecánicos cercanos con filtros y acceso a Mapas. Tus datos permanecen en tu dispositivo con exportación y restauración JSON sin necesidad de cuenta.
+
+Nota: MotorSonar es una herramienta informativa y no sustituye la revisión de un mecánico certificado."
+fr,French,"MotorSonar : Bruit Moteur IA","Analysez le bruit moteur par IA, inspectez en photo et suivez votre entretien.","Écoutez votre moteur en quelques secondes et identifiez les bruits inhabituels avant qu'ils ne mènent à des réparations coûteuses. MotorSonar réunit analyse acoustique moteur, contrôle photo et carnet d'entretien pour voitures, motos et scooters.
+
+FONCTIONNALITÉS PRINCIPALES
+
+• Contrôle Sonore du Moteur avec Spectre en Direct
+Approchez votre téléphone d'un véhicule garé en sécurité au ralenti. MotorSonar affiche le spectre audio en temps réel et analyse par IA les claquements, grincements, sifflements ou ralenti instable en termes simples.
+
+• Rapports Clairs et Aide au Garage
+Obtenez un bilan lisible (Son sain, À vérifier bientôt ou Arrêter et inspecter), les actions conseillées et quoi expliquer au mécanicien. Réécoutez l'audio ou partagez un rapport PDF structuré.
+
+• Comparaison avec un Son de Référence
+Enregistrez une référence saine par véhicule et comparez deux contrôles côte à côte pour suivre l'évolution du bruit, du ralenti et de la santé moteur.
+
+• Contrôle Photo du Compartiment Moteur
+Photographiez courroies, durites ou fuites avec la lampe torche intégrée ou importez une image de votre galerie pour ajouter l'avis IA à vos notes.
+
+• Estimateur de Coût de Réparation
+Estimez pièces et main-d'œuvre avant le devis : ajustez le taux horaire et comparez pièces Économiques, Standard ou Constructeur (OEM).
+
+• Garage Multi-Véhicules et Carnet d'Entretien
+Suivez voitures, motos et scooters. Enregistrez vidanges, freins et filtres avec rappels locaux par date et kilométrage.
+
+• Garages à Proximité et Sauvegarde Locale
+Trouvez des mécaniciens près de chez vous et ouvrez l'itinéraire dans Maps. Aucun compte requis : vos données restent sur l'appareil avec sauvegarde et restauration JSON.
+
+Remarque : MotorSonar est un outil d'aide informatif qui ne remplace pas un diagnostic par un mécanicien qualifié."
+de,German,"MotorSonar: Motorgeräusch-Test","Motorgeräusche per KI prüfen, Teile per Foto checken und Wartung planen.","Prüfe deinen Motor in Sekunden und erkenne ungewöhnliche Geräusche frühzeitig. MotorSonar vereint Motorgeräusch-Analyse, Foto-Check und Wartungsbuch für Autos, Motorräder und Roller.
+
+HAUPTFUNKTIONEN
+
+• Motorgeräusch-Check mit Live-Spektrum
+Halte dein Smartphone sicher an den im Leerlauf laufenden Motor. MotorSonar zeigt das Echtzeit-Frequenzspektrum und nutzt KI-Audioanalyse, um Klopfen, Rasseln, Quietschen oder unruhigen Leerlauf verständlich einzuordnen.
+
+• Klare Berichte & Werkstatt-Vorbereitung
+Jeder Check liefert einen verständlichen Status (Klingt gesund, Bald prüfen oder Anhalten & prüfen), konkrete nächste Schritte und Hinweise für die Werkstatt. Höre Aufnahmen erneut an oder teile einen PDF-Bericht.
+
+• Referenzton-Vergleich
+Speichere einen gesunden Referenzklang pro Fahrzeug und vergleiche spätere Checks direkt auf Veränderungen bei Lautstärke, Leerlauf und Motorzustand.
+
+• Foto-Check im Motorraum
+Prüfe Riemen, Schläuche und sichtbare Lecks per Kamera (mit Taschenlampe) oder Galeriebild und übernimm KI-Hinweise direkt in deine Notizen.
+
+• Reparaturkosten-Rechner
+Schätze Teile- und Arbeitskosten vor dem Werkstattbesuch. Passe den Stundensatz an und vergleiche Budget-, Standard- und OEM-Teile.
+
+• Mehrfahrzeug-Garage & Servicebuch
+Verwalte Autos, Motorräder und Roller. Protokolliere Ölwechsel, Bremsen und Filter mit lokalen Erinnerungen nach Datum und Kilometerstand.
+
+• Werkstätten in der Nähe & Lokales Backup
+Finde nahe Werkstätten mit Route in Maps. Kein Konto nötig – alle Daten bleiben lokal auf dem Gerät mit JSON-Export und -Wiederherstellung.
+
+Hinweis: MotorSonar dient zur Orientierung und ersetzt keine Prüfung durch eine Fachwerkstatt."
+it,Italian,"MotorSonar: Suono Motore IA","Controlla i rumori motore con IA, ispeziona con foto e gestisci tagliandi.","Ascolta il tuo motore in pochi secondi e comprendi i rumori anomali prima che diventino guasti costosi. MotorSonar unisce controllo acustico del motore, ispezione fotografica e libretto di manutenzione per auto, moto e scooter.
+
+FUNZIONI PRINCIPALI
+
+• Controllo Acustico con Spettro in Tempo Reale
+Avvicina il telefono al motore al minimo in sicurezza. MotorSonar mostra lo spettro di frequenze live e analizza con l'IA battiti, cigolii, tintinnii o minimo irregolare in modo chiaro.
+
+• Report Chiari e Consigli per l'Officina
+Ogni controllo offre uno stato immediato (Suono sano, Controlla presto o Ferma e ispeziona), cosa fare dopo e cosa riferire al meccanico. Riascolta l'audio o condividi un report PDF completo.
+
+• Confronto con Suono di Riferimento
+Salva un suono di riferimento sano per ogni veicolo e confronta i controlli successivi per monitorare rumorosità, regime minimo e stato del motore.
+
+• Controllo Fotografico del Vano Motore
+Esamina cinghie, tubi e perdite con la fotocamera (torcia inclusa) o scegli una foto dalla galleria per salvare i riscontri IA nelle note.
+
+• Stima Costi di Riparazione
+Visualizza una stima realistica di ricambi e manodopera prima di andare in officina. Regola la tariffa oraria e confronta ricambi Economici, Standard e Originali (OEM).
+
+• Garage Multiveicolo e Registro Manutenzione
+Gestisci auto, moto e scooter. Registra cambi olio, freni e filtri con promemoria locali per data e chilometraggio.
+
+• Officine Vicine e Backup Locale
+Trova meccanici nelle vicinanze con indicazioni su Mappe. Nessun account richiesto: i dati restano sul dispositivo con backup e ripristino JSON.
+
+Nota: MotorSonar è uno strumento informativo e non sostituisce il controllo di un meccanico qualificato."
+pt,Portuguese,"MotorSonar: Som do Motor IA","Verifique ruídos do motor com IA, inspecione por foto e acompanhe revisões.","Ouça seu motor em segundos e identifique ruídos incomuns antes que virem reparos caros. O MotorSonar combina análise acústica de motor, inspeção por foto e diário de manutenção para carros, motos e scooters.
+
+PRINCIPAIS RECURSOS
+
+• Verificação Acústica com Espectro ao Vivo
+Aproxime o celular do motor em marcha lenta com o veículo estacionado em segurança. O MotorSonar exibe o espectro de frequência em tempo real e analisa por IA batidas, chiados, estalos ou marcha lenta irregular em linguagem simples.
+
+• Relatórios Claros e Guia para o Mecânico
+Receba um status direto (Som saudável, Revisar em breve ou Parar e verificar), próximos passos e o que relatar à oficina. Ouça o áudio novamente ou compartilhe um relatório em PDF.
+
+• Comparação com Som de Referência
+Salve uma referência saudável para cada veículo e compare checagens lado a lado para acompanhar mudanças de ruído, rotação e saúde do motor.
+
+• Inspeção do Motor por Foto
+Examine correias, mangueiras e vazamentos com a câmera (com lanterna integrada) ou escolha uma foto da galeria e salve as observações da IA nas notas.
+
+• Estimativa de Custo de Reparo
+Simule valores de peças e mão de obra antes de ir à oficina. Ajuste o valor da hora e compare peças Econômicas, Padrão e Originais (OEM).
+
+• Garagem Multiveículo e Diário de Manutenção
+Organize carros, motos e scooters. Registre trocas de óleo, freios e filtros com lembretes locais por data e quilometragem.
+
+• Oficinas Próximas e Backup Local
+Encontre mecânicos próximos com rotas no Maps. Sem conta obrigatória: seus dados ficam no aparelho com backup e restauração em JSON.
+
+Aviso: O MotorSonar é um apoio informativo e não substitui a avaliação presencial de um mecânico qualificado."
+ru,Russian,"MotorSonar: Звук двигателя ИИ","Проверка звука двигателя с ИИ, фотоосмотр узлов и журнал ТО для авто и мото.","Проверьте работу двигателя за секунды и выявите посторонние шумы до дорогого ремонта. MotorSonar объединяет акустическую проверку двигателя, фотоосмотр и журнал обслуживания для автомобилей, мотоциклов и скутеров.
+
+ОСНОВНЫЕ ВОЗМОЖНОСТИ
+
+• Акустическая проверка со спектром в реальном времени
+Поднесите телефон к безопасно припаркованному автомобилю на холостом ходу. MotorSonar строит живой частотный спектр и с помощью ИИ распознаёт стуки, свист ремня, дребезг и неровную работу на понятном языке.
+
+• Понятный отчёт и подсказки для СТО
+Каждая проверка показывает статус (Работает ровно, Проверить скоро или Остановите и проверьте), дальнейшие шаги и что сказать мастеру. Прослушайте запись снова или поделитесь PDF-отчётом.
+
+• Сравнение с эталонным звуком
+Сохраните эталонный звук исправного двигателя для каждого авто и сравнивайте последующие проверки по уровню шума, оборотам и состоянию.
+
+• Фотоосмотр подкапотного пространства
+Осматривайте ремни, шланги и подтёки камерой с фонариком или загрузите фото из галереи, чтобы добавить выводы ИИ в заметки.
+
+• Оценка стоимости ремонта
+Прикиньте стоимость запчастей и работы до визита в сервис: меняйте ставку нормо-часа и сравнивайте бюджетные, стандартные и оригинальные детали.
+
+• Гараж и журнал ТО
+Ведите несколько авто, мотоциклов и скутеров. Отмечайте замену масла, тормозов и фильтров с локальными напоминаниями по дате и пробегу.
+
+• Поиск СТО рядом и локальная копия
+Находите автосервисы поблизости и стройте маршрут на карте. Аккаунт не нужен — данные хранятся на устройстве с экспортом и восстановлением JSON.
+
+Примечание: MotorSonar носит информационный характер и не заменяет диагностику сертифицированного механика."
+zh,Chinese (Simplified),"MotorSonar：发动机异响听诊","AI听诊发动机声音，拍照查部件，记录汽车摩托保养并查找附近维修店。","几秒钟听诊发动机，在异响演变成高额维修前及早发现线索。MotorSonar 将手机变为日常发动机声音检测仪、拍照检查助手和保养记录本，适用于汽车、摩托车和踏板车。
+
+核心功能
+
+• 实时频谱发动机听诊
+将手机靠近安全停放并怠速运行的发动机。MotorSonar 实时绘制音频频谱，通过 AI 声学分析识别敲击、咔哒、皮带尖叫或怠速不稳，并以通俗语言给出解读。
+
+• 清晰报告与修车沟通建议
+每次检测均提供直观结论（声音健康、建议尽快检查、请停车检查）、下一步建议及向技师说明的要点。可随时回放录音或分享 PDF 报告。
+
+• 基准音对比追踪
+为每辆车保存健康基准音，与后续检测并排对比音量、怠速转速与健康度变化。
+
+• 发动机舱拍照检查
+使用带手电筒的相机或相册照片检查皮带、软管与渗漏痕迹，并将 AI 观察结果一键保存到备注。
+
+• 维修费用估算
+到店前预览配件与工时参考区间，可调整工时单价并对比经济型、标准件与原厂件。
+
+• 多车车库与保养日志
+管理多台汽车、摩托车和踏板车，记录换机油、刹车与滤芯，按日期与里程获得本地提醒。
+
+• 附近维修店与本地备份
+按距离查找周边汽修店并一键导航。无需注册账号，数据保存在本机，支持 JSON 一键导出与恢复。
+
+提示：MotorSonar 为辅助参考工具，不能替代专业技师的实车检测。"
+ja,Japanese,"MotorSonar：エンジン異音診断","AIでエンジン音を解析し、写真点検や整備記録、修理費目安をまとめて管理。","数秒でエンジン音をチェックし、大きな故障になる前に異音のサインを把握できます。MotorSonarは、自動車・バイク・スクーター向けの音響チェック、写真点検、整備記録アプリです。
+
+主な機能
+
+• ライブ波形によるエンジン音チェック
+安全に停車したアイドリング状態のエンジンにスマホを近づけて録音。リアルタイム周波数スペクトルを表示し、AIがノッキング、ベルト鳴き、カタカタ音、回転の乱れを分かりやすく解析します。
+
+• 分かりやすいレポートと整備士への伝え方
+診断結果（良好・早めに点検・停車して要確認）、次の対応、整備士への説明ポイントを簡潔に提示。録音音声の再生やPDFレポート共有にも対応。
+
+• 基準音との比較
+健康な状態の音を車両ごとに基準保存し、将来の診断と音量・アイドリング・状態変化を並べて比較できます。
+
+• エンジンルーム写真診断
+ライト付きカメラやギャラリー写真でベルト・ホース・漏れを確認し、AIの所見をそのままメモに保存できます。
+
+• 修理費の目安シミュレーター
+工場へ行く前に部品代・工賃の目安を確認。時間単価の調整やエコノミー・標準・純正部品の比較が可能です。
+
+• 複数車両ガレージと整備ログ
+複数の車やバイクを登録し、オイル交換や点検を記録。日付と走行距離の両方でローカル通知リマインダーを受け取れます。
+
+• 近くの整備工場検索とローカルバックアップ
+距離順で周辺工場を検索しマップで経路表示。アカウント登録不要でデータは端末内に保存され、JSON形式でバックアップ・復元できます。
+
+※MotorSonarは参考用の点検補助ツールであり、整備士による実車点検の代わりにはなりません。"
+ko,Korean,"MotorSonar: 엔진 소리 진단","AI 엔진 소리 점검, 사진 확인, 수리비 추정과 차량 정비 기록을 한 번에.","몇 초 만에 엔진 소리를 듣고 큰 고장으로 이어지기 전에 이상 신호를 확인하세요. MotorSonar는 자동차, 오토바이, 스쿠터를 위한 엔진 소리 진단, 사진 점검, 정비 기록 앱입니다.
+
+주요 기능
+
+• 실시간 스펙트럼 엔진 소리 진단
+안전하게 주차된 공회전 엔진 가까이에서 소리를 녹음하세요. 실시간 주파수 스펙트럼을 표시하고 AI 음향 분석으로 노킹, 덜컹거림, 벨트 끽끽거림, 공회전 불안을 알기 쉽게 안내합니다.
+
+• 쉬운 리포트와 정비소 설명 가이드
+상태 요약(정상, 곧 점검 필요, 정차 후 점검), 권장 조치, 정비사에게 전달할 핵심 내용을 제공합니다. 녹음 재생 및 PDF 리포트 공유도 지원합니다.
+
+• 기준 소리 비교
+차량별 정상 기준 소리를 저장하고 이후 진단과 소음 수준, 공회전 속도, 상태 변화를 나란히 비교하세요.
+
+• 엔진룸 사진 점검
+플래시가 내장된 카메라나 갤러리 사진으로 벨트, 호스, 누유 흔적을 확인하고 AI 점검 내용을 메모에 바로 저장할 수 있습니다.
+
+• 예상 수리비 계산기
+정비소 방문 전 부품비와 공임 범위를 미리 확인하세요. 시간당 공임을 조정하고 경제형, 표준, 순정(OEM) 부품을 비교할 수 있습니다.
+
+• 다중 차량 차고 및 정비 기록부
+여러 대의 자동차와 오토바이를 관리하고 엔진오일·브레이크·필터 교환을 기록해 날짜와 주행거리 알림을 받으세요.
+
+• 주변 정비소 찾기 및 로컬 백업
+가까운 정비소를 검색해 길찾기를 실행할 수 있습니다. 로그인 없이 데이터가 기기에 안전하게 저장되며 JSON 백업 및 복원을 지원합니다.
+
+참고: MotorSonar는 정보 제공용 점검 보조 도구이며 공인 정비사의 직접 점검을 대체하지 않습니다."
+ar,Arabic,"MotorSonar: فحص صوت المحرك","افحص صوت المحرك بالذكاء الاصطناعي وعاين القطع بالصور وتابع صيانة مركبتك.","استمع إلى محركك خلال ثوانٍ واكتشف الأصوات غير المعتادة قبل أن تتحول إلى أعطال مكلفة. يجمع MotorSonar بين فحص صوت المحرك بالذكاء الاصطناعي، والفحص بالصور، وسجل الصيانة للسيارات والدراجات النارية والسكوتر.
+
+الميزات الرئيسية
+
+• فحص صوت المحرك مع طيف ترددي مباشر
+قرّب هاتفك من المحرك أثناء التوقف الآمن في وضع الخمول. يعرض MotorSonar طيفاً مباشراً ويحلل بالذكاء الاصطناعي الطقطقة والصفير والاهتزازات أو عدم استقرار الخمول بلغة واضحة.
+
+• تقارير واضحة ودليل للميكانيكي
+يعرض كل فحص حالة مفهومة (الصوت سليم، افحص قريباً، أو توقف وافحص فوراً)، والخطوة التالية، وما تخبر به الميكانيكي، مع إمكانية إعادة تشغيل الصوت ومشاركة تقرير PDF.
+
+• المقارنة مع صوت مرجعي
+احفظ صوتاً مرجعياً سليماً لكل مركبة وقارن الفحوصات المستقبلية لمتابعة تغير مستوى الصوت وسرعة الخمول وحالة المحرك.
+
+• فحص المحرك بالصور
+افحص السيور والخراطيم والتسريبات بالكاميرا مع الكشاف المدمج أو من معرض الصور، واحفظ ملاحظات الذكاء الاصطناعي في سجلك.
+
+• تقدير تكلفة الإصلاح
+اطّلع على تقدير تقريبي للقطع وأجرة العمل قبل زيارة الورشة، مع إمكانية تعديل سعر الساعة والمقارنة بين القطع الاقتصادية والقياسية والأصلية.
+
+• إدارة عدة مركبات وسجل الصيانة
+أدر سياراتك ودراجاتك وسجّل تغيير الزيت والفرامل والفلاتر مع تذكيرات محلية حسب التاريخ والمسافة.
+
+• ورش قريبة ونسخ احتياطي محلي
+ابحث عن الورش القريبة وافتح الاتجاهات على الخريطة. لا حاجة لحساب: بياناتك تبقى على جهازك مع تصدير واستعادة JSON بسهولة.
+
+تنبيه: MotorSonar أداة فحص إرشادية ولا تغني عن الفحص المباشر لدى ميكانيكي معتمد."
+hi,Hindi,"MotorSonar: इंजन साउंड जाँच","AI से इंजन आवाज़ जाँचें, फ़ोटो से पार्ट्स देखें और सर्विस रिकॉर्ड रखें।","कुछ सेकंड में अपने इंजन की आवाज़ सुनें और बड़ी मरम्मत से पहले असामान्य शोर समझें। MotorSonar कार, बाइक और स्कूटर के लिए इंजन ध्वनि जाँच, फ़ोटो निरीक्षण और सर्विस लॉगबुक ऐप है।
+
+मुख्य विशेषताएँ
+
+• लाइव स्पेक्ट्रम के साथ इंजन ध्वनि जाँच
+सुरक्षित रूप से पार्क किए गए आइडल इंजन के पास फ़ोन रखें। MotorSonar लाइव फ़्रीक्वेंसी स्पेक्ट्रम दिखाता है और AI विश्लेषण से खटखट, सीटी, घरघराहट या अस्थिर आइडल को सरल भाषा में बताता है।
+
+• सरल रिपोर्ट और मैकेनिक गाइड
+हर जाँच में स्पष्ट स्थिति (स्वस्थ, जल्द जाँचें या रोकें व जाँचें), अगले कदम और मैकेनिक को बताने के मुख्य बिंदु मिलते हैं। ऑडियो दोबारा सुनें या PDF रिपोर्ट साझा करें।
+
+• संदर्भ ध्वनि से तुलना
+प्रत्येक वाहन के लिए स्वस्थ संदर्भ आवाज़ सहेजें और भविष्य की जाँचों की तुलना करके ध्वनि स्तर व स्वास्थ्य बदलाव देखें।
+
+• इंजन फ़ोटो जाँच
+फ़्लैशलाइट वाले कैमरे या गैलरी फ़ोटो से बेल्ट, पाइप और रिसाव की जाँच करें और AI निष्कर्ष सीधे नोट्स में जोड़ें।
+
+• मरम्मत लागत अनुमान
+वर्कशॉप जाने से पहले पुर्जों और मजदूरी का अनुमान देखें। प्रति घंटा दर बदलें और बजट, मानक व OEM पुर्जों की तुलना करें।
+
+• मल्टी-व्हीकल गैराज और सर्विस लॉग
+कई कारों, बाइकों और स्कूटरों को प्रबंधित करें। ऑयल चेंज, ब्रेक और फ़िल्टर दर्ज करें और तिथि व दूरी के स्थानीय रिमाइंडर पाएँ।
+
+• नज़दीकी मैकेनिक और लोकल बैकअप
+नज़दीकी रिपेयर शॉप खोजें और मैप्स में रास्ता खोलें। बिना अकाउंट के डेटा आपके फ़ोन में रहता है, और JSON बैकअप व रिस्टोर उपलब्ध है।
+
+नोट: MotorSonar एक सूचनात्मक सहायता उपकरण है और प्रमाणित मैकेनिक की प्रत्यक्ष जाँच का विकल्प नहीं है।"
+tr,Turkish,"MotorSonar: Motor Sesi Analizi","Motor sesini yapay zeka ile analiz edin, fotoğrafla kontrol edin, bakım tutun.","Motorunuzu saniyeler içinde dinleyin ve alışılmadık sesleri masraflı arızalara dönüşmeden anlayın. MotorSonar; otomobil, motosiklet ve scooterlar için akustik motor kontrolü, fotoğraf incelemesi ve bakım defterini bir araya getirir.
+
+ÖNE ÇIKAN ÖZELLİKLER
+
+• Canlı Spektrum ile Motor Sesi Kontrolü
+Güvenle park edilmiş rölantideki motora telefonunuzu yaklaştırın. MotorSonar canlı frekans spektrumunu gösterir; vuruntu, tıkırtı, kayış sesi veya dengesiz rölantiyi sade bir dille analiz eder.
+
+• Anlaşılır Raporlar ve Usta Özeti
+Her kontrolde net durum (Sağlıklı, Yakında Baktırın veya Durun & İnceleyin), sonraki adımlar ve ustaya ne söyleyeceğiniz yer alır. Kaydı tekrar dinleyin veya PDF rapor paylaşın.
+
+• Referans Ses Karşılaştırması
+Her aracınız için sağlıklı bir referans ses kaydedin ve sonraki kontrolleri yan yana karşılaştırarak ses seviyesi ve durum değişimini izleyin.
+
+• Motor Bölmesi Fotoğraf Kontrolü
+Dahili fenerli kamera veya galeriden seçtiğiniz fotoğrafla kayışları, hortumları ve sızıntıları inceleyip yapay zeka notlarını kaydedin.
+
+• Tahmini Onarım Maliyeti
+Servise gitmeden önce parça ve işçilik aralığını görün. Saatlik işçiliği ayarlayın; Ekonomik, Standart ve Orijinal (OEM) parçaları kıyaslayın.
+
+• Çoklu Araç Garajı ve Bakım Kayıtları
+Birden fazla aracı yönetin; yağ değişimi, fren ve filtre bakımlarını tarih ve kilometre hatırlatıcılarıyla takip edin.
+
+• Yakındaki Ustalar ve Yerel Yedekleme
+Yakınınızdaki tamircileri bulun ve Haritalar ile yol tarifi alın. Hesap gerekmeden verileriniz cihazınızda kalır, JSON ile yedekleyip geri yükleyebilirsiniz.
+
+Not: MotorSonar bilgilendirme amaçlıdır ve yetkili bir ustanın fiziki kontrolünün yerini almaz."
+nl,Dutch,"MotorSonar: Motorgeluid Check","Check motorgeluid met AI, bekijk onderdelen op foto en houd onderhoud bij.","Luister binnen enkele seconden naar je motor en herken afwijkende geluiden voordat ze tot dure reparaties leiden. MotorSonar combineert motorgeluid-analyse, fotocheck en onderhoudslogboek voor auto's, motoren en scooters.
+
+BELANGRIJKSTE FUNCTIES
+
+• Motorgeluid-check met live spectrum
+Houd je telefoon bij een veilig geparkeerde, stationair draaiende motor. MotorSonar toont het live frequentiespectrum en herkent met AI kloppen, ratelen, piepen of onregelmatig stationair lopen in heldere taal.
+
+• Duidelijke rapporten & monteurstips
+Elke check biedt een duidelijke status (Klinkt gezond, Snel nakijken of Stop & controleer), vervolgstappen en wat je aan de monteur kunt melden. Speel audio terug of deel een overzichtelijk PDF-rapport.
+
+• Vergelijken met referentiegeluid
+Sla per voertuig een gezond referentiegeluid op en vergelijk toekomstige checks op geluidsniveau, toerental en motorconditie.
+
+• Fotocheck onder de motorkap
+Controleer riemen, slangen en lekkages met de camera (met zaklamp) of een galerijfoto en sla AI-bevindingen direct op in je notities.
+
+• Reparatiekosten schatten
+Bekijk realistische onderdelen- en arbeidskosten vooraf. Pas het uurtarief aan en vergelijk Budget-, Standaard- en OEM-onderdelen.
+
+• Meerdere voertuigen & onderhoudslogboek
+Beheer auto's, motoren en scooters. Log oliewissels, remmen en filters met lokale herinneringen op datum én kilometerstand.
+
+• Garages in de buurt & lokale back-up
+Vind werkplaatsen dichtbij met directe route in Kaarten. Geen account nodig: je gegevens blijven lokaal met JSON-export en herstel.
+
+Let op: MotorSonar is een informatief hulpmiddel en vervangt geen inspectie door een gekwalificeerde monteur."
+pl,Polish,"MotorSonar: Dźwięk Silnika AI","Sprawdź dźwięk silnika z AI, oceń części na zdjęciu i planuj serwis pojazdu.","Posłuchaj silnika w kilka sekund i rozpoznaj nietypowe dźwięki, zanim doprowadzą do kosztownej naprawy. MotorSonar łączy analizę akustyczną silnika, kontrolę ze zdjęcia i dziennik serwisu dla samochodów, motocykli i skuterów.
+
+GŁÓWNE FUNKCJE
+
+• Badanie dźwięku silnika z widmem na żywo
+Zbliż telefon do bezpiecznie zaparkowanego silnika na biegu jałowym. MotorSonar wyświetla widmo częstotliwości na żywo i za pomocą AI wykrywa stukanie, grzechotanie, pisk paska czy nierówną pracę w prostych słowach.
+
+• Czytelne raporty i wskazówki do warsztatu
+Każde badanie podaje jasny status (Brzmi zdrowo, Sprawdź wkrótce lub Zatrzymaj i sprawdź), kolejne kroki i co przekazać mechanikowi. Odtwarzaj nagrania lub udostępniaj raport PDF.
+
+• Porównanie z wzorcem
+Zapisz zdrowy dźwięk wzorcowy dla każdego pojazdu i porównuj kolejne badania pod kątem poziomu hałasu, obrotów i kondycji silnika.
+
+• Kontrola silnika ze zdjęcia
+Oglądaj paski, przewody i wycieki aparatem z latarką lub wybierz zdjęcie z galerii i zapisz wnioski AI w notatkach.
+
+• Kalkulator kosztów naprawy
+Sprawdź szacowany koszt części i robocizny przed wizytą w warsztacie. Dopasuj stawkę godzinową i porównaj części budżetowe, standardowe i OEM.
+
+• Garaż wielu pojazdów i dziennik serwisu
+Zarządzaj autami, motocyklami i skuterami. Zapisuj wymiany oleju, hamulce i filtry z lokalnymi przypomnieniami wg daty i przebiegu.
+
+• Mechanicy w pobliżu i lokalna kopia
+Wyszukuj warsztaty w okolicy i otwieraj trasę w Mapach. Bez konta — dane zostają na urządzeniu z eksportem i przywracaniem JSON.
+
+Uwaga: MotorSonar ma charakter informacyjny i nie zastępuje diagnostyki u wykwalifikowanego mechanika."
+sv,Swedish,"MotorSonar: Motorljudskoll","Kontrollera motorljud med AI, granska delar med foto och håll koll på service.","Lyssna på motorn på några sekunder och förstå ovanliga ljud innan de leder till dyra reparationer. MotorSonar samlar akustisk motorkoll, fotokontroll och servicelogg för bilar, motorcyklar och skotrar.
+
+HUVUDFUNKTIONER
+
+• Motorljudskoll med livespektrum
+Håll telefonen nära en säkert parkerad motor på tomgång. MotorSonar visar ett realtidsspektrum och använder AI för att tolka knackningar, skrammel, gnissel och ojämn tomgång på enkel svenska.
+
+• Tydliga rapporter & råd inför verkstaden
+Varje kontroll visar tydlig status (Låter frisk, Kolla snart eller Stanna & inspektera), nästa steg och vad du bör säga till mekanikern. Spela upp ljudet igen eller dela en PDF-rapport.
+
+• Jämför med referensljud
+Spara ett friskt referensljud per fordon och jämför framtida kontroller sida vid sida för ljudnivå, tomgångsvarv och skick.
+
+• Fotokontroll i motorrummet
+Granska remmar, slangar och läckage med kameran (med ficklampa) eller välj en bild från galleriet och spara AI-fynden i dina anteckningar.
+
+• Kostnadsuppskattning
+Se uppskattade kostnader för delar och arbete före verkstadsbesöket. Justera timpris och jämför Budget-, Standard- och OEM-delar.
+
+• Flera fordon & servicelogg
+Hantera bilar, motorcyklar och skotrar. Logga oljebyten, bromsar och filter med lokala påminnelser på datum och körsträcka.
+
+• Verkstäder i närheten & lokal backup
+Hitta bilverkstäder nära dig med vägbeskrivning i Kartor. Inget konto krävs – din data sparas lokalt med JSON-export och återställning.
+
+Obs: MotorSonar är ett informativt hjälpmedel och ersätter inte en kontroll hos en certifierad mekaniker."
+vi,Vietnamese,"MotorSonar: Nghe Tiếng Động Cơ","Kiểm tra tiếng động cơ bằng AI, soi ảnh khoang máy và quản lý lịch bảo dưỡng.","Lắng nghe động cơ chỉ trong vài giây và phát hiện sớm âm thanh bất thường trước khi hỏng hóc nặng. MotorSonar kết hợp kiểm tra tiếng máy bằng AI, kiểm tra bằng ảnh và nhật ký bảo dưỡng cho ô tô, xe máy và xe tay ga.
+
+TÍNH NĂNG CHÍNH
+
+• Nghe động cơ với phổ âm trực tiếp
+Đưa điện thoại lại gần động cơ đang nổ không tải ở vị trí đỗ an toàn. MotorSonar hiển thị phổ tần số trực tiếp và dùng AI nhận diện tiếng gõ, tiếng rít dây đai, lạch cạch hoặc ga-răng-ti không đều bằng ngôn ngữ dễ hiểu.
+
+• Báo cáo rõ ràng & gợi ý trao đổi với thợ
+Mỗi lần kiểm tra hiển thị trạng thái trực quan (Máy chạy êm, Nên kiểm tra sớm, Dừng & kiểm tra ngay), việc cần làm và nội dung nên mô tả cho thợ máy. Nghe lại bản ghi hoặc chia sẻ báo cáo PDF.
+
+• So sánh với âm thanh chuẩn
+Lưu âm thanh chuẩn khi máy khỏe cho từng xe và so sánh hai lần đo để theo dõi mức ồn, vòng tua và tình trạng theo thời gian.
+
+• Chụp kiểm tra bộ phận động cơ
+Kiểm tra dây đai, ống dẫn và vết rò rỉ bằng camera có đèn pin hoặc ảnh từ thư viện, rồi lưu nhận xét AI vào ghi chú.
+
+• Ước tính chi phí sửa chữa
+Xem trước khoảng chi phí phụ tùng và tiền công trước khi tới gara. Tùy chỉnh đơn giá công và so sánh phụ tùng tiết kiệm, tiêu chuẩn hoặc chính hãng.
+
+• Quản lý nhiều xe & nhật ký bảo dưỡng
+Theo dõi ô tô, xe máy và xe tay ga. Ghi lại thay dầu, phanh, lọc gió và nhận nhắc bảo dưỡng cục bộ theo cả ngày và số km.
+
+• Tìm gara gần đây & sao lưu cục bộ
+Tìm xưởng sửa chữa lân cận và mở chỉ đường trên Bản đồ. Không cần tài khoản: dữ liệu lưu ngay trên máy với tính năng xuất và khôi phục JSON.
+
+Lưu ý: MotorSonar chỉ mang tính tham khảo hỗ trợ kiểm tra, không thay thế việc kiểm tra trực tiếp của kỹ thuật viên chuyên nghiệp."
+th,Thai,"MotorSonar: ตรวจเสียงเครื่อง","วิเคราะห์เสียงเครื่องยนต์ด้วย AI ตรวจภาพชิ้นส่วน และบันทึกการบำรุงรักษารถ","ฟังเสียงเครื่องยนต์ในไม่กี่วินาทีและเข้าใจเสียงผิดปกติก่อนลุกลามเป็นค่าซ่อมก้อนโต MotorSonar รวมการตรวจเสียงเครื่องยนต์ด้วย AI การตรวจด้วยภาพ และสมุดบันทึกการบำรุงรักษาสำหรับรถยนต์ มอเตอร์ไซค์ และสกู๊ตเตอร์
+
+ฟีเจอร์หลัก
+
+• ตรวจเสียงเครื่องยนต์พร้อมสเปกตรัมสด
+ถือโทรศัพท์ใกล้เครื่องยนต์ที่จอดอย่างปลอดภัยในรอบเดินเบา MotorSonar แสดงสเปกตรัมความถี่แบบเรียลไทม์และใช้ AI วิเคราะห์เสียงเคาะ เสียงสายพานเอี๊ยด หรือรอบเดินเบาไม่นิ่งด้วยภาษาที่เข้าใจง่าย
+
+• รายงานชัดเจนและแนวทางคุยกับช่าง
+ทุกการตรวจแสดงสถานะเข้าใจง่าย (เสียงปกติ ควรตรวจเร็วๆ นี้ หรือหยุดรถและตรวจทันที) สิ่งที่ควรทำต่อ และสิ่งที่ควรบอกช่าง พร้อมฟังเสียงซ้ำหรือแชร์รายงาน PDF
+
+• เปรียบเทียบกับเสียงอ้างอิง
+บันทึกเสียงปกติของรถแต่ละคันเป็นค่าอ้างอิง แล้วเปรียบเทียบผลตรวจครั้งถัดไปเพื่อดูการเปลี่ยนแปลงของระดับเสียง รอบเดินเบา และสภาพเครื่อง
+
+• ตรวจชิ้นส่วนเครื่องยนต์ด้วยภาพ
+ใช้กล้องพร้อมไฟฉายหรือเลือกรูปจากแกลเลอรีเพื่อตรวจสายพาน ท่อยาง และรอยรั่ว แล้วบันทึกผลวิเคราะห์จาก AI ลงโน้ตได้ทันที
+
+• ประมาณการค่าซ่อมเบื้องต้น
+ดูช่วงค่าอะไหล่และค่าแรงก่อนเข้าอู่ ปรับอัตราค่าแรงต่อชั่วโมงและเทียบอะไหล่ประหยัด มาตรฐาน และแท้ (OEM)
+
+• จัดการรถหลายคันและสมุดซ่อมบำรุง
+บันทึกรถยนต์ มอเตอร์ไซค์ และสกู๊ตเตอร์ จดบันทึกเปลี่ยนน้ำมันเครื่อง เบรก และกรองอากาศ พร้อมแจ้งเตือนในเครื่องตามทั้งวันที่และระยะทาง
+
+• ค้นหาอู่ใกล้คุณและสำรองข้อมูลในเครื่อง
+ค้นหาอู่ซ่อมรถใกล้เคียงและเปิดนำทางบนแผนที่ ไม่ต้องสมัครบัญชี ข้อมูลเก็บไว้ในเครื่องของคุณพร้อมส่งออกและกู้คืนไฟล์ JSON
+
+หมายเหตุ: MotorSonar เป็นเครื่องมือช่วยตรวจสอบเบื้องต้น ไม่สามารถทดแทนการตรวจเช็กโดยช่างผู้ชำนาญการได้"
+id,Indonesian,"MotorSonar: Cek Suara Mesin","Analisis suara mesin dengan AI, cek foto komponen, dan catat servis kendaraan.","Dengarkan mesin Anda dalam hitungan detik dan kenali bunyi tidak wajar sebelum berubah menjadi perbaikan mahal. MotorSonar menggabungkan pemeriksaan suara mesin AI, cek foto, dan catatan servis untuk mobil, motor, dan skuter.
+
+FITUR UTAMA
+
+• Cek Suara Mesin dengan Spektrum Langsung
+Dekatkan ponsel ke mesin saat parkir aman dalam kondisi idle. MotorSonar menampilkan spektrum frekuensi secara langsung dan memakai AI untuk mengenali bunyi ketukan, decit sabuk, berderak, atau idle tidak stabil dalam bahasa sederhana.
+
+• Laporan Jelas & Panduan untuk Mekanik
+Setiap pemeriksaan menampilkan status jelas (Terdengar Sehat, Periksa Segera, atau Berhenti & Periksa), langkah lanjutan, dan hal yang perlu disampaikan ke bengkel. Putar ulang audio atau bagikan laporan PDF.
+
+• Bandingkan dengan Suara Referensi
+Simpan suara sehat sebagai referensi tiap kendaraan dan bandingkan pemeriksaan berikutnya untuk melihat perubahan kebisingan, putaran idle, dan kondisi mesin.
+
+• Cek Foto Ruang Mesin
+Periksa sabuk, selang, dan kebocoran memakai kamera (dengan senter) atau foto galeri, lalu simpan temuan AI ke catatan Anda.
+
+• Estimasi Biaya Perbaikan
+Lihat perkiraan biaya suku cadang dan jasa sebelum ke bengkel. Sesuaikan tarif per jam dan bandingkan suku cadang Ekonomis, Standar, atau OEM.
+
+• Garasi Banyak Kendaraan & Buku Servis
+Kelola mobil, motor, dan skuter. Catat ganti oli, rem, dan filter dengan pengingat lokal berdasarkan tanggal serta jarak tempuh.
+
+• Bengkel Terdekat & Cadangan Lokal
+Cari bengkel sekitar dan buka rute di Peta. Tanpa akun: data tersimpan di perangkat Anda dengan ekspor dan pemulihan JSON.
+
+Catatan: MotorSonar adalah alat bantu informasi dan tidak menggantikan pemeriksaan langsung oleh mekanik bersertifikat."
+uk,Ukrainian,"MotorSonar: Звук двигуна ШІ","Перевірка звуку двигуна із ШІ, фотоогляд деталей і журнал ТО для авто й мото.","Послухайте двигун за кілька секунд і розпізнайте незвичні шуми до дорогого ремонту. MotorSonar поєднує акустичну перевірку двигуна, фотоогляд і журнал обслуговування для автомобілів, мотоциклів і скутерів.
+
+ОСНОВНІ МОЖЛИВОСТІ
+
+• Перевірка звуку двигуна з живим спектром
+Піднесіть телефон до безпечно припаркованого двигуна на холостому ходу. MotorSonar показує спектр у реальному часі та за допомогою ШІ визначає стукіт, свист ременя, деренчання чи нерівний хід простою мовою.
+
+• Зрозумілі звіти й підказки для СТО
+Кожна перевірка дає чіткий статус (Звучить справно, Перевірте скоро або Зупиніться й огляньте), наступні кроки та що повідомити механіку. Прослуховуйте запис або діліться PDF-звітом.
+
+• Порівняння з еталонним звуком
+Збережіть еталонний звук справного двигуна для кожного авто та порівнюйте майбутні перевірки за рівнем шуму, обертами й станом.
+
+• Фотоогляд під капотом
+Оглядайте ремені, шланги та підтікання камерою з ліхтариком або виберіть фото з галереї, щоб додати висновки ШІ до нотаток.
+
+• Оцінка вартості ремонту
+Оцініть діапазон цін на запчастини й роботу перед візитом на СТО: змінюйте ставку нормо-години та порівнюйте бюджетні, стандартні й оригінальні деталі.
+
+• Гараж і журнал обслуговування
+Керуйте кількома авто, мотоциклами й скутерами. Записуйте заміну масла, гальм і фільтрів із локальними нагадуваннями за датою та пробігом.
+
+• СТО поруч і локальна резервна копія
+Знаходьте автосервіси поблизу й відкривайте маршрут у Картах. Без облікового запису — дані зберігаються на пристрої з експортом і відновленням JSON.
+
+Примітка: MotorSonar є інформаційним помічником і не замінює огляд сертифікованого механіка."

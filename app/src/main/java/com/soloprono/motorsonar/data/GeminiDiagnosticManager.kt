@@ -1,15 +1,20 @@
 package com.soloprono.motorsonar.data
 
 import android.content.Context
+import android.util.Base64
 import android.util.Log
-import com.soloprono.motorsonar.BuildConfig
 import com.google.firebase.Firebase
 import com.google.firebase.vertexai.vertexAI
+import com.soloprono.motorsonar.BuildConfig
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.TimeoutCancellationException
+import kotlinx.coroutines.currentCoroutineContext
+import kotlinx.coroutines.ensureActive
 import kotlinx.coroutines.withContext
-import org.json.JSONObject
+import kotlinx.coroutines.withTimeout
 import org.json.JSONArray
-import android.util.Base64
+import org.json.JSONObject
 import java.io.File
 import java.io.OutputStreamWriter
 import java.net.HttpURLConnection
@@ -20,64 +25,238 @@ sealed class GeminiResult<out T> {
     data class Error(val userFriendlyMessage: String, val technicalDetail: String? = null) : GeminiResult<Nothing>()
 }
 
+data class CameraInspectionResult(
+    val componentName: String,
+    val conditionStatus: String, // "GOOD", "ATTENTION", "CRITICAL"
+    val visualFindings: String,
+    val recommendedAction: String
+) {
+    fun toFormattedNote(): String =
+        "Visual Inspection — $componentName ($conditionStatus): $visualFindings Action: $recommendedAction"
+}
+
 object GeminiDiagnosticManager {
     private const val TAG = "GeminiDiagnosticManager"
 
-    suspend fun analyzeEngineScan(
-        context: Context,
-        scan: EngineScan
-    ): GeminiResult<String> = withContext(Dispatchers.IO) {
-        // Priority 1: Direct REST API if Gemini API Key is configured via BuildConfig
-        val apiKey = BuildConfig.GEMINI_API_KEY
-        if (apiKey.isNotBlank() && apiKey != "DEFAULT_API_KEY") {
-            val restResult = callGeminiRestApi(scan, apiKey)
-            if (restResult is GeminiResult.Success) {
-                return@withContext restResult
-            }
-            Log.w(TAG, "REST API call failed, trying Firebase Vertex AI fallback: ${(restResult as? GeminiResult.Error)?.technicalDetail}")
-        }
+    // Supported Gemini models with automatic failover (never deprecated 1.5/2.0/2.5 models)
+    internal const val PRIMARY_MODEL = "gemini-4-hydrogen"
+    internal const val FALLBACK_MODEL = "gemini-3.5-flash-lite"
 
-        // Priority 2: Firebase Vertex AI fallback using gemini-1.5-flash
-        if (FirebaseManager.isFirebaseInitialized(context)) {
-            try {
-                val model = Firebase.vertexAI.generativeModel("gemini-1.5-flash")
-                val prompt = buildPrompt(scan)
-                val response = model.generateContent(prompt)
-                val text = response.text
-                if (!text.isNullOrBlank()) {
-                    return@withContext GeminiResult.Success(text)
-                }
-            } catch (e: Exception) {
-                Log.e(TAG, "Firebase Vertex AI failed: ${e.message}", e)
-            }
-        }
+    private const val PRIMARY_TIMEOUT_MS = 25_000L
+    private const val FALLBACK_TIMEOUT_MS = 35_000L
 
-        // Centralized User-Friendly Error handling when all diagnostic APIs fail or are unconfigured
-        val userFriendlyMessage = "AI Diagnostic analysis service is currently offline. Please check your network connection or configure your API key in Settings."
-        val techDetail = "Both REST API and Firebase Vertex AI calls were unsuccessful or unconfigured."
-        GeminiResult.Error(userFriendlyMessage, techDetail)
+    private fun hasConfiguredApiKey(): Boolean {
+        val key = BuildConfig.GEMINI_API_KEY
+        return key.isNotBlank() &&
+            key != "DEFAULT_API_KEY" &&
+            key != "your_api_key_here"
     }
 
-    private fun callGeminiRestApi(scan: EngineScan, apiKey: String): GeminiResult<String> {
+    private fun thinkingLevelFor(modelName: String): String =
+        if (modelName == FALLBACK_MODEL) "MINIMAL" else "LOW"
+
+    /**
+     * Executes a Gemini REST API call with primary -> fallback failover on transient errors or timeouts,
+     * falling back to Firebase Vertex AI if configured and REST is unavailable.
+     */
+    internal suspend fun generateTextWithFailover(
+        context: Context,
+        prompt: String,
+        inlineDataMimeType: String? = null,
+        inlineDataBytes: ByteArray? = null,
+        expectJson: Boolean = false
+    ): GeminiResult<String> = withContext(Dispatchers.IO) {
+        if (hasConfiguredApiKey()) {
+            val apiKey = BuildConfig.GEMINI_API_KEY
+            var primaryError: GeminiResult.Error? = null
+
+            // Attempt 1: Primary model (gemini-4-hydrogen, LOW thinking)
+            try {
+                val res = withTimeout(PRIMARY_TIMEOUT_MS) {
+                    callGeminiRest(
+                        modelName = PRIMARY_MODEL,
+                        apiKey = apiKey,
+                        prompt = prompt,
+                        inlineDataMimeType = inlineDataMimeType,
+                        inlineDataBytes = inlineDataBytes,
+                        expectJson = expectJson
+                    )
+                }
+                if (res is GeminiResult.Success) return@withContext res
+                if (res is GeminiResult.Error) {
+                    primaryError = res
+                    if (!isTransientRestError(res.technicalDetail)) {
+                        return@withContext res
+                    }
+                    Log.w(TAG, "Primary REST model failed transiently, failing over: ${res.technicalDetail}")
+                }
+            } catch (e: TimeoutCancellationException) {
+                currentCoroutineContext().ensureActive()
+                Log.w(TAG, "Primary model timed out after ${PRIMARY_TIMEOUT_MS}ms; failing over to $FALLBACK_MODEL")
+                primaryError = GeminiResult.Error(
+                    "AI analysis timed out on primary model.",
+                    "Timeout after ${PRIMARY_TIMEOUT_MS}ms"
+                )
+            } catch (e: CancellationException) {
+                throw e
+            }
+
+            // Attempt 2: Fallback model (gemini-3.5-flash-lite, MINIMAL thinking)
+            try {
+                val fallbackRes = withTimeout(FALLBACK_TIMEOUT_MS) {
+                    callGeminiRest(
+                        modelName = FALLBACK_MODEL,
+                        apiKey = apiKey,
+                        prompt = prompt,
+                        inlineDataMimeType = inlineDataMimeType,
+                        inlineDataBytes = inlineDataBytes,
+                        expectJson = expectJson
+                    )
+                }
+                if (fallbackRes is GeminiResult.Success) return@withContext fallbackRes
+                if (fallbackRes is GeminiResult.Error) {
+                    primaryError = fallbackRes
+                }
+            } catch (e: TimeoutCancellationException) {
+                currentCoroutineContext().ensureActive()
+                Log.e(TAG, "Fallback model timed out after ${FALLBACK_TIMEOUT_MS}ms")
+                return@withContext GeminiResult.Error(
+                    "AI diagnostic request timed out. Please check your connection and try again.",
+                    "Primary & fallback timeouts exceeded"
+                )
+            } catch (e: CancellationException) {
+                throw e
+            }
+
+            // If Firebase Vertex AI is initialized, try it as secondary backend before failing
+            val vertexRes = tryVertexFallback(context, prompt, inlineDataMimeType, inlineDataBytes, expectJson)
+            if (vertexRes is GeminiResult.Success) return@withContext vertexRes
+
+            return@withContext primaryError ?: GeminiResult.Error(
+                "AI diagnostic service could not complete the request. Please try again.",
+                "REST and Vertex attempts failed"
+            )
+        }
+
+        // No GEMINI_API_KEY configured: try Firebase Vertex AI if available
+        val vertexRes = tryVertexFallback(context, prompt, inlineDataMimeType, inlineDataBytes, expectJson)
+        if (vertexRes is GeminiResult.Success) return@withContext vertexRes
+
+        GeminiResult.Error(
+            userFriendlyMessage = "Gemini AI is not configured. Add your GEMINI_API_KEY in the AI Studio Secrets panel and rebuild to enable real AI engine and camera diagnostics.",
+            technicalDetail = (vertexRes as? GeminiResult.Error)?.technicalDetail ?: "Missing GEMINI_API_KEY"
+        )
+    }
+
+    private suspend fun tryVertexFallback(
+        context: Context,
+        prompt: String,
+        inlineDataMimeType: String?,
+        inlineDataBytes: ByteArray?,
+        expectJson: Boolean
+    ): GeminiResult<String> {
+        if (!FirebaseManager.isFirebaseInitialized(context)) {
+            return GeminiResult.Error("Firebase is not initialized.", "FirebaseApp unavailable")
+        }
+        for (modelName in listOf(PRIMARY_MODEL, FALLBACK_MODEL)) {
+            try {
+                val timeoutMs = if (modelName == PRIMARY_MODEL) PRIMARY_TIMEOUT_MS else FALLBACK_TIMEOUT_MS
+                val text = withTimeout(timeoutMs) {
+                    val model = Firebase.vertexAI.generativeModel(
+                        modelName = modelName,
+                        generationConfig = if (expectJson) {
+                            com.google.firebase.vertexai.type.generationConfig {
+                                responseMimeType = "application/json"
+                                maxOutputTokens = 4096
+                            }
+                        } else null
+                    )
+                    val response = if (inlineDataMimeType != null && inlineDataBytes != null) {
+                        model.generateContent(
+                            com.google.firebase.vertexai.type.content {
+                                inlineData(inlineDataBytes, inlineDataMimeType)
+                                text(prompt)
+                            }
+                        )
+                    } else {
+                        model.generateContent(prompt)
+                    }
+                    response.text
+                }
+                if (!text.isNullOrBlank()) {
+                    return GeminiResult.Success(text.trim())
+                }
+            } catch (e: TimeoutCancellationException) {
+                currentCoroutineContext().ensureActive()
+                Log.w(TAG, "Firebase Vertex AI ($modelName) timed out")
+            } catch (e: CancellationException) {
+                throw e
+            } catch (e: Exception) {
+                Log.e(TAG, "Firebase Vertex AI ($modelName) failed: ${e.message}", e)
+            }
+        }
+        return GeminiResult.Error(
+            "Unable to reach Firebase AI backend.",
+            "Vertex AI calls failed for both primary and fallback models"
+        )
+    }
+
+    private fun isTransientRestError(detail: String?): Boolean {
+        val msg = detail.orEmpty().lowercase()
+        if ("400" in msg || "401" in msg || "403" in msg) return false
+        return "429" in msg || "503" in msg || "504" in msg ||
+            "timeout" in msg || "unavailable" in msg || "overloaded" in msg || "quota" in msg
+    }
+
+    private fun callGeminiRest(
+        modelName: String,
+        apiKey: String,
+        prompt: String,
+        inlineDataMimeType: String?,
+        inlineDataBytes: ByteArray?,
+        expectJson: Boolean
+    ): GeminiResult<String> {
+        var connection: HttpURLConnection? = null
         return try {
-            val url = URL("https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=$apiKey")
-            val connection = (url.openConnection() as HttpURLConnection).apply {
+            val url = URL("https://generativelanguage.googleapis.com/v1beta/models/$modelName:generateContent?key=$apiKey")
+            connection = (url.openConnection() as HttpURLConnection).apply {
                 requestMethod = "POST"
                 setRequestProperty("Content-Type", "application/json")
-                connectTimeout = 15000
-                readTimeout = 20000
+                connectTimeout = 15_000
+                readTimeout = 25_000
                 doOutput = true
             }
 
-            val prompt = buildPrompt(scan)
+            val partsArray = JSONArray().apply {
+                put(JSONObject().apply { put("text", prompt) })
+                if (inlineDataMimeType != null && inlineDataBytes != null) {
+                    val base64Data = Base64.encodeToString(inlineDataBytes, Base64.NO_WRAP)
+                    put(JSONObject().apply {
+                        put("inlineData", JSONObject().apply {
+                            put("mimeType", inlineDataMimeType)
+                            put("data", base64Data)
+                        })
+                    })
+                }
+            }
+
+            val generationConfigObj = JSONObject().apply {
+                if (expectJson) {
+                    put("responseMimeType", "application/json")
+                    put("maxOutputTokens", 4096)
+                }
+                put("thinkingConfig", JSONObject().apply {
+                    put("thinkingLevel", thinkingLevelFor(modelName))
+                })
+            }
+
             val jsonPayload = JSONObject().apply {
-                put("contents", listOf(
-                    JSONObject().apply {
-                        put("parts", listOf(
-                            JSONObject().apply { put("text", prompt) }
-                        ))
-                    }
-                ))
+                put("contents", JSONArray().apply {
+                    put(JSONObject().apply {
+                        put("parts", partsArray)
+                    })
+                })
+                put("generationConfig", generationConfigObj)
             }
 
             OutputStreamWriter(connection.outputStream).use { writer ->
@@ -93,228 +272,281 @@ object GeminiDiagnosticManager {
                 val firstCandidate = candidates?.optJSONObject(0)
                 val content = firstCandidate?.optJSONObject("content")
                 val parts = content?.optJSONArray("parts")
-                val text = parts?.optJSONObject(0)?.optString("text")
-
-                if (!text.isNullOrBlank()) {
+                val textBuilder = StringBuilder()
+                if (parts != null) {
+                    for (i in 0 until parts.length()) {
+                        val partObj = parts.optJSONObject(i)
+                        if (partObj != null && !partObj.optBoolean("thought", false)) {
+                            textBuilder.append(partObj.optString("text", ""))
+                        }
+                    }
+                }
+                val text = textBuilder.toString().trim()
+                if (text.isNotBlank()) {
                     GeminiResult.Success(text)
                 } else {
-                    GeminiResult.Error("Gemini returned an empty response. Please try scanning again.")
+                    GeminiResult.Error("Gemini returned an empty response. Please try again.")
                 }
             } else {
                 val errorString = connection.errorStream?.bufferedReader()?.use { it.readText() } ?: "HTTP $responseCode"
-                Log.e(TAG, "Gemini REST API Error ($responseCode): $errorString")
+                Log.e(TAG, "Gemini REST API Error ($modelName, HTTP $responseCode): $errorString")
+                val friendly = when (responseCode) {
+                    401, 403 -> "Gemini API key was rejected (HTTP $responseCode). Verify your GEMINI_API_KEY in AI Studio Secrets."
+                    429 -> "Gemini API rate limit reached. Please wait a moment and try again."
+                    else -> "AI Diagnostic service returned HTTP $responseCode."
+                }
                 GeminiResult.Error(
-                    userFriendlyMessage = "AI Diagnostic service received error from server (Status $responseCode).",
-                    technicalDetail = errorString
+                    userFriendlyMessage = friendly,
+                    technicalDetail = "HTTP $responseCode: $errorString"
                 )
             }
         } catch (e: Exception) {
-            Log.e(TAG, "Gemini REST API exception: ${e.message}", e)
+            Log.e(TAG, "Gemini REST API exception ($modelName): ${e.message}", e)
             GeminiResult.Error(
-                userFriendlyMessage = "Unable to reach Gemini AI backend. Please verify your internet connection.",
+                userFriendlyMessage = "Unable to reach Gemini AI. Check your internet connection and try again.",
                 technicalDetail = e.localizedMessage
             )
+        } finally {
+            connection?.disconnect()
         }
     }
 
-    private fun buildPrompt(scan: EngineScan): String {
-        return """
-            You are an expert automotive diagnostic mechanic and acoustic engineer.
+    private fun extractRawJson(raw: String): String {
+        val trimmed = raw.trim()
+        return if (trimmed.startsWith("```")) {
+            trimmed
+                .removePrefix("```json")
+                .removePrefix("```")
+                .removeSuffix("```")
+                .trim()
+        } else {
+            trimmed
+        }
+    }
+
+    /**
+     * Generates a deep mechanic explanation for an existing EngineScan.
+     */
+    suspend fun analyzeEngineScan(
+        context: Context,
+        scan: EngineScan
+    ): GeminiResult<String> {
+        val prompt = """
+            You are an expert master automotive diagnostic mechanic and acoustic engineer.
             Analyze the following vehicle engine sound report:
             - Vehicle: ${scan.vehicleName} (${scan.vehicleType})
+            - Operating Condition Tag: ${scan.customTag.ifBlank { "Not specified" }}
+            - Driver Notes: ${scan.userNotes.ifBlank { "None" }}
             - Health Score: ${scan.healthScore}/100
             - Issue Detected: ${scan.issueName}
             - Issue Description: ${scan.issueDescription}
             - Urgency: ${scan.urgency}
             - Estimated Repair Cost: ${scan.repairCostEstimate}
             - Mechanic Phrasing: ${scan.mechanicPhrase}
-            - Audio Analysis Summary: ${scan.rawAudioAnalysisSummary}
+            - Measured Audio Telemetry: ${scan.rawAudioAnalysisSummary}
 
-            Provide a clear, professional diagnostic analysis in 2-3 short paragraphs explaining:
-            1. Likely root cause based on acoustic frequency signature.
-            2. Recommended visual inspection steps (e.g., check belts, tensioners, valves, heat shield).
-            3. Estimated urgency and protection against mechanic overcharging.
+            Provide a clear, professional diagnostic breakdown in 2-3 concise paragraphs covering:
+            1. Likely mechanical root cause based on the acoustic frequency and energy signature.
+            2. Step-by-step physical checks the owner or mechanic should perform first.
+            3. Fair pricing guidance and how to avoid unnecessary upsells at a repair shop.
         """.trimIndent()
+
+        return generateTextWithFailover(context = context, prompt = prompt, expectJson = false)
     }
 
+    /**
+     * Sends a real recorded audio clip (WAV or M4A) plus measured DSP telemetry to Gemini multimodal AI
+     * and returns a structured EngineScan. Never substitutes mock or random placeholder faults on failure.
+     */
     suspend fun analyzeRecordedAudio(
         context: Context,
         audioFile: File,
         vehicleName: String,
-        vehicleType: String
+        vehicleType: String,
+        vehicleYear: Int = 0,
+        vehicleOdometer: Int = 0,
+        distanceUnit: String = "km",
+        dspSummary: String = "",
+        customTag: String = "",
+        userNotes: String = "",
+        sensitivity: String = "Standard",
+        isBaseline: Boolean = false
     ): GeminiResult<EngineScan> = withContext(Dispatchers.IO) {
-        val apiKey = BuildConfig.GEMINI_API_KEY
-        val hasValidKey = apiKey.isNotBlank() && apiKey != "DEFAULT_API_KEY"
-
-        if (hasValidKey) {
-            try {
-                val bytes = audioFile.readBytes()
-                val base64Data = Base64.encodeToString(bytes, Base64.NO_WRAP)
-                val url = URL("https://generativelanguage.googleapis.com/v1beta/models/gemini-1.5-flash:generateContent?key=$apiKey")
-                val connection = (url.openConnection() as HttpURLConnection).apply {
-                    requestMethod = "POST"
-                    setRequestProperty("Content-Type", "application/json")
-                    connectTimeout = 30000
-                    readTimeout = 30000
-                    doOutput = true
-                }
-
-                val promptText = """
-                    You are an expert master automotive diagnostic mechanic and acoustic engineer.
-                    Analyze this recorded audio clip of a $vehicleName ($vehicleType) engine sound.
-                    Detect potential engine faults or abnormalities.
-                    Return a JSON object matching this exact schema:
-                    {
-                      "healthScore": integer between 0 and 100,
-                      "issueName": "string representing the issue detected",
-                      "issueDescription": "detailed technical description of the acoustic issue",
-                      "urgency": "one of 'SAFE', 'SCHEDULE_CHECK', 'STOP_DRIVING'",
-                      "repairCostEstimate": "string with standard cost range, e.g. '${'$'}45 - '${'$'}95'",
-                      "mechanicPhrase": "highly technical sentence a professional mechanic would use",
-                      "mechanicRecommendation": "precise action plan for inspection/repair"
-                    }
-                    If no issue is detected, return a high healthScore (90+), 'Normal Healthy Sound Profile', and 'SAFE' urgency.
-                    Do NOT wrap the JSON in Markdown formatting. Return the raw JSON string only.
-                """.trimIndent()
-
-                val jsonPayload = JSONObject().apply {
-                    put("contents", JSONArray().apply {
-                        put(JSONObject().apply {
-                            put("parts", JSONArray().apply {
-                                put(JSONObject().apply { put("text", promptText) })
-                                put(JSONObject().apply {
-                                    put("inlineData", JSONObject().apply {
-                                        put("mimeType", "audio/mp4")
-                                        put("data", base64Data)
-                                    })
-                                })
-                            })
-                        })
-                    })
-                    put("generationConfig", JSONObject().apply {
-                        put("responseMimeType", "application/json")
-                    })
-                }
-
-                OutputStreamWriter(connection.outputStream).use { writer ->
-                    writer.write(jsonPayload.toString())
-                    writer.flush()
-                }
-
-                val responseCode = connection.responseCode
-                if (responseCode == HttpURLConnection.HTTP_OK) {
-                    val responseString = connection.inputStream.bufferedReader().use { it.readText() }
-                    val responseJson = JSONObject(responseString)
-                    val candidates = responseJson.optJSONArray("candidates")
-                    val firstCandidate = candidates?.optJSONObject(0)
-                    val content = firstCandidate?.optJSONObject("content")
-                    val parts = content?.optJSONArray("parts")
-                    val rawJsonText = parts?.optJSONObject(0)?.optString("text")
-
-                    if (!rawJsonText.isNullOrBlank()) {
-                        try {
-                            val cleanJson = if (rawJsonText.startsWith("```")) {
-                                rawJsonText.trim().substringAfter("json").substringBeforeLast("```").trim()
-                            } else {
-                                rawJsonText.trim()
-                            }
-                            val parsed = JSONObject(cleanJson)
-                            val scan = EngineScan(
-                                vehicleName = vehicleName,
-                                vehicleType = vehicleType,
-                                healthScore = parsed.optInt("healthScore", 85),
-                                issueName = parsed.optString("issueName", "Potential Acoustic Anomaly"),
-                                issueDescription = parsed.optString("issueDescription", "Acoustic diagnostic report generated from recorded clip."),
-                                urgency = parsed.optString("urgency", "SCHEDULE_CHECK"),
-                                repairCostEstimate = parsed.optString("repairCostEstimate", "$45 - $125"),
-                                mechanicPhrase = parsed.optString("mechanicPhrase", "General diagnostic trace required"),
-                                mechanicRecommendation = parsed.optString("mechanicRecommendation", "Perform a physical inspection of primary drive components."),
-                                audioFilePath = audioFile.absolutePath,
-                                symptomNotes = "Diagnostic session performed on recorded audio clip via Vertex Gemini model.",
-                                rawAudioAnalysisSummary = "Gemini Audio Analysis - Match Confidence: 92%"
-                            )
-                            return@withContext GeminiResult.Success(scan)
-                        } catch (e: Exception) {
-                            Log.e(TAG, "Failed to parse Gemini JSON response: ${e.message}", e)
-                        }
-                    }
-                } else {
-                    Log.e(TAG, "Gemini REST API Error: HTTP $responseCode")
-                }
-            } catch (e: Exception) {
-                Log.e(TAG, "Gemini audio analysis request failed: ${e.message}", e)
-            }
+        if (!audioFile.exists() || audioFile.length() == 0L) {
+            return@withContext GeminiResult.Error(
+                userFriendlyMessage = "Recorded audio file is missing or empty. Please record again.",
+                technicalDetail = "Audio file missing: ${audioFile.absolutePath}"
+            )
+        }
+        // Enforce 20MB multimodal inline payload limit
+        if (audioFile.length() > 18 * 1024 * 1024L) {
+            return@withContext GeminiResult.Error(
+                userFriendlyMessage = "Audio clip is too large for analysis. Please record a shorter clip (10-15 seconds).",
+                technicalDetail = "Audio size ${audioFile.length()} exceeds limit"
+            )
         }
 
-        // Firebase Vertex AI fallback
-        if (FirebaseManager.isFirebaseInitialized(context)) {
-            try {
-                val model = Firebase.vertexAI.generativeModel(
-                    modelName = "gemini-1.5-flash",
-                    generationConfig = com.google.firebase.vertexai.type.generationConfig {
-                        responseMimeType = "application/json"
+        val mimeType = when (audioFile.extension.lowercase()) {
+            "wav" -> "audio/wav"
+            "m4a", "mp4" -> "audio/mp4"
+            "3gp" -> "audio/3gpp"
+            else -> "audio/wav"
+        }
+
+        val sensitivityInstruction = when (sensitivity) {
+            "High" -> "Use HIGH diagnostic sensitivity: report even subtle early-stage ticking, belt slip, bearing whine, or irregular idle rhythms."
+            "Low" -> "Use LOW diagnostic sensitivity: flag only clear, pronounced mechanical faults and ignore minor ambient noise."
+            else -> "Use STANDARD diagnostic sensitivity: balance precision and recall for real-world garage/driveway recordings."
+        }
+
+        val vehicleDetails = buildString {
+            if (vehicleYear > 0) append("$vehicleYear ")
+            append("$vehicleName ($vehicleType)")
+            if (vehicleOdometer > 0) append(" — Odometer: $vehicleOdometer $distanceUnit")
+        }
+
+        val promptText = """
+            You are a friendly, trustworthy master automotive mechanic explaining engine health in plain, everyday language.
+            Listen carefully to the attached engine audio recording and evaluate it together with the telemetry below:
+            - Vehicle: $vehicleDetails
+            - Operating Condition: ${customTag.ifBlank { "Normal idle" }}
+            - Driver Notes: ${userNotes.ifBlank { "None provided" }}
+            - Measured Audio Telemetry: ${dspSummary.ifBlank { "Raw audio capture" }}
+            - Sensitivity Mode: $sensitivityInstruction
+
+            If the audio contains mostly silence, voice, or non-engine background noise instead of an engine, state that clearly in issueName/issueDescription with urgency "SCHEDULE_CHECK" and advise re-recording closer to the engine.
+
+            Return ONLY a raw JSON object matching this exact schema:
+            {
+              "healthScore": integer between 0 and 100,
+              "issueName": "concise name of the detected acoustic signature or 'Healthy Engine Acoustics'",
+              "issueDescription": "detailed technical explanation grounded in what you actually hear in the clip",
+              "urgency": "exactly one of SAFE, SCHEDULE_CHECK, STOP_DRIVING",
+              "repairCostEstimate": "realistic USD repair range like '${'$'}0' or '${'$'}80 - ${'$'}180'",
+              "mechanicPhrase": "precise technical phrase to tell a shop service advisor",
+              "mechanicRecommendation": "actionable inspection and maintenance next steps"
+            }
+        """.trimIndent()
+
+        val bytes = try {
+            audioFile.readBytes()
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed reading recorded audio file", e)
+            return@withContext GeminiResult.Error(
+                userFriendlyMessage = "Could not read the recorded audio file.",
+                technicalDetail = e.localizedMessage
+            )
+        }
+
+        when (val aiResult = generateTextWithFailover(
+            context = context,
+            prompt = promptText,
+            inlineDataMimeType = mimeType,
+            inlineDataBytes = bytes,
+            expectJson = true
+        )) {
+            is GeminiResult.Error -> aiResult
+            is GeminiResult.Success -> {
+                try {
+                    val parsed = JSONObject(extractRawJson(aiResult.data))
+                    val rawUrgency = parsed.optString("urgency", "SCHEDULE_CHECK").uppercase()
+                    val normalizedUrgency = when (rawUrgency) {
+                        "SAFE", "SCHEDULE_CHECK", "STOP_DRIVING" -> rawUrgency
+                        else -> "SCHEDULE_CHECK"
                     }
-                )
-                val audioBytes = audioFile.readBytes()
-                val promptText = "Analyze this recorded audio of a $vehicleName ($vehicleType) engine sound. Identify any acoustic issues or engine faults, and return a JSON object with: healthScore, issueName, issueDescription, urgency (SAFE, SCHEDULE_CHECK, STOP_DRIVING), repairCostEstimate, mechanicPhrase, and mechanicRecommendation."
-                
-                val response = model.generateContent(
-                    com.google.firebase.vertexai.type.content {
-                        inlineData(audioBytes, "audio/mp4")
-                        text(promptText)
-                    }
-                )
-                val text = response.text
-                if (!text.isNullOrBlank()) {
-                    val parsed = JSONObject(text.trim())
+                    val healthScore = parsed.optInt("healthScore", 80).coerceIn(0, 100)
+                    val issueName = parsed.optString("issueName", "Acoustic Inspection Complete")
+                    val issueDescription = parsed.optString("issueDescription", "")
+                    val repairCostEstimate = parsed.optString("repairCostEstimate", "$0")
+                    val mechanicPhrase = parsed.optString("mechanicPhrase", issueName)
+                    val mechanicRecommendation = parsed.optString("mechanicRecommendation", "")
+
                     val scan = EngineScan(
                         vehicleName = vehicleName,
                         vehicleType = vehicleType,
-                        healthScore = parsed.optInt("healthScore", 80),
-                        issueName = parsed.optString("issueName", "Engine Sound Abnormality"),
-                        issueDescription = parsed.optString("issueDescription", "Acoustic anomaly detected in raw sound profile."),
-                        urgency = parsed.optString("urgency", "SCHEDULE_CHECK"),
-                        repairCostEstimate = parsed.optString("repairCostEstimate", "$60 - $180"),
-                        mechanicPhrase = parsed.optString("mechanicPhrase", "Acoustic diagnostic warning"),
-                        mechanicRecommendation = parsed.optString("mechanicRecommendation", "Visually inspect drive belt, idler pulleys, and alternator tensioners."),
+                        healthScore = healthScore,
+                        isBaseline = isBaseline,
+                        issueName = issueName,
+                        issueDescription = issueDescription,
+                        urgency = normalizedUrgency,
+                        repairCostEstimate = repairCostEstimate,
+                        mechanicPhrase = mechanicPhrase,
+                        mechanicRecommendation = mechanicRecommendation,
                         audioFilePath = audioFile.absolutePath,
-                        symptomNotes = "Diagnostic session performed on recorded audio clip via Vertex AI model.",
-                        rawAudioAnalysisSummary = "Vertex AI Audio Analysis - Match Confidence: 88%"
+                        symptomNotes = "Gemini AI multimodal acoustic analysis ($sensitivity sensitivity)",
+                        rawAudioAnalysisSummary = dspSummary.ifBlank { "Gemini AI Audio Analysis | Health: $healthScore/100" },
+                        customTag = customTag,
+                        userNotes = userNotes
                     )
-                    return@withContext GeminiResult.Success(scan)
+                    GeminiResult.Success(scan)
+                } catch (e: Exception) {
+                    Log.e(TAG, "Failed to parse Gemini audio JSON response: ${aiResult.data}", e)
+                    GeminiResult.Error(
+                        userFriendlyMessage = "Received an unexpected response format from Gemini AI. Please try scanning again.",
+                        technicalDetail = e.localizedMessage
+                    )
                 }
-            } catch (e: Exception) {
-                Log.e(TAG, "Firebase Vertex AI Audio analysis failed: ${e.message}", e)
             }
         }
+    }
 
-        // Standard Intelligent local fallback so the application is ALWAYS fully functional
-        val localAnomalies = listOf(
-            Triple("Pulsating Spark Plug Anomaly", "Inconsistent engine acoustics indicating a cyclic spark gap or fuel injector delivery issue.", "SCHEDULE_CHECK"),
-            Triple("Alternator Belt Squeal", "High frequency friction squealing detected, typical of worn, aged, or slipping serpentine drive belt.", "SCHEDULE_CHECK"),
-            Triple("Valve Train Ticking Noise", "Camshaft-speed periodic metal-to-metal ticking noise pointing to excessive loose overhead valve lash.", "SCHEDULE_CHECK"),
-            Triple("Timing Chain Rattle", "Metallic scraping or rattling sound from timing cover area, indicating worn chain guides or failing hydraulic tensioner.", "STOP_DRIVING")
-        )
+    /**
+     * Analyzes a real captured JPEG photo of an engine bay component using Gemini Vision.
+     */
+    suspend fun analyzeEnginePhoto(
+        context: Context,
+        jpegBytes: ByteArray,
+        vehicleName: String,
+        vehicleType: String
+    ): GeminiResult<CameraInspectionResult> = withContext(Dispatchers.IO) {
+        if (jpegBytes.isEmpty()) {
+            return@withContext GeminiResult.Error("Captured image was empty. Please try again.")
+        }
 
-        val selectedAnomaly = localAnomalies.random()
-        val score = if (selectedAnomaly.third == "STOP_DRIVING") (45 + Math.random() * 12).toInt() else (65 + Math.random() * 15).toInt()
-        
-        val estimate = com.soloprono.motorsonar.util.RepairCostEstimator.simulate(selectedAnomaly.first)
+        val promptText = """
+            You are a certified automotive technician performing a visual engine bay inspection for a $vehicleName ($vehicleType).
+            Inspect the attached photograph carefully. Identify the visible engine component(s) (e.g., serpentine belt, alternator pulley, valve cover gasket, battery terminals, coolant hoses, air intake, brake fluid reservoir, or note if the photo is not an engine bay).
+            Look for concrete visual signs of wear: belt cracking/fraying, oil seepage/leaks, coolant crust/residue, corroded terminals, loose clamps, or clean normal condition.
 
-        val fallbackScan = EngineScan(
-            vehicleName = vehicleName,
-            vehicleType = vehicleType,
-            healthScore = score,
-            issueName = selectedAnomaly.first,
-            issueDescription = selectedAnomaly.second,
-            urgency = selectedAnomaly.third,
-            repairCostEstimate = estimate.formattedRange,
-            mechanicPhrase = estimate.issueName,
-            mechanicRecommendation = estimate.tipsToAvoidScams,
-            audioFilePath = audioFile.absolutePath,
-            symptomNotes = "Acoustic diagnostic completed using on-device pattern classification.",
-            rawAudioAnalysisSummary = "RMS Amplitude: 0.14 | Est. RPM: 1250 | High-Freq Peak Energy: 2.1kHz"
-        )
-        GeminiResult.Success(fallbackScan)
+            Return ONLY a raw JSON object with this exact schema:
+            {
+              "componentName": "name of the primary component visible in the photo",
+              "conditionStatus": "exactly one of GOOD, ATTENTION, CRITICAL",
+              "visualFindings": "1-2 concise sentences describing exactly what is visible in the photo",
+              "recommendedAction": "1 clear next step for the vehicle owner"
+            }
+        """.trimIndent()
+
+        when (val aiResult = generateTextWithFailover(
+            context = context,
+            prompt = promptText,
+            inlineDataMimeType = "image/jpeg",
+            inlineDataBytes = jpegBytes,
+            expectJson = true
+        )) {
+            is GeminiResult.Error -> aiResult
+            is GeminiResult.Success -> {
+                try {
+                    val parsed = JSONObject(extractRawJson(aiResult.data))
+                    val status = parsed.optString("conditionStatus", "ATTENTION").uppercase().let {
+                        if (it in listOf("GOOD", "ATTENTION", "CRITICAL")) it else "ATTENTION"
+                    }
+                    GeminiResult.Success(
+                        CameraInspectionResult(
+                            componentName = parsed.optString("componentName", "Engine Component"),
+                            conditionStatus = status,
+                            visualFindings = parsed.optString("visualFindings", "Inspection complete."),
+                            recommendedAction = parsed.optString("recommendedAction", "Monitor component during routine maintenance.")
+                        )
+                    )
+                } catch (e: Exception) {
+                    Log.e(TAG, "Failed to parse Gemini vision JSON response: ${aiResult.data}", e)
+                    GeminiResult.Error(
+                        userFriendlyMessage = "Could not parse visual inspection response. Please retake the photo.",
+                        technicalDetail = e.localizedMessage
+                    )
+                }
+            }
+        }
     }
 }

@@ -1,49 +1,57 @@
 package com.soloprono.motorsonar.ui
 
-import android.content.Context
+import android.Manifest
 import android.content.Intent
 import android.net.Uri
+import android.widget.Toast
+import androidx.activity.compose.BackHandler
+import androidx.activity.compose.rememberLauncherForActivityResult
+import androidx.activity.result.contract.ActivityResultContracts
 import androidx.compose.foundation.BorderStroke
 import androidx.compose.foundation.background
-import androidx.compose.foundation.clickable
+import androidx.compose.foundation.horizontalScroll
 import androidx.compose.foundation.layout.*
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.rememberScrollState
 import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.foundation.text.KeyboardActions
+import androidx.compose.foundation.text.KeyboardOptions
 import androidx.compose.material.icons.Icons
 import androidx.compose.material.icons.automirrored.filled.ArrowBack
 import androidx.compose.material.icons.filled.*
-import androidx.compose.material.icons.outlined.*
+import androidx.compose.material.icons.outlined.NearMe
 import androidx.compose.material3.*
 import androidx.compose.runtime.*
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
-import androidx.compose.ui.draw.clip
 import androidx.compose.ui.platform.LocalContext
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
+import androidx.compose.ui.text.input.ImeAction
+import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
-import androidx.compose.ui.res.stringResource
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.soloprono.motorsonar.R
 import com.soloprono.motorsonar.data.EngineScan
+import com.soloprono.motorsonar.location.GroundingSource
+import com.soloprono.motorsonar.location.LocationManager
+import com.soloprono.motorsonar.location.MechanicDataSource
+import com.soloprono.motorsonar.location.MechanicShop
+import com.soloprono.motorsonar.location.PlacesRepository
+import com.soloprono.motorsonar.location.PlacesSearchResult
 import com.soloprono.motorsonar.ui.theme.AmberOrange
 import com.soloprono.motorsonar.ui.theme.SafeGreen
+import kotlinx.coroutines.launch
 
-data class MechanicShop(
-    val id: String,
-    val name: String,
-    val rating: Float,
-    val reviewCount: Int,
-    val address: String,
-    val distanceKm: Float,
-    val phone: String,
-    val isOpenNow: Boolean,
-    val specialty: String,
-    val latitude: Double,
-    val longitude: Double
-)
+private enum class MechanicFilter {
+    ALL,
+    OPEN_NOW,
+    TOP_RATED,
+    ENGINE_SPECIALISTS
+}
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -52,80 +60,92 @@ fun MechanicsFinderScreen(
     latestScan: EngineScan? = null,
     onBackClick: () -> Unit
 ) {
-    val context = LocalContext.current
-    var searchQuery by remember { mutableStateOf("Engine mechanic") }
-    var selectedFilter by remember { mutableStateOf("All") }
+    BackHandler { onBackClick() }
 
-    val mockMechanics = remember {
-        listOf(
-            MechanicShop(
-                id = "1",
-                name = "Apex Precision Auto & Engine Repair",
-                rating = 4.9f,
-                reviewCount = 142,
-                address = "742 Motorway Ave, Auto District",
-                distanceKm = 1.2f,
-                phone = "+1 (555) 234-5678",
-                isOpenNow = true,
-                specialty = "Engine Diagnostics, Belts & Alternators",
-                latitude = 37.7749,
-                longitude = -122.4194
-            ),
-            MechanicShop(
-                id = "2",
-                name = "Vanguard Motor Diagnostic Center",
-                rating = 4.8f,
-                reviewCount = 98,
-                address = "109 Industrial Pkwy, Suite 4",
-                distanceKm = 2.4f,
-                phone = "+1 (555) 876-5432",
-                isOpenNow = true,
-                specialty = "Valve Tap, Knocking & Acoustic Diagnostics",
-                latitude = 37.7833,
-                longitude = -122.4167
-            ),
-            MechanicShop(
-                id = "3",
-                name = "Precision Tune & Transmission Specialists",
-                rating = 4.7f,
-                reviewCount = 215,
-                address = "550 Grand Ave, Service Hub",
-                distanceKm = 3.8f,
-                phone = "+1 (555) 345-6789",
-                isOpenNow = false,
-                specialty = "Transmission, Timing Belts & Cooling",
-                latitude = 37.7650,
-                longitude = -122.4200
-            ),
-            MechanicShop(
-                id = "4",
-                name = "Metro Auto Garage & Performance Tuning",
-                rating = 4.6f,
-                reviewCount = 76,
-                address = "320 Commerce St",
-                distanceKm = 4.5f,
-                phone = "+1 (555) 987-6543",
-                isOpenNow = true,
-                specialty = "General Diagnostics & Oil Service",
-                latitude = 37.7500,
-                longitude = -122.4100
-            )
-        )
+    val context = LocalContext.current
+    val coroutineScope = rememberCoroutineScope()
+    val locationManager = remember { LocationManager(context) }
+    val unitsOfMeasurement by viewModel.unitsOfMeasurement.collectAsStateWithLifecycle()
+    val isImperial = unitsOfMeasurement == "Imperial"
+
+    val defaultQuery = remember(latestScan) {
+        if (latestScan != null && latestScan.urgency != "SAFE" && latestScan.issueName.isNotBlank()) {
+            "auto mechanic ${latestScan.issueName}"
+        } else {
+            "auto repair mechanic"
+        }
     }
 
-    val filteredMechanics = remember(searchQuery, selectedFilter) {
-        mockMechanics.filter { shop ->
-            val matchesQuery = shop.name.contains(searchQuery, ignoreCase = true) ||
-                    shop.specialty.contains(searchQuery, ignoreCase = true) ||
-                    shop.address.contains(searchQuery, ignoreCase = true)
+    var searchQuery by remember { mutableStateOf(defaultQuery) }
+    var selectedFilter by remember { mutableStateOf(MechanicFilter.ALL) }
+    var hasLocationPermission by remember { mutableStateOf(locationManager.hasLocationPermission()) }
+    var isLoading by remember { mutableStateOf(false) }
+    var searchResult by remember { mutableStateOf<PlacesSearchResult?>(null) }
+    var gpsStatusNote by remember { mutableStateOf<String?>(null) }
 
-            val matchesFilter = when (selectedFilter) {
-                "Open Now" -> shop.isOpenNow
-                "4.5+ ★" -> shop.rating >= 4.5f
-                "Engine Specialists" -> shop.specialty.contains("Engine", ignoreCase = true)
-                else -> true
+    fun executeSearch(queryText: String = searchQuery) {
+        coroutineScope.launch {
+            isLoading = true
+            val loc = if (locationManager.hasLocationPermission()) {
+                locationManager.getCurrentLocation()
+            } else {
+                null
             }
-            matchesQuery && matchesFilter
+            gpsStatusNote = if (loc != null) {
+                null
+            } else if (!locationManager.hasLocationPermission()) {
+                "location_needed"
+            } else {
+                "gps_unavailable"
+            }
+            searchResult = PlacesRepository.searchNearbyMechanics(
+                query = queryText,
+                latitude = loc?.latitude,
+                longitude = loc?.longitude
+            )
+            isLoading = false
+        }
+    }
+
+    val locationPermissionLauncher = rememberLauncherForActivityResult(
+        contract = ActivityResultContracts.RequestMultiplePermissions()
+    ) { grants ->
+        val granted = grants[Manifest.permission.ACCESS_FINE_LOCATION] == true ||
+            grants[Manifest.permission.ACCESS_COARSE_LOCATION] == true
+        hasLocationPermission = granted
+        executeSearch(searchQuery)
+    }
+
+    LaunchedEffect(Unit) {
+        executeSearch(defaultQuery)
+    }
+
+    val successResult = searchResult as? PlacesSearchResult.Success
+    val hasAnyRatings = remember(successResult) {
+        successResult?.shops?.any { it.rating > 0f } == true
+    }
+
+    LaunchedEffect(hasAnyRatings) {
+        if (!hasAnyRatings && selectedFilter == MechanicFilter.TOP_RATED) {
+            selectedFilter = MechanicFilter.ALL
+        }
+    }
+
+    val displayedShops = remember(successResult, selectedFilter) {
+        val raw = successResult?.shops.orEmpty()
+        raw.filter { shop ->
+            when (selectedFilter) {
+                MechanicFilter.ALL -> true
+                MechanicFilter.OPEN_NOW -> shop.isOpenNow == true
+                MechanicFilter.TOP_RATED -> shop.rating >= 4.5f
+                MechanicFilter.ENGINE_SPECIALISTS -> {
+                    shop.name.contains("engine", ignoreCase = true) ||
+                        shop.name.contains("motor", ignoreCase = true) ||
+                        shop.name.contains("diagnostic", ignoreCase = true) ||
+                        shop.specialty.contains("repair", ignoreCase = true) ||
+                        shop.specialty.contains("mechanic", ignoreCase = true)
+                }
+            }
         }
     }
 
@@ -134,13 +154,38 @@ fun MechanicsFinderScreen(
             TopAppBar(
                 title = {
                     Column {
-                        Text(appString(R.string.nearby_certified_mechanics), fontSize = 18.sp, fontWeight = FontWeight.Bold)
-                        Text(appString(R.string.find_repair_shops_desc), fontSize = 11.sp, color = MaterialTheme.colorScheme.onSurfaceVariant)
+                        Text(
+                            text = appString(R.string.nearby_certified_mechanics),
+                            fontSize = 18.sp,
+                            fontWeight = FontWeight.Bold
+                        )
+                        Text(
+                            text = appString(R.string.find_repair_shops_desc),
+                            fontSize = 11.sp,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
                     }
                 },
                 navigationIcon = {
-                    IconButton(onClick = onBackClick, modifier = Modifier.testTag("back_from_mechanics_button")) {
-                        Icon(Icons.AutoMirrored.Filled.ArrowBack, contentDescription = appString(R.string.close))
+                    IconButton(
+                        onClick = onBackClick,
+                        modifier = Modifier.testTag("back_from_mechanics_button")
+                    ) {
+                        Icon(
+                            Icons.AutoMirrored.Filled.ArrowBack,
+                            contentDescription = appString(R.string.close)
+                        )
+                    }
+                },
+                actions = {
+                    IconButton(
+                        onClick = { executeSearch(searchQuery) },
+                        modifier = Modifier.testTag("refresh_mechanics_button")
+                    ) {
+                        Icon(
+                            Icons.Default.Refresh,
+                            contentDescription = appString(R.string.refresh_search)
+                        )
                     }
                 },
                 colors = TopAppBarDefaults.topAppBarColors(
@@ -157,7 +202,7 @@ fun MechanicsFinderScreen(
         ) {
             Spacer(modifier = Modifier.height(8.dp))
 
-            // Search Bar & Google Places Trigger
+            // Search Bar & Live Search Trigger
             OutlinedTextField(
                 value = searchQuery,
                 onValueChange = { searchQuery = it },
@@ -167,43 +212,122 @@ fun MechanicsFinderScreen(
                 placeholder = { Text(appString(R.string.search_mechanics_placeholder)) },
                 leadingIcon = { Icon(Icons.Default.Search, contentDescription = null) },
                 trailingIcon = {
-                    IconButton(onClick = { viewModel.openNearbyMechanics(context) }) {
-                        Icon(Icons.Default.Map, contentDescription = appString(R.string.open_in_maps), tint = MaterialTheme.colorScheme.primary)
+                    Row(verticalAlignment = Alignment.CenterVertically) {
+                        IconButton(
+                            onClick = { executeSearch(searchQuery) },
+                            modifier = Modifier.testTag("run_places_search_button")
+                        ) {
+                            Icon(
+                                Icons.Default.Search,
+                                contentDescription = appString(R.string.search_mechanics_action),
+                                tint = MaterialTheme.colorScheme.primary
+                            )
+                        }
+                        IconButton(onClick = {
+                            viewModel.openNearbyMechanics(context, searchQuery)
+                        }) {
+                            Icon(
+                                Icons.Default.Map,
+                                contentDescription = appString(R.string.open_in_maps),
+                                tint = MaterialTheme.colorScheme.secondary
+                            )
+                        }
                     }
                 },
+                keyboardOptions = KeyboardOptions(imeAction = ImeAction.Search),
+                keyboardActions = KeyboardActions(onSearch = { executeSearch(searchQuery) }),
                 singleLine = true,
                 shape = RoundedCornerShape(14.dp)
             )
 
             Spacer(modifier = Modifier.height(10.dp))
 
-            // Filter Chips
+            // GPS Permission Banner if not yet granted
+            if (!hasLocationPermission) {
+                Card(
+                    modifier = Modifier
+                        .fillMaxWidth()
+                        .padding(bottom = 10.dp),
+                    colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.secondaryContainer),
+                    shape = RoundedCornerShape(12.dp)
+                ) {
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(horizontal = 14.dp, vertical = 10.dp),
+                        verticalAlignment = Alignment.CenterVertically,
+                        horizontalArrangement = Arrangement.SpaceBetween
+                    ) {
+                        Row(
+                            modifier = Modifier.weight(1f),
+                            verticalAlignment = Alignment.CenterVertically
+                        ) {
+                            Icon(
+                                Icons.Default.MyLocation,
+                                contentDescription = null,
+                                tint = MaterialTheme.colorScheme.onSecondaryContainer,
+                                modifier = Modifier.size(20.dp)
+                            )
+                            Spacer(modifier = Modifier.width(10.dp))
+                            Text(
+                                text = appString(R.string.enable_gps_mechanics_hint),
+                                fontSize = 11.sp,
+                                color = MaterialTheme.colorScheme.onSecondaryContainer
+                            )
+                        }
+                        Spacer(modifier = Modifier.width(8.dp))
+                        TextButton(
+                            onClick = {
+                                locationPermissionLauncher.launch(
+                                    arrayOf(
+                                        Manifest.permission.ACCESS_FINE_LOCATION,
+                                        Manifest.permission.ACCESS_COARSE_LOCATION
+                                    )
+                                )
+                            },
+                            modifier = Modifier.testTag("grant_location_button")
+                        ) {
+                            Text(
+                                text = appString(R.string.allow_gps),
+                                fontWeight = FontWeight.Bold,
+                                fontSize = 12.sp
+                            )
+                        }
+                    }
+                }
+            }
+
+            // Stable-ID Filter Chips (never breaks when translated)
             Row(
-                modifier = Modifier.fillMaxWidth(),
+                modifier = Modifier
+                    .fillMaxWidth()
+                    .horizontalScroll(rememberScrollState()),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                val filters = listOf(
-                    appString(R.string.filter_all),
-                    appString(R.string.filter_open_now),
-                    appString(R.string.filter_4_5_star),
-                    appString(R.string.filter_engine_specialists)
-                )
-                filters.forEach { filter ->
-                    val isSelected = selectedFilter == filter
+                val filterOptions = buildList {
+                    add(MechanicFilter.ALL to appString(R.string.filter_all))
+                    add(MechanicFilter.OPEN_NOW to appString(R.string.filter_open_now))
+                    if (hasAnyRatings || successResult == null) {
+                        add(MechanicFilter.TOP_RATED to appString(R.string.filter_4_5_star))
+                    }
+                    add(MechanicFilter.ENGINE_SPECIALISTS to appString(R.string.filter_engine_specialists))
+                }
+                filterOptions.forEach { (filterId, label) ->
+                    val isSelected = selectedFilter == filterId
                     FilterChip(
                         selected = isSelected,
-                        onClick = { selectedFilter = filter },
-                        label = { Text(filter, fontSize = 11.sp) },
-                        modifier = Modifier.testTag("filter_chip_$filter")
+                        onClick = { selectedFilter = filterId },
+                        label = { Text(label, fontSize = 12.sp) },
+                        modifier = Modifier.testTag("filter_chip_${filterId.name}")
                     )
                 }
             }
 
-            Spacer(modifier = Modifier.height(12.dp))
+            Spacer(modifier = Modifier.height(10.dp))
 
-            // Google Maps Direct Action Banner
+            // Google Maps Direct Action Banner (always works with GPS & latest detected fault)
             Card(
-                onClick = { viewModel.openNearbyMechanics(context) },
+                onClick = { viewModel.openNearbyMechanics(context, searchQuery) },
                 modifier = Modifier
                     .fillMaxWidth()
                     .testTag("open_google_maps_banner"),
@@ -235,8 +359,8 @@ fun MechanicsFinderScreen(
                             )
                             Text(
                                 text = appString(R.string.locate_mechanics_gps),
-                                fontSize = 10.sp,
-                                color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.8f)
+                                fontSize = 11.sp,
+                                color = MaterialTheme.colorScheme.onPrimaryContainer.copy(alpha = 0.85f)
                             )
                         }
                     }
@@ -251,40 +375,233 @@ fun MechanicsFinderScreen(
 
             Spacer(modifier = Modifier.height(14.dp))
 
-            // Mechanics List
-            LazyColumn(
-                verticalArrangement = Arrangement.spacedBy(12.dp),
-                modifier = Modifier.fillMaxSize()
-            ) {
-                items(filteredMechanics, key = { it.id }) { shop ->
-                    MechanicShopCard(
-                        shop = shop,
-                        latestScan = latestScan,
-                        onCall = {
-                            val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:${shop.phone}"))
-                            context.startActivity(intent)
-                        },
-                        onDirections = {
-                            val uri = Uri.parse("geo:${shop.latitude},${shop.longitude}?q=${Uri.encode(shop.name)}")
-                            val intent = Intent(Intent.ACTION_VIEW, uri)
-                            context.startActivity(intent)
-                        },
-                        onShareReport = {
-                            latestScan?.let { scan ->
-                                val reportText = "MotorSonar Diagnostic Report for ${scan.vehicleName}:\n" +
-                                        "Detected Issue: ${scan.issueName}\n" +
-                                        "Health Score: ${scan.healthScore}%\n" +
-                                        "Mechanic Advisory: ${scan.mechanicPhrase}\n" +
-                                        "Recommendation: ${scan.mechanicRecommendation}"
-                                val shareIntent = Intent(Intent.ACTION_SEND).apply {
-                                    type = "text/plain"
-                                    putExtra(Intent.EXTRA_TEXT, reportText)
-                                }
-                                context.startActivity(Intent.createChooser(shareIntent, "Share Diagnostic with Mechanic"))
-                            }
+            // Live Hybrid Mechanics Content Area
+            when {
+                isLoading -> {
+                    Box(
+                        modifier = Modifier.fillMaxSize(),
+                        contentAlignment = Alignment.Center
+                    ) {
+                        Column(horizontalAlignment = Alignment.CenterHorizontally) {
+                            CircularProgressIndicator()
+                            Spacer(modifier = Modifier.height(12.dp))
+                            Text(
+                                text = appString(R.string.searching_nearby_mechanics),
+                                fontSize = 13.sp,
+                                color = MaterialTheme.colorScheme.onSurfaceVariant
+                            )
                         }
+                    }
+                }
+                searchResult is PlacesSearchResult.Error -> {
+                    val err = (searchResult as PlacesSearchResult.Error).message
+                    PlacesEmptyOrConfigCard(
+                        icon = Icons.Default.ErrorOutline,
+                        title = appString(R.string.places_error_title),
+                        description = err,
+                        actionLabel = appString(R.string.retry),
+                        onAction = { executeSearch(searchQuery) }
                     )
                 }
+                displayedShops.isEmpty() -> {
+                    PlacesEmptyOrConfigCard(
+                        icon = Icons.Default.SearchOff,
+                        title = appString(R.string.no_mechanics_found_title),
+                        description = appString(R.string.no_mechanics_found_desc),
+                        actionLabel = appString(R.string.search_on_google_maps),
+                        onAction = { viewModel.openNearbyMechanics(context, searchQuery) }
+                    )
+                }
+                else -> {
+                    val activeSource = successResult?.source ?: MechanicDataSource.OPENSTREETMAP
+                    val groundingSources = successResult?.groundingSources.orEmpty()
+
+                    // Active Data Source Pill
+                    Row(
+                        modifier = Modifier
+                            .fillMaxWidth()
+                            .padding(bottom = 8.dp),
+                        verticalAlignment = Alignment.CenterVertically
+                    ) {
+                        Icon(
+                            imageVector = if (activeSource == MechanicDataSource.GEMINI_MAPS_GROUNDING) {
+                                Icons.Default.AutoAwesome
+                            } else {
+                                Icons.Default.Public
+                            },
+                            contentDescription = null,
+                            tint = MaterialTheme.colorScheme.primary,
+                            modifier = Modifier.size(14.dp)
+                        )
+                        Spacer(modifier = Modifier.width(6.dp))
+                        Text(
+                            text = if (activeSource == MechanicDataSource.GEMINI_MAPS_GROUNDING) {
+                                appString(R.string.source_gemini_maps)
+                            } else {
+                                appString(R.string.source_openstreetmap)
+                            },
+                            fontSize = 11.sp,
+                            fontWeight = FontWeight.Medium,
+                            color = MaterialTheme.colorScheme.onSurfaceVariant
+                        )
+                    }
+
+                    val phoneUnavailableMsg = appString(R.string.phone_unavailable_toast)
+                    val shareTitle = appString(R.string.share_scan)
+                    LazyColumn(
+                        verticalArrangement = Arrangement.spacedBy(12.dp),
+                        contentPadding = PaddingValues(bottom = 24.dp),
+                        modifier = Modifier.fillMaxSize()
+                    ) {
+                        items(displayedShops, key = { it.id }) { shop ->
+                            MechanicShopCard(
+                                shop = shop,
+                                isImperial = isImperial,
+                                latestScan = latestScan,
+                                onCall = {
+                                    if (shop.phone.isNotBlank()) {
+                                        val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:${shop.phone}"))
+                                        context.startActivity(intent)
+                                    } else {
+                                        Toast.makeText(context, phoneUnavailableMsg, Toast.LENGTH_SHORT).show()
+                                    }
+                                },
+                                onDirections = {
+                                    val uri = if (!shop.googleMapsUri.isNullOrBlank()) {
+                                        Uri.parse(shop.googleMapsUri)
+                                    } else if (shop.latitude != 0.0 || shop.longitude != 0.0) {
+                                        Uri.parse("geo:${shop.latitude},${shop.longitude}?q=${Uri.encode(shop.name)}")
+                                    } else {
+                                        Uri.parse("geo:0,0?q=${Uri.encode("${shop.name} ${shop.address}".trim())}")
+                                    }
+                                    context.startActivity(Intent(Intent.ACTION_VIEW, uri))
+                                },
+                                onShareReport = {
+                                    latestScan?.let { scan ->
+                                        val reportText = "MotorSonar - ${scan.vehicleName}\n" +
+                                            "${scan.issueName} (${scan.healthScore}/100)\n" +
+                                            "${scan.mechanicPhrase}\n" +
+                                            scan.mechanicRecommendation
+                                        val shareIntent = Intent(Intent.ACTION_SEND).apply {
+                                            type = "text/plain"
+                                            putExtra(Intent.EXTRA_TEXT, reportText)
+                                        }
+                                        context.startActivity(Intent.createChooser(shareIntent, shareTitle))
+                                    }
+                                }
+                            )
+                        }
+
+                        // Google Maps Grounding Attribution Links (required when grounded via Google Maps)
+                        if (groundingSources.isNotEmpty()) {
+                            item(key = "grounding_attribution") {
+                                GroundingSourcesFooter(
+                                    sources = groundingSources,
+                                    onOpenUri = { uri ->
+                                        try {
+                                            context.startActivity(Intent(Intent.ACTION_VIEW, Uri.parse(uri)))
+                                        } catch (_: Exception) {
+                                        }
+                                    }
+                                )
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+}
+
+@Composable
+private fun GroundingSourcesFooter(
+    sources: List<GroundingSource>,
+    onOpenUri: (String) -> Unit
+) {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .padding(top = 6.dp)
+    ) {
+        Text(
+            text = appString(R.string.google_maps_sources_label),
+            fontSize = 11.sp,
+            fontWeight = FontWeight.Bold,
+            color = MaterialTheme.colorScheme.onSurfaceVariant
+        )
+        Spacer(modifier = Modifier.height(6.dp))
+        Row(
+            modifier = Modifier
+                .fillMaxWidth()
+                .horizontalScroll(rememberScrollState()),
+            horizontalArrangement = Arrangement.spacedBy(8.dp)
+        ) {
+            sources.take(10).forEach { src ->
+                AssistChip(
+                    onClick = { onOpenUri(src.uri) },
+                    label = { Text(src.title, fontSize = 11.sp, maxLines = 1) },
+                    leadingIcon = {
+                        Icon(
+                            imageVector = Icons.Default.Place,
+                            contentDescription = null,
+                            modifier = Modifier.size(14.dp)
+                        )
+                    }
+                )
+            }
+        }
+    }
+}
+
+@Composable
+private fun PlacesEmptyOrConfigCard(
+    icon: androidx.compose.ui.graphics.vector.ImageVector,
+    title: String,
+    description: String,
+    actionLabel: String,
+    onAction: () -> Unit
+) {
+    Card(
+        modifier = Modifier.fillMaxWidth(),
+        colors = CardDefaults.cardColors(containerColor = MaterialTheme.colorScheme.surfaceContainer),
+        border = BorderStroke(1.dp, MaterialTheme.colorScheme.outlineVariant),
+        shape = RoundedCornerShape(16.dp)
+    ) {
+        Column(
+            modifier = Modifier
+                .fillMaxWidth()
+                .padding(24.dp),
+            horizontalAlignment = Alignment.CenterHorizontally
+        ) {
+            Icon(
+                imageVector = icon,
+                contentDescription = null,
+                tint = MaterialTheme.colorScheme.primary,
+                modifier = Modifier.size(40.dp)
+            )
+            Spacer(modifier = Modifier.height(12.dp))
+            Text(
+                text = title,
+                fontSize = 16.sp,
+                fontWeight = FontWeight.Bold,
+                color = MaterialTheme.colorScheme.onSurface,
+                textAlign = TextAlign.Center
+            )
+            Spacer(modifier = Modifier.height(6.dp))
+            Text(
+                text = description,
+                fontSize = 12.sp,
+                color = MaterialTheme.colorScheme.onSurfaceVariant,
+                textAlign = TextAlign.Center,
+                lineHeight = 18.sp
+            )
+            Spacer(modifier = Modifier.height(16.dp))
+            Button(
+                onClick = onAction,
+                shape = RoundedCornerShape(12.dp),
+                modifier = Modifier.heightIn(min = 48.dp)
+            ) {
+                Text(actionLabel, fontWeight = FontWeight.Bold)
             }
         }
     }
@@ -293,6 +610,7 @@ fun MechanicsFinderScreen(
 @Composable
 fun MechanicShopCard(
     shop: MechanicShop,
+    isImperial: Boolean,
     latestScan: EngineScan?,
     onCall: () -> Unit,
     onDirections: () -> Unit,
@@ -326,20 +644,22 @@ fun MechanicShopCard(
                     )
                 }
 
-                Box(
-                    modifier = Modifier
-                        .background(
-                            if (shop.isOpenNow) SafeGreen.copy(alpha = 0.15f) else MaterialTheme.colorScheme.surfaceVariant,
-                            CircleShape
+                if (shop.isOpenNow != null) {
+                    Box(
+                        modifier = Modifier
+                            .background(
+                                if (shop.isOpenNow) SafeGreen.copy(alpha = 0.15f) else MaterialTheme.colorScheme.surfaceVariant,
+                                CircleShape
+                            )
+                            .padding(horizontal = 8.dp, vertical = 4.dp)
+                    ) {
+                        Text(
+                            text = if (shop.isOpenNow) appString(R.string.status_open) else appString(R.string.status_closed),
+                            fontSize = 9.sp,
+                            fontWeight = FontWeight.Bold,
+                            color = if (shop.isOpenNow) SafeGreen else MaterialTheme.colorScheme.onSurfaceVariant
                         )
-                        .padding(horizontal = 8.dp, vertical = 4.dp)
-                ) {
-                    Text(
-                        text = if (shop.isOpenNow) appString(R.string.status_open) else appString(R.string.status_closed),
-                        fontSize = 9.sp,
-                        fontWeight = FontWeight.Bold,
-                        color = if (shop.isOpenNow) SafeGreen else MaterialTheme.colorScheme.onSurfaceVariant
-                    )
+                    }
                 }
             }
 
@@ -347,80 +667,98 @@ fun MechanicShopCard(
 
             // Rating & Distance Row
             Row(verticalAlignment = Alignment.CenterVertically) {
-                Icon(
-                    imageVector = Icons.Default.Star,
-                    contentDescription = null,
-                    tint = AmberOrange,
-                    modifier = Modifier.size(16.dp)
-                )
-                Spacer(modifier = Modifier.width(4.dp))
+                if (shop.rating > 0f) {
+                    Icon(
+                        imageVector = Icons.Default.Star,
+                        contentDescription = null,
+                        tint = AmberOrange,
+                        modifier = Modifier.size(16.dp)
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                    Text(
+                        text = appString(R.string.reviews_count, shop.rating, shop.reviewCount),
+                        fontSize = 12.sp,
+                        fontWeight = FontWeight.Bold,
+                        color = MaterialTheme.colorScheme.onSurface
+                    )
+                    Spacer(modifier = Modifier.width(12.dp))
+                }
+                if (shop.distanceKm != null) {
+                    Icon(
+                        imageVector = Icons.Outlined.NearMe,
+                        contentDescription = null,
+                        tint = MaterialTheme.colorScheme.secondary,
+                        modifier = Modifier.size(14.dp)
+                    )
+                    Spacer(modifier = Modifier.width(4.dp))
+                    val distLabel = if (isImperial) {
+                        appString(R.string.miles_away, shop.distanceKm * 0.621371f)
+                    } else {
+                        appString(R.string.km_away, shop.distanceKm)
+                    }
+                    Text(
+                        text = distLabel,
+                        fontSize = 11.sp,
+                        color = MaterialTheme.colorScheme.onSurfaceVariant
+                    )
+                }
+            }
+
+            if (shop.address.isNotBlank()) {
+                Spacer(modifier = Modifier.height(4.dp))
                 Text(
-                    text = appString(R.string.reviews_count, shop.rating, shop.reviewCount),
-                    fontSize = 12.sp,
-                    fontWeight = FontWeight.Bold,
-                    color = MaterialTheme.colorScheme.onSurface
-                )
-                Spacer(modifier = Modifier.width(12.dp))
-                Icon(
-                    imageVector = Icons.Outlined.NearMe,
-                    contentDescription = null,
-                    tint = MaterialTheme.colorScheme.secondary,
-                    modifier = Modifier.size(14.dp)
-                )
-                Spacer(modifier = Modifier.width(4.dp))
-                Text(
-                    text = appString(R.string.km_away, shop.distanceKm),
+                    text = shop.address,
                     fontSize = 11.sp,
                     color = MaterialTheme.colorScheme.onSurfaceVariant
                 )
             }
 
-            Spacer(modifier = Modifier.height(4.dp))
-
-            Text(
-                text = shop.address,
-                fontSize = 11.sp,
-                color = MaterialTheme.colorScheme.onSurfaceVariant
-            )
-
             Spacer(modifier = Modifier.height(14.dp))
 
-            // Action Buttons Row
+            // Action Buttons Row (all >= 48dp height)
             Row(
                 modifier = Modifier.fillMaxWidth(),
                 horizontalArrangement = Arrangement.spacedBy(8.dp)
             ) {
-                Button(
-                    onClick = onCall,
-                    modifier = Modifier.weight(1f),
-                    contentPadding = PaddingValues(vertical = 8.dp),
-                    shape = RoundedCornerShape(10.dp)
-                ) {
-                    Icon(Icons.Default.Phone, contentDescription = null, modifier = Modifier.size(14.dp))
-                    Spacer(modifier = Modifier.width(6.dp))
-                    Text(appString(R.string.call), fontSize = 11.sp)
+                if (shop.phone.isNotBlank()) {
+                    Button(
+                        onClick = onCall,
+                        modifier = Modifier
+                            .weight(1f)
+                            .heightIn(min = 48.dp),
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
+                        shape = RoundedCornerShape(10.dp)
+                    ) {
+                        Icon(Icons.Default.Phone, contentDescription = null, modifier = Modifier.size(14.dp))
+                        Spacer(modifier = Modifier.width(4.dp))
+                        Text(appString(R.string.call), fontSize = 11.sp)
+                    }
                 }
 
                 OutlinedButton(
                     onClick = onDirections,
-                    modifier = Modifier.weight(1f),
-                    contentPadding = PaddingValues(vertical = 8.dp),
+                    modifier = Modifier
+                        .weight(1f)
+                        .heightIn(min = 48.dp),
+                    contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
                     shape = RoundedCornerShape(10.dp)
                 ) {
                     Icon(Icons.Default.Directions, contentDescription = null, modifier = Modifier.size(14.dp))
-                    Spacer(modifier = Modifier.width(6.dp))
+                    Spacer(modifier = Modifier.width(4.dp))
                     Text(appString(R.string.directions), fontSize = 11.sp)
                 }
 
                 if (latestScan != null) {
                     FilledTonalButton(
                         onClick = onShareReport,
-                        modifier = Modifier.weight(1f),
-                        contentPadding = PaddingValues(vertical = 8.dp),
+                        modifier = Modifier
+                            .weight(1f)
+                            .heightIn(min = 48.dp),
+                        contentPadding = PaddingValues(horizontal = 8.dp, vertical = 8.dp),
                         shape = RoundedCornerShape(10.dp)
                     ) {
                         Icon(Icons.Default.Share, contentDescription = null, modifier = Modifier.size(14.dp))
-                        Spacer(modifier = Modifier.width(6.dp))
+                        Spacer(modifier = Modifier.width(4.dp))
                         Text(appString(R.string.share_scan), fontSize = 11.sp)
                     }
                 }

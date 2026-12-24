@@ -35,7 +35,8 @@ class EngineMediaRecorder(private val context: Context) {
         if (_isRecording.value) return false
 
         try {
-            val file = File(context.cacheDir, "engine_media_record_${System.currentTimeMillis()}.m4a")
+            val notesDir = File(context.filesDir, "voice_notes").apply { mkdirs() }
+            val file = File(notesDir, "engine_media_record_${System.currentTimeMillis()}.m4a")
             currentOutputFile = file
 
             val recorder = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {

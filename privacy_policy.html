@@ -3,17 +3,17 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Privacy Policy - MotorSonic (MotorSonar)</title>
+    <title>Privacy Policy - MotorSonar</title>
     <style>
         :root {
-            --primary-color: #0d9488;
-            --primary-hover: #0f766e;
+            --primary-color: #22d3ee;
+            --accent-amber: #f59e0b;
             --bg-color: #0f172a;
             --card-bg: #1e293b;
             --text-primary: #f8fafc;
             --text-secondary: #94a3b8;
             --border-color: #334155;
-            --accent-glow: rgba(13, 148, 136, 0.15);
+            --accent-glow: rgba(34, 211, 238, 0.12);
         }
 
         * {
@@ -90,7 +90,7 @@
         p, li {
             color: var(--text-secondary);
             font-size: 1rem;
-            margin-bottom: 16px;
+            margin-bottom: 14px;
         }
 
         ul {
@@ -103,7 +103,7 @@
         }
 
         .highlight-box {
-            background: rgba(13, 148, 136, 0.08);
+            background: rgba(34, 211, 238, 0.08);
             border-left: 4px solid var(--primary-color);
             border-radius: 8px;
             padding: 18px 22px;
@@ -122,6 +122,14 @@
             border-radius: 12px;
             padding: 24px;
             margin-top: 24px;
+        }
+
+        .contact-card p {
+            margin-bottom: 8px;
+        }
+
+        .contact-card p:last-child {
+            margin-bottom: 0;
         }
 
         .contact-card a {
@@ -160,85 +168,95 @@
     <div class="container">
         <header class="header">
             <h1>Privacy Policy</h1>
-            <div class="subtitle">MotorSonic / MotorSonar Application</div>
-            <div class="updated-date">Effective Date: August 2, 2026</div>
+            <div class="subtitle">MotorSonar (com.soloprono.motorsonar)</div>
+            <div class="updated-date">Effective Date: December 24, 2026</div>
         </header>
 
         <div class="highlight-box">
-            <p><strong>Summary:</strong> MotorSonic values your privacy. We process audio recordings locally and securely solely for motor/engine diagnostic analysis. We do not sell your personal data or engine audio files to third parties.</p>
+            <p><strong>Summary:</strong> MotorSonar is designed with local-first privacy. Your vehicle profiles, engine sound recordings, scan reports, and maintenance logs stay on your device. Audio clips, engine photos, and optional location queries are transmitted only when you initiate an AI check or search for nearby mechanics. We do not require an account, do not run third-party advertising SDKs, and do not sell your personal data.</p>
         </div>
 
         <section>
-            <h2>1. Information We Collect</h2>
-            <p>To provide engine sound diagnostics and vehicle health monitoring, MotorSonic collects the following types of information:</p>
+            <h2>1. Information Processed by MotorSonar</h2>
+            <p>MotorSonar does not require user registration or login. Depending on the features you actively choose to use, the app processes the following data:</p>
             <ul>
-                <li><strong>Audio Data (Microphone):</strong> When you perform an engine sound scan, MotorSonic accesses your device microphone to capture acoustic audio signals of your vehicle engine. Audio processing for frequency spectrum and pattern recognition is performed locally or securely processed for diagnostic output.</li>
-                <li><strong>Device & Diagnostic Data:</strong> Technical details such as device model, OS version, app performance logs, and anonymized crash reports (via Firebase Crashlytics) to ensure stability and improve diagnosis accuracy.</li>
-                <li><strong>Vehicle Scan Records:</strong> Engine scan history, diagnostic trouble logs, frequency metrics, and user notes saved locally on your device or linked to your anonymous user ID.</li>
+                <li><strong>Engine Audio Recordings:</strong> When you tap "Listen to Engine", MotorSonar records a short audio sample via your device microphone to compute an on-device real-time frequency spectrum (FFT) and send the recording along with your vehicle type and optional symptom notes for AI acoustic analysis. Audio files are saved locally in app-private storage so you can replay or delete them at any time.</li>
+                <li><strong>Engine Component Photos:</strong> When you use Photo Check, you may capture a photo with your camera or select an image using the zero-permission Android Photo Picker. The selected image is resized on-device and sent transiently for AI visual inspection of belts, hoses, and visible wear or leaks.</li>
+                <li><strong>Vehicle &amp; Maintenance Records:</strong> Vehicle names, model years, categories, odometer readings, diagnostic scan reports, repair cost simulations, and service schedules are stored locally on your device using an on-device Room database and DataStore preferences.</li>
+                <li><strong>Approximate or Precise Location (Optional):</strong> Only when you open "Find Mechanic" and grant location permission, MotorSonar uses your coordinates to find and sort nearby automotive repair shops by distance. Location is never tracked in the background.</li>
             </ul>
         </section>
 
         <section>
-            <h2>2. How We Use Your Information</h2>
-            <p>The information collected is used strictly for the following purposes:</p>
+            <h2>2. How We Use This Information</h2>
             <ul>
-                <li>Analyzing engine sound signatures to detect mechanical anomalies, misfires, bearing noise, or exhaust leaks.</li>
-                <li>Generating detailed diagnostic insights and plain-English repair suggestions via Google AI / Gemini API integration.</li>
-                <li>Maintaining and optimizing application stability, performance, and features.</li>
-                <li>Saving your historical scan reports for personal vehicle tracking.</li>
+                <li>Analyze engine sound rhythm, pitch, and anomalies to produce plain-language diagnostic reports and mechanic preparation summaries.</li>
+                <li>Inspect user-submitted engine bay photos for visible signs of wear, belt damage, or fluid leaks.</li>
+                <li>Compare new checks against your saved reference sound and track vehicle health trends locally.</li>
+                <li>Deliver local maintenance reminders based on service dates and odometer intervals.</li>
+                <li>Locate nearby repair shops and open navigation directions when requested.</li>
+                <li>Export PDF diagnostic summaries or local JSON backups when you explicitly initiate an export.</li>
             </ul>
         </section>
 
         <section>
-            <h2>3. Permissions Required</h2>
-            <p>MotorSonic requests specific device permissions to operate core features:</p>
+            <h2>3. Android Permissions Used</h2>
+            <p>MotorSonar requests only the permissions required for the specific features you use:</p>
             <ul>
-                <li><strong>RECORD_AUDIO (Microphone Access):</strong> Required to record and process engine acoustic signals during active diagnostic scans. Microphone access is active ONLY while performing a manual scan.</li>
-                <li><strong>INTERNET & NETWORK STATE:</strong> Required to query Google AI diagnostic endpoints and sync crash/performance telemetry.</li>
-                <li><strong>READ/WRITE EXTERNAL STORAGE (Optional):</strong> Required if you export PDF diagnostic reports or save engine sound logs to your device storage.</li>
+                <li><strong>RECORD_AUDIO (Microphone):</strong> Used solely during an active manual engine sound check. Recording stops automatically when the scan finishes or when you tap Stop.</li>
+                <li><strong>CAMERA (Optional):</strong> Used only when you open Photo Check to capture an engine part photo (including optional flashlight toggle). You may alternatively select an existing photo via the system Photo Picker without granting storage or camera permissions.</li>
+                <li><strong>ACCESS_FINE_LOCATION / ACCESS_COARSE_LOCATION (Optional):</strong> Used only in the foreground when you search for nearby repair shops to sort results by distance.</li>
+                <li><strong>POST_NOTIFICATIONS (Optional):</strong> Used to display local on-device maintenance reminder alerts when enabled in Settings.</li>
+                <li><strong>INTERNET &amp; ACCESS_NETWORK_STATE:</strong> Used to send AI diagnostic requests and fetch nearby repair shop listings.</li>
+            </ul>
+            <p>MotorSonar does <strong>not</strong> request broad external storage permissions. Backups and PDF sharing use Android's Storage Access Framework and FileProvider.</p>
+        </section>
+
+        <section>
+            <h2>4. Third-Party Services &amp; Data Transmission</h2>
+            <p>When you run an online feature, MotorSonar communicates over encrypted HTTPS connections with the following providers:</p>
+            <ul>
+                <li><strong>Firebase AI Logic &amp; Google Gemini API (with Firebase App Check):</strong> Processes your submitted engine audio clip, engine component photo, vehicle category, and optional diagnostic notes to return structured diagnostic insights and follow-up explanations. Firebase App Check helps protect backend API access from abuse.</li>
+                <li><strong>Google Maps Grounding &amp; OpenStreetMap Overpass API:</strong> When you search for nearby mechanics, your query and optional coordinates are sent to retrieve nearby automotive repair shop listings. Tapping "Directions" or "Open Maps" launches your device's Maps app.</li>
+            </ul>
+            <p>MotorSonar does not include third-party advertising networks or cross-app behavioral tracking SDKs.</p>
+        </section>
+
+        <section>
+            <h2>5. Data Storage, Backup, Retention &amp; Deletion</h2>
+            <ul>
+                <li><strong>Local-Only Storage:</strong> All vehicle profiles, scan reports, WAV audio recordings, and service records are stored exclusively in app-private storage on your device.</li>
+                <li><strong>User-Controlled Backups:</strong> You can export your data to a JSON file or restore it from a JSON file you select via Android's document picker. You control where exported backup files and shared PDFs are stored.</li>
+                <li><strong>Deletion at Any Time:</strong> Deleting an individual scan removes both its database record and its local WAV audio file. You can also clear all scan and service history in Settings, or uninstall MotorSonar to permanently remove all local app data.</li>
             </ul>
         </section>
 
         <section>
-            <h2>4. Third-Party Services</h2>
-            <p>We partner with trusted service providers to deliver robust AI analysis and app reliability. These services handle data under strict privacy standards:</p>
-            <ul>
-                <li><strong>Google Cloud & Vertex AI / Gemini API:</strong> Used to generate intelligent diagnostic explanations from processed frequency metrics and sound parameters.</li>
-                <li><strong>Google Firebase Analytics & Crashlytics:</strong> Used for anonymized app performance telemetry, error reporting, and operational diagnostics.</li>
-            </ul>
+            <h2>6. Safety &amp; Diagnostic Disclaimer</h2>
+            <p>MotorSonar provides informational acoustic and visual insights for everyday vehicle owners. It is not a substitute for an in-person inspection by a qualified automotive technician. Never inspect a vehicle while driving or place hands, tools, or your phone near hot surfaces or moving engine components.</p>
         </section>
 
         <section>
-            <h2>5. Data Retention & Security</h2>
-            <p>We implement industry-standard encryption and security measures to protect your information:</p>
-            <ul>
-                <li>Your scan logs and diagnostic history are primarily stored locally on your device.</li>
-                <li>Audio recordings captured during scans are processed transiently and are not permanently retained on external servers unless saved locally by you.</li>
-                <li>You can clear app cache and data or uninstall the application at any time to remove locally stored scan history.</li>
-            </ul>
+            <h2>7. Children's Privacy</h2>
+            <p>MotorSonar is a vehicle maintenance utility intended for drivers and vehicle owners and is not directed to children under the age of 13. We do not knowingly collect personal information from children.</p>
         </section>
 
         <section>
-            <h2>6. Children's Privacy</h2>
-            <p>MotorSonic is designed as a vehicle diagnostic utility and is not directed to children under the age of 13. We do not knowingly collect personal information from children.</p>
+            <h2>8. Changes to This Privacy Policy</h2>
+            <p>We may update this Privacy Policy from time to time to reflect feature updates or legal requirements. Any revisions will be posted on this page with an updated effective date.</p>
         </section>
 
         <section>
-            <h2>7. Changes to This Privacy Policy</h2>
-            <p>We may update our Privacy Policy periodically to reflect app updates or regulatory requirements. Any changes will be updated on this page with a revised effective date.</p>
-        </section>
-
-        <section>
-            <h2>8. Contact Us</h2>
-            <p>If you have any questions, feedback, or data privacy requests regarding MotorSonic, please contact us at:</p>
+            <h2>9. Contact Us</h2>
+            <p>If you have any questions or privacy requests regarding MotorSonar, please contact us:</p>
             <div class="contact-card">
-                <p><strong>App Name:</strong> MotorSonic (com.soloprono.motorsonar)</p>
-                <p><strong>Developer Email:</strong> <a href="mailto:support@soloprono.com">support@soloprono.com</a></p>
+                <p><strong>Application:</strong> MotorSonar (<code>com.soloprono.motorsonar</code>)</p>
+                <p><strong>Developer Contact:</strong> <a href="mailto:support@soloprono.com">support@soloprono.com</a></p>
             </div>
         </section>
 
         <footer>
-            <p>&copy; 2026 MotorSonic. All rights reserved.</p>
+            <p>&copy; 2026 MotorSonar. All rights reserved.</p>
         </footer>
     </div>
 

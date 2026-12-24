@@ -17,6 +17,9 @@ interface DiagnosticRecordDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertRecord(record: DiagnosticRecord): Long
 
+    @Query("UPDATE diagnostic_records SET vehicleName = :newName WHERE vehicleName = :oldName")
+    suspend fun renameVehicle(oldName: String, newName: String)
+
     @Query("DELETE FROM diagnostic_records WHERE id = :id")
     suspend fun deleteRecordById(id: Int)
 

@@ -17,6 +17,12 @@ interface MaintenanceActivityDao {
     @Insert(onConflict = OnConflictStrategy.REPLACE)
     suspend fun insertActivity(activity: MaintenanceActivity): Long
 
+    @Query("SELECT * FROM maintenance_activities ORDER BY dateEpochMs DESC")
+    suspend fun getAllActivitiesOnce(): List<MaintenanceActivity>
+
+    @Query("UPDATE maintenance_activities SET vehicleName = :newName WHERE vehicleName = :oldName")
+    suspend fun renameVehicle(oldName: String, newName: String)
+
     @Query("DELETE FROM maintenance_activities WHERE id = :id")
     suspend fun deleteActivityById(id: Int)
 
