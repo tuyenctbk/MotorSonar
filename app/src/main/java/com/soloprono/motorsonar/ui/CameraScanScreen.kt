@@ -50,6 +50,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.core.content.ContextCompat
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
 import androidx.lifecycle.compose.LocalLifecycleOwner
 import com.soloprono.motorsonar.R
 import com.soloprono.motorsonar.data.CameraInspectionResult
@@ -86,6 +88,19 @@ fun CameraScanScreen(
         )
     }
 
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                hasCameraPermission = ContextCompat.checkSelfPermission(
+                    context,
+                    Manifest.permission.CAMERA
+                ) == PackageManager.PERMISSION_GRANTED
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
+
     val permissionLauncher = rememberLauncherForActivityResult(
         contract = ActivityResultContracts.RequestPermission()
     ) { isGranted ->
@@ -109,7 +124,7 @@ fun CameraScanScreen(
 
     fun analyzeJpegBytes(jpegBytes: ByteArray?) {
         if (jpegBytes == null || jpegBytes.isEmpty()) {
-            inspectionError = context.getString(R.string.camera_photo_process_error)
+            inspectionError = TranslationManager.getString(context, R.string.camera_photo_process_error)
             isAnalyzing = false
             return
         }
@@ -185,7 +200,7 @@ fun CameraScanScreen(
                             hasFlashUnit = camera.cameraInfo.hasFlashUnit()
                         } catch (e: Exception) {
                             Log.e("CameraScanScreen", "Camera binding failed: ${e.message}", e)
-                            inspectionError = e.localizedMessage ?: context.getString(R.string.camera_init_error)
+                            inspectionError = e.localizedMessage ?: TranslationManager.getString(context, R.string.camera_init_error)
                         }
                     }, ContextCompat.getMainExecutor(ctx))
 

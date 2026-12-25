@@ -237,11 +237,10 @@ object GeminiDiagnosticManager {
         )
     }
 
-    private fun isTransientRestError(detail: String?): Boolean {
+    internal fun isTransientRestError(detail: String?): Boolean {
         val msg = detail.orEmpty().lowercase()
         if ("400" in msg || "401" in msg || "403" in msg) return false
-        return "429" in msg || "503" in msg || "504" in msg ||
-            "timeout" in msg || "unavailable" in msg || "overloaded" in msg || "quota" in msg
+        return true
     }
 
     private fun callGeminiRest(

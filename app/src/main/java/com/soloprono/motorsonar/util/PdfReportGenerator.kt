@@ -1,5 +1,6 @@
 package com.soloprono.motorsonar.util
 
+import android.content.ClipData
 import android.content.Context
 import android.content.Intent
 import android.graphics.Canvas
@@ -377,12 +378,17 @@ object PdfReportGenerator {
                 putExtra(Intent.EXTRA_STREAM, uri)
                 putExtra(Intent.EXTRA_SUBJECT, TranslationManager.getString(context, R.string.pdf_share_subject))
                 putExtra(Intent.EXTRA_TEXT, TranslationManager.getString(context, R.string.pdf_share_body))
+                clipData = ClipData.newRawUri("", uri)
                 addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
             }
 
-            context.startActivity(
-                Intent.createChooser(shareIntent, TranslationManager.getString(context, R.string.pdf_share_chooser))
-            )
+            val chooser = Intent.createChooser(
+                shareIntent,
+                TranslationManager.getString(context, R.string.pdf_share_chooser)
+            ).apply {
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            context.startActivity(chooser)
         } catch (e: Exception) {
             Log.e(TAG, "Error sharing PDF report", e)
         }

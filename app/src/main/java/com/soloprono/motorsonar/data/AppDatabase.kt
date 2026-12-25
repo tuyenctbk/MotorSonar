@@ -94,6 +94,7 @@ abstract class AppDatabase : RoomDatabase() {
                     "enginesound_database"
                 )
                     .addMigrations(MIGRATION_5_6)
+                    .fallbackToDestructiveMigrationFrom(1, 2, 3, 4)
                     .build()
                 INSTANCE = instance
                 instance

@@ -678,7 +678,9 @@ class EngineSoundViewModel(private val repository: EngineScanRepository) : ViewM
             }
             try {
                 playbackJob?.cancel()
-                mediaPlayer = MediaPlayer().apply {
+                val player = MediaPlayer()
+                mediaPlayer = player
+                player.apply {
                     setDataSource(filePath)
                     prepare()
                     _audioPlaybackDurationMs.value = duration.toLong().coerceAtLeast(1000L)

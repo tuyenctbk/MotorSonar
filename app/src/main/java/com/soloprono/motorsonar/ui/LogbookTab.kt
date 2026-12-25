@@ -669,7 +669,17 @@ private fun AddServiceDialog(
                     )
                     OutlinedTextField(
                         value = costText,
-                        onValueChange = { costText = it.filter { ch -> ch.isDigit() || ch == '.' }.take(8) },
+                        onValueChange = { input ->
+                            val filtered = input.filter { ch -> ch.isDigit() || ch == '.' }
+                            val firstDot = filtered.indexOf('.')
+                            val normalized = if (firstDot >= 0) {
+                                filtered.substring(0, firstDot + 1) +
+                                    filtered.substring(firstDot + 1).replace(".", "")
+                            } else {
+                                filtered
+                            }
+                            costText = normalized.take(8)
+                        },
                         label = { Text(appString(R.string.cost_label)) },
                         singleLine = true,
                         keyboardOptions = KeyboardOptions(keyboardType = KeyboardType.Decimal),
@@ -709,13 +719,24 @@ private fun AddServiceDialog(
                     val parsedDays = intervalDaysText.toIntOrNull() ?: 0
                     val parsedDist = intervalDistText.toIntOrNull() ?: 0
                     val parsedMileage = mileageText.toIntOrNull() ?: 0
-                    val targetDateMs = if (editingActivity != null && editingActivity.status == status && status == "COMPLETED") {
-                        editingActivity.dateEpochMs
-                    } else if (status == "PLANNED") {
-                        val daysAhead = if (parsedDays > 0) parsedDays else 30
-                        nowMs + daysAhead * 86_400_000L
-                    } else {
-                        nowMs
+                    val isEditingPlanned = editingActivity != null &&
+                        editingActivity.status == "PLANNED" && status == "PLANNED"
+                    val daysUnchanged = intervalDaysText == initialDaysRemaining
+                    val targetDateMs = when {
+                        editingActivity != null && editingActivity.status == status && status == "COMPLETED" ->
+                            editingActivity.dateEpochMs
+                        isEditingPlanned && daysUnchanged ->
+                            editingActivity!!.dateEpochMs
+                        status == "PLANNED" -> {
+                            val daysAhead = if (parsedDays > 0) parsedDays else 30
+                            nowMs + daysAhead * 86_400_000L
+                        }
+                        else -> nowMs
+                    }
+                    val effectiveIntervalDays = when {
+                        isEditingPlanned && daysUnchanged -> editingActivity!!.intervalDays
+                        isEditingPlanned && editingActivity!!.intervalDays > 0 -> editingActivity.intervalDays
+                        else -> parsedDays
                     }
                     val effectiveMileage = if (editingActivity == null && status == "PLANNED" && parsedMileage == currentOdometer && parsedDist > 0) {
                         currentOdometer + parsedDist
@@ -728,7 +749,7 @@ private fun AddServiceDialog(
                         costText.toDoubleOrNull() ?: 0.0,
                         effectiveMileage,
                         parsedDist,
-                        parsedDays,
+                        effectiveIntervalDays,
                         targetDateMs
                     )
                 },

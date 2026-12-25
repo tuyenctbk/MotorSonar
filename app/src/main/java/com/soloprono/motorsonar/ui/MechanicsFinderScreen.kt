@@ -1,6 +1,7 @@
 package com.soloprono.motorsonar.ui
 
 import android.Manifest
+import android.content.ActivityNotFoundException
 import android.content.Intent
 import android.net.Uri
 import android.widget.Toast
@@ -33,6 +34,9 @@ import androidx.compose.ui.text.input.ImeAction
 import androidx.compose.ui.text.style.TextAlign
 import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
+import androidx.lifecycle.Lifecycle
+import androidx.lifecycle.LifecycleEventObserver
+import androidx.lifecycle.compose.LocalLifecycleOwner
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.soloprono.motorsonar.R
 import com.soloprono.motorsonar.data.EngineScan
@@ -82,6 +86,17 @@ fun MechanicsFinderScreen(
     var isLoading by remember { mutableStateOf(false) }
     var searchResult by remember { mutableStateOf<PlacesSearchResult?>(null) }
     var gpsStatusNote by remember { mutableStateOf<String?>(null) }
+
+    val lifecycleOwner = LocalLifecycleOwner.current
+    DisposableEffect(lifecycleOwner) {
+        val observer = LifecycleEventObserver { _, event ->
+            if (event == Lifecycle.Event.ON_RESUME) {
+                hasLocationPermission = locationManager.hasLocationPermission()
+            }
+        }
+        lifecycleOwner.lifecycle.addObserver(observer)
+        onDispose { lifecycleOwner.lifecycle.removeObserver(observer) }
+    }
 
     fun executeSearch(queryText: String = searchQuery) {
         coroutineScope.launch {
@@ -460,8 +475,12 @@ fun MechanicsFinderScreen(
                                 latestScan = latestScan,
                                 onCall = {
                                     if (shop.phone.isNotBlank()) {
-                                        val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:${shop.phone}"))
-                                        context.startActivity(intent)
+                                        try {
+                                            val intent = Intent(Intent.ACTION_DIAL, Uri.parse("tel:${shop.phone}"))
+                                            context.startActivity(intent)
+                                        } catch (_: Exception) {
+                                            Toast.makeText(context, phoneUnavailableMsg, Toast.LENGTH_SHORT).show()
+                                        }
                                     } else {
                                         Toast.makeText(context, phoneUnavailableMsg, Toast.LENGTH_SHORT).show()
                                     }
@@ -474,7 +493,21 @@ fun MechanicsFinderScreen(
                                     } else {
                                         Uri.parse("geo:0,0?q=${Uri.encode("${shop.name} ${shop.address}".trim())}")
                                     }
-                                    context.startActivity(Intent(Intent.ACTION_VIEW, uri))
+                                    try {
+                                        context.startActivity(Intent(Intent.ACTION_VIEW, uri))
+                                    } catch (_: ActivityNotFoundException) {
+                                        val webQuery = Uri.encode("${shop.name} ${shop.address}".trim())
+                                        val webUri = if (shop.latitude != 0.0 || shop.longitude != 0.0) {
+                                            Uri.parse("https://www.google.com/maps/search/?api=1&query=$webQuery&near=${shop.latitude},${shop.longitude}")
+                                        } else {
+                                            Uri.parse("https://www.google.com/maps/search/?api=1&query=$webQuery")
+                                        }
+                                        try {
+                                            context.startActivity(Intent(Intent.ACTION_VIEW, webUri))
+                                        } catch (_: Exception) {
+                                        }
+                                    } catch (_: Exception) {
+                                    }
                                 },
                                 onShareReport = {
                                     latestScan?.let { scan ->
@@ -486,7 +519,10 @@ fun MechanicsFinderScreen(
                                             type = "text/plain"
                                             putExtra(Intent.EXTRA_TEXT, reportText)
                                         }
-                                        context.startActivity(Intent.createChooser(shareIntent, shareTitle))
+                                        try {
+                                            context.startActivity(Intent.createChooser(shareIntent, shareTitle))
+                                        } catch (_: Exception) {
+                                        }
                                     }
                                 }
                             )

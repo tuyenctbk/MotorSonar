@@ -46,8 +46,10 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.window.Dialog
 import androidx.compose.ui.window.DialogProperties
+import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.soloprono.motorsonar.R
 import com.soloprono.motorsonar.data.EngineScan
+import com.soloprono.motorsonar.data.TranslationManager
 import com.soloprono.motorsonar.ui.theme.AlertRed
 import com.soloprono.motorsonar.ui.theme.AmberOrange
 import com.soloprono.motorsonar.ui.theme.SafeGreen
@@ -58,9 +60,10 @@ import java.util.Locale
 import kotlin.math.abs
 
 private fun extractNoiseDb(scan: EngineScan): Float {
-    val regex = Regex("""(\d+(\.\d+)?)\s*dB""", RegexOption.IGNORE_CASE)
+    val regex = Regex("""(\d+(?:[.,]\d+)?)\s*dB""", RegexOption.IGNORE_CASE)
     val match = regex.find(scan.rawAudioAnalysisSummary)
-    return match?.groupValues?.get(1)?.toFloatOrNull() ?: (70f + (100 - scan.healthScore) * 0.25f)
+    return match?.groupValues?.get(1)?.replace(',', '.')?.toFloatOrNull()
+        ?: (70f + (100 - scan.healthScore) * 0.25f)
 }
 
 private fun extractNoiseRpm(scan: EngineScan): Int {
@@ -93,7 +96,10 @@ fun EngineNoiseComparisonDialog(
     val rpmDelta = scan2Rpm - scan1Rpm
     val healthDelta = scan2.healthScore - scan1.healthScore
 
-    val dateFormatter = remember { SimpleDateFormat("MMM dd, yyyy · HH:mm", Locale.getDefault()) }
+    val selectedLang by TranslationManager.selectedLanguage.collectAsStateWithLifecycle()
+    val dateFormatter = remember(selectedLang) {
+        SimpleDateFormat("MMM dd, yyyy · HH:mm", Locale.forLanguageTag(selectedLang))
+    }
 
     Dialog(
         onDismissRequest = onDismiss,
@@ -379,7 +385,11 @@ fun EngineNoiseComparisonDialog(
                                                 else -> appString(R.string.status_attention_plain)
                                             },
                                             fontSize = 10.sp,
-                                            color = if (scan1.healthScore >= 80) SafeGreen else AlertRed,
+                                            color = when {
+                                                scan1.urgency == "STOP_DRIVING" || scan1.healthScore < 60 -> AlertRed
+                                                scan1.urgency == "SCHEDULE_CHECK" || scan1.healthScore < 85 -> WarnYellow
+                                                else -> SafeGreen
+                                            },
                                             fontWeight = FontWeight.SemiBold
                                         )
                                     }
@@ -413,7 +423,11 @@ fun EngineNoiseComparisonDialog(
                                                 else -> appString(R.string.status_attention_plain)
                                             },
                                             fontSize = 10.sp,
-                                            color = if (scan2.healthScore >= 80) SafeGreen else AlertRed,
+                                            color = when {
+                                                scan2.urgency == "STOP_DRIVING" || scan2.healthScore < 60 -> AlertRed
+                                                scan2.urgency == "SCHEDULE_CHECK" || scan2.healthScore < 85 -> WarnYellow
+                                                else -> SafeGreen
+                                            },
                                             fontWeight = FontWeight.SemiBold
                                         )
                                     }

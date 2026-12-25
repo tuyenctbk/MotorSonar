@@ -1,6 +1,7 @@
 package com.soloprono.motorsonar
 
 import android.content.Context
+import android.database.sqlite.SQLiteDatabase
 import androidx.room.Room
 import androidx.test.core.app.ApplicationProvider
 import com.soloprono.motorsonar.data.AppDatabase
@@ -238,5 +239,108 @@ class MotorSonarPersistenceAndBackupTest {
         assertEquals(0, summary2.skippedDuplicates)
         assertEquals(1, repository.getAllScansOnce().size)
         assertEquals(1, repository.getAllActivitiesOnce().size)
+    }
+
+    @Test
+    fun `migration 5 to 6 preserves scans and backfills vehicle profiles`() = runTest {
+        val dbName = "migration_test_${System.nanoTime()}.db"
+        val dbFile = context.getDatabasePath(dbName)
+        dbFile.parentFile?.mkdirs()
+
+        // Create a v5 schema database with one scan (without customTag/userNotes/vehicle_profiles)
+        val rawDb = SQLiteDatabase.openOrCreateDatabase(dbFile, null)
+        rawDb.execSQL(
+            """
+            CREATE TABLE IF NOT EXISTS `engine_scans` (
+                `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                `vehicleName` TEXT NOT NULL,
+                `vehicleType` TEXT NOT NULL,
+                `healthScore` INTEGER NOT NULL,
+                `timestamp` INTEGER NOT NULL,
+                `isBaseline` INTEGER NOT NULL,
+                `issueName` TEXT NOT NULL,
+                `issueDescription` TEXT NOT NULL,
+                `urgency` TEXT NOT NULL,
+                `repairCostEstimate` TEXT NOT NULL,
+                `mechanicPhrase` TEXT NOT NULL,
+                `mechanicRecommendation` TEXT NOT NULL,
+                `audioFilePath` TEXT,
+                `symptomNotes` TEXT NOT NULL,
+                `rawAudioAnalysisSummary` TEXT NOT NULL,
+                `voiceNotePath` TEXT,
+                `voiceNoteDurationMs` INTEGER NOT NULL
+            )
+            """.trimIndent()
+        )
+        rawDb.execSQL(
+            """
+            CREATE TABLE IF NOT EXISTS `maintenance_activities` (
+                `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                `vehicleName` TEXT NOT NULL,
+                `title` TEXT NOT NULL,
+                `type` TEXT NOT NULL,
+                `status` TEXT NOT NULL,
+                `dateEpochMs` INTEGER NOT NULL,
+                `cost` REAL NOT NULL,
+                `notes` TEXT NOT NULL,
+                `mileage` INTEGER NOT NULL,
+                `intervalMiles` INTEGER NOT NULL,
+                `intervalDays` INTEGER NOT NULL
+            )
+            """.trimIndent()
+        )
+        rawDb.execSQL(
+            """
+            CREATE TABLE IF NOT EXISTS `diagnostic_records` (
+                `id` INTEGER PRIMARY KEY AUTOINCREMENT NOT NULL,
+                `vehicleName` TEXT NOT NULL,
+                `timestamp` INTEGER NOT NULL,
+                `soundFrequencyData` TEXT NOT NULL,
+                `healthStatus` TEXT NOT NULL,
+                `healthScore` INTEGER NOT NULL,
+                `aiDiagnosticSummary` TEXT NOT NULL,
+                `errorDetails` TEXT
+            )
+            """.trimIndent()
+        )
+        rawDb.execSQL(
+            """
+            INSERT INTO engine_scans (
+                vehicleName, vehicleType, healthScore, timestamp, isBaseline,
+                issueName, issueDescription, urgency, repairCostEstimate,
+                mechanicPhrase, mechanicRecommendation, audioFilePath,
+                symptomNotes, rawAudioAnalysisSummary, voiceNotePath, voiceNoteDurationMs
+            ) VALUES (
+                'Legacy Civic', 'Car: Inline-4 Cylinder', 87, 1700000000000, 1,
+                'Normal Idle', 'Quiet idle', 'SAFE', '$0',
+                'Normal', 'No action needed', NULL,
+                '', '48 dB RMS', NULL, 0
+            )
+            """.trimIndent()
+        )
+        rawDb.version = 5
+        rawDb.close()
+
+        val migratedDb = Room.databaseBuilder(context, AppDatabase::class.java, dbName)
+            .addMigrations(AppDatabase.MIGRATION_5_6)
+            .fallbackToDestructiveMigrationFrom(1, 2, 3, 4)
+            .allowMainThreadQueries()
+            .build()
+
+        try {
+            val scans = migratedDb.engineScanDao().getAllScansOnce()
+            assertEquals(1, scans.size)
+            assertEquals("Legacy Civic", scans.first().vehicleName)
+            assertEquals("", scans.first().customTag)
+            assertEquals("", scans.first().userNotes)
+
+            val vehicles = migratedDb.vehicleProfileDao().getAllVehicles().first()
+            assertEquals(1, vehicles.size)
+            assertEquals("Legacy Civic", vehicles.first().name)
+            assertTrue(vehicles.first().isActive)
+        } finally {
+            migratedDb.close()
+            dbFile.delete()
+        }
     }
 }

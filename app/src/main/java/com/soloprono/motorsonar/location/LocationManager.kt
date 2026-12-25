@@ -1,6 +1,7 @@
 package com.soloprono.motorsonar.location
 
 import android.Manifest
+import android.content.ActivityNotFoundException
 import android.content.Context
 import android.content.Intent
 import android.content.pm.PackageManager
@@ -11,6 +12,7 @@ import com.google.android.gms.location.FusedLocationProviderClient
 import com.google.android.gms.location.LocationServices
 import com.google.android.gms.location.Priority
 import com.google.android.gms.tasks.CancellationTokenSource
+import kotlinx.coroutines.CancellationException
 import kotlinx.coroutines.tasks.await
 
 class LocationManager(private val context: Context) {
@@ -33,18 +35,26 @@ class LocationManager(private val context: Context) {
 
     suspend fun getCurrentLocation(): Location? {
         if (!hasLocationPermission()) return null
-        return try {
-            val cancellationTokenSource = CancellationTokenSource()
+        val cancellationTokenSource = CancellationTokenSource()
+        val current = try {
             fusedLocationClient.getCurrentLocation(
                 Priority.PRIORITY_HIGH_ACCURACY,
                 cancellationTokenSource.token
             ).await()
-        } catch (e: Exception) {
-            try {
-                fusedLocationClient.lastLocation.await()
-            } catch (e2: Exception) {
-                null
-            }
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            null
+        } finally {
+            cancellationTokenSource.cancel()
+        }
+        if (current != null) return current
+        return try {
+            fusedLocationClient.lastLocation.await()
+        } catch (e: CancellationException) {
+            throw e
+        } catch (_: Exception) {
+            null
         }
     }
 
@@ -59,18 +69,25 @@ class LocationManager(private val context: Context) {
             addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
         }
         if (intent.resolveActivity(context.packageManager) != null) {
-            context.startActivity(intent)
+            try {
+                context.startActivity(intent)
+                return
+            } catch (_: ActivityNotFoundException) {
+            } catch (_: Exception) {
+            }
+        }
+        // Fallback to browser Google Maps
+        val webUri = if (lat != null && lng != null) {
+            Uri.parse("https://www.google.com/maps/search/?api=1&query=${Uri.encode(query)}&near=$lat,$lng")
         } else {
-            // Fallback to browser Google Maps
-            val webUri = if (lat != null && lng != null) {
-                Uri.parse("https://www.google.com/maps/search/?api=1&query=${Uri.encode(query)}&near=$lat,$lng")
-            } else {
-                Uri.parse("https://www.google.com/maps/search/?api=1&query=${Uri.encode(query)}")
-            }
-            val webIntent = Intent(Intent.ACTION_VIEW, webUri).apply {
-                addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
-            }
+            Uri.parse("https://www.google.com/maps/search/?api=1&query=${Uri.encode(query)}")
+        }
+        val webIntent = Intent(Intent.ACTION_VIEW, webUri).apply {
+            addFlags(Intent.FLAG_ACTIVITY_NEW_TASK)
+        }
+        try {
             context.startActivity(webIntent)
+        } catch (_: Exception) {
         }
     }
 }

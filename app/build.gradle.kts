@@ -19,7 +19,7 @@ android {
     applicationId = "com.soloprono.motorsonar"
     minSdk = 24
     targetSdk = 36
-    versionCode = 12
+    versionCode = 15
     versionName = "1.2.3"
 
     testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
@@ -27,10 +27,28 @@ android {
 
   signingConfigs {
     getByName("debug") {
-      storeFile = file("${rootDir}/debug.keystore")
-      storePassword = "android"
-      keyAlias = "androiddebugkey"
-      keyPassword = "android"
+      val debugKeyFile = file("${rootDir}/debug.keystore")
+      if (debugKeyFile.exists()) {
+        storeFile = debugKeyFile
+        storePassword = "android"
+        keyAlias = "androiddebugkey"
+        keyPassword = "android"
+      }
+    }
+    create("release") {
+      val localProperties = Properties()
+      val localPropertiesFile = rootProject.file("local.properties")
+      if (localPropertiesFile.exists()) {
+        localPropertiesFile.inputStream().use { localProperties.load(it) }
+      }
+
+      val storeFilePath = localProperties.getProperty("RELEASE_STORE_FILE")
+      if (!storeFilePath.isNullOrEmpty()) {
+        storeFile = rootProject.file(storeFilePath)
+      }
+      storePassword = localProperties.getProperty("RELEASE_STORE_PASSWORD")
+      keyAlias = localProperties.getProperty("RELEASE_KEY_ALIAS")
+      keyPassword = localProperties.getProperty("RELEASE_KEY_PASSWORD")
     }
   }
 
@@ -38,7 +56,7 @@ android {
     release {
       isCrunchPngs = false
       isMinifyEnabled = false
-      signingConfig = signingConfigs.getByName("debug")
+      signingConfig = signingConfigs.getByName("release")
       proguardFiles(getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro")
     }
     debug { signingConfig = signingConfigs.getByName("debug") }

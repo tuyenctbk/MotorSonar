@@ -62,6 +62,7 @@ import androidx.compose.runtime.getValue
 import androidx.compose.runtime.mutableFloatStateOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
+import androidx.compose.runtime.rememberCoroutineScope
 import androidx.compose.runtime.setValue
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
@@ -74,6 +75,7 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.compose.collectAsStateWithLifecycle
 import com.soloprono.motorsonar.R
 import com.soloprono.motorsonar.data.EngineScan
+import com.soloprono.motorsonar.data.TranslationManager
 import com.soloprono.motorsonar.ui.theme.AlertRed
 import com.soloprono.motorsonar.ui.theme.AmberOrange
 import com.soloprono.motorsonar.ui.theme.MonoFontFamily
@@ -81,6 +83,9 @@ import com.soloprono.motorsonar.ui.theme.SafeGreen
 import com.soloprono.motorsonar.ui.theme.WarnYellow
 import com.soloprono.motorsonar.util.PdfReportGenerator
 import com.soloprono.motorsonar.util.RepairCostEstimator
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
 import java.io.File
 import java.text.SimpleDateFormat
 import java.util.Date
@@ -101,6 +106,8 @@ fun ReportDetailsScreen(
     val isAiLoading by viewModel.isAiLoading.collectAsStateWithLifecycle()
     val activeVehicle by viewModel.activeVehicle.collectAsStateWithLifecycle()
     val unitsOfMeasurement by viewModel.unitsOfMeasurement.collectAsStateWithLifecycle()
+    val selectedLanguage by TranslationManager.selectedLanguage.collectAsStateWithLifecycle()
+    val coroutineScope = rememberCoroutineScope()
 
     androidx.compose.runtime.DisposableEffect(Unit) {
         onDispose { viewModel.stopAudio() }
@@ -109,13 +116,16 @@ fun ReportDetailsScreen(
     var showOverflowMenu by remember { mutableStateOf(false) }
     var showDeleteConfirm by remember { mutableStateOf(false) }
     var showCostCustomizer by remember { mutableStateOf(false) }
+    var isExportingPdf by remember { mutableStateOf(false) }
     var selectedQuality by remember { mutableStateOf(RepairCostEstimator.PartsQuality.STANDARD) }
     var hourlyRate by remember { mutableFloatStateOf(110f) }
 
     val hasAudioFile = remember(scan.audioFilePath) {
         !scan.audioFilePath.isNullOrBlank() && File(scan.audioFilePath).exists()
     }
-    val dateFormat = remember { SimpleDateFormat("MMM d, yyyy · h:mm a", Locale.getDefault()) }
+    val dateFormat = remember(selectedLanguage) {
+        SimpleDateFormat("MMM d, yyyy · h:mm a", Locale.forLanguageTag(selectedLanguage))
+    }
 
     val statusColor = when {
         scan.urgency == "STOP_DRIVING" || scan.healthScore < 60 -> AlertRed
@@ -496,18 +506,25 @@ fun ReportDetailsScreen(
 
                 val pdfFailedMsg = appString(R.string.pdf_failed_toast)
                 OutlinedButton(
+                    enabled = !isExportingPdf,
                     onClick = {
-                        val pdf = PdfReportGenerator.generatePdfReport(
-                            context = context,
-                            scan = scan,
-                            vehicleProfile = activeVehicle,
-                            unitsOfMeasurement = unitsOfMeasurement,
-                            aiExpertInsight = aiInsight
-                        )
-                        if (pdf != null) {
-                            PdfReportGenerator.sharePdfReport(context, pdf)
-                        } else {
-                            Toast.makeText(context, pdfFailedMsg, Toast.LENGTH_SHORT).show()
+                        isExportingPdf = true
+                        coroutineScope.launch {
+                            val pdf = withContext(Dispatchers.IO) {
+                                PdfReportGenerator.generatePdfReport(
+                                    context = context,
+                                    scan = scan,
+                                    vehicleProfile = activeVehicle,
+                                    unitsOfMeasurement = unitsOfMeasurement,
+                                    aiExpertInsight = aiInsight
+                                )
+                            }
+                            isExportingPdf = false
+                            if (pdf != null) {
+                                PdfReportGenerator.sharePdfReport(context, pdf)
+                            } else {
+                                Toast.makeText(context, pdfFailedMsg, Toast.LENGTH_SHORT).show()
+                            }
                         }
                     },
                     modifier = Modifier
@@ -516,7 +533,11 @@ fun ReportDetailsScreen(
                         .testTag("report_share_pdf_button"),
                     shape = RoundedCornerShape(12.dp)
                 ) {
-                    Icon(Icons.Default.PictureAsPdf, contentDescription = null, modifier = Modifier.size(18.dp))
+                    if (isExportingPdf) {
+                        CircularProgressIndicator(modifier = Modifier.size(16.dp), strokeWidth = 2.dp)
+                    } else {
+                        Icon(Icons.Default.PictureAsPdf, contentDescription = null, modifier = Modifier.size(18.dp))
+                    }
                     Spacer(modifier = Modifier.width(6.dp))
                     Text(appString(R.string.export_pdf_report), fontWeight = FontWeight.SemiBold)
                 }

@@ -106,22 +106,31 @@ class EngineMediaRecorder(private val context: Context) {
         recordJob?.cancel()
         recordJob = null
 
+        var stopSucceeded = false
         try {
-            mediaRecorder?.apply {
-                stop()
-                release()
-            }
+            mediaRecorder?.stop()
+            stopSucceeded = true
             _statusText.value = "Engine Audio Recorded Successfully"
             _recordedFile.value = currentOutputFile
             Log.d("EngineMediaRecorder", "Recording stopped. File saved at: ${currentOutputFile?.absolutePath}")
         } catch (e: Exception) {
             Log.e("EngineMediaRecorder", "Error stopping MediaRecorder", e)
             _statusText.value = "Recording Stopped with Warning"
+            try {
+                currentOutputFile?.delete()
+            } catch (_: Exception) {}
+            currentOutputFile = null
+            _recordedFile.value = null
         } finally {
+            try {
+                mediaRecorder?.release()
+            } catch (e: Exception) {
+                Log.e("EngineMediaRecorder", "Error releasing MediaRecorder", e)
+            }
             mediaRecorder = null
         }
 
-        return currentOutputFile
+        return if (stopSucceeded) currentOutputFile else null
     }
 
     fun cancelRecording() {
@@ -131,13 +140,15 @@ class EngineMediaRecorder(private val context: Context) {
             recordJob = null
 
             try {
-                mediaRecorder?.apply {
-                    stop()
-                    release()
-                }
+                mediaRecorder?.stop()
             } catch (e: Exception) {
-                Log.e("EngineMediaRecorder", "Error releasing MediaRecorder on cancel", e)
+                Log.e("EngineMediaRecorder", "Error stopping MediaRecorder on cancel", e)
             } finally {
+                try {
+                    mediaRecorder?.release()
+                } catch (e: Exception) {
+                    Log.e("EngineMediaRecorder", "Error releasing MediaRecorder on cancel", e)
+                }
                 mediaRecorder = null
             }
         }

@@ -254,4 +254,18 @@ class MotorSonarCoreLogicTest {
         assertEquals(5_000, next.intervalMiles)
         assertEquals("5W-30 synthetic", next.notes)
     }
+
+    @Test
+    fun `gemini failover classifies transient and network errors correctly`() {
+        assertTrue(GeminiDiagnosticManager.isTransientRestError("HTTP 404: model not found"))
+        assertTrue(GeminiDiagnosticManager.isTransientRestError("HTTP 500: internal server error"))
+        assertTrue(GeminiDiagnosticManager.isTransientRestError("HTTP 502: bad gateway"))
+        assertTrue(GeminiDiagnosticManager.isTransientRestError("HTTP 429: rate limit exceeded"))
+        assertTrue(GeminiDiagnosticManager.isTransientRestError("Socket timed out"))
+        assertTrue(GeminiDiagnosticManager.isTransientRestError(null))
+
+        assertFalse(GeminiDiagnosticManager.isTransientRestError("HTTP 400: invalid argument"))
+        assertFalse(GeminiDiagnosticManager.isTransientRestError("HTTP 401: unauthorized"))
+        assertFalse(GeminiDiagnosticManager.isTransientRestError("HTTP 403: forbidden"))
+    }
 }

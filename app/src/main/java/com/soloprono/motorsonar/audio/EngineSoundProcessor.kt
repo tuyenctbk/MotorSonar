@@ -8,12 +8,14 @@ import android.media.MediaRecorder
 import android.os.Build
 import android.util.Log
 import com.soloprono.motorsonar.R
+import com.soloprono.motorsonar.data.TranslationManager
 import kotlinx.coroutines.*
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.StateFlow
 import java.io.File
 import java.io.FileOutputStream
 import java.io.RandomAccessFile
+import java.util.Locale
 import kotlin.math.abs
 import kotlin.math.log10
 import kotlin.math.sqrt
@@ -105,7 +107,7 @@ class EngineSoundProcessor {
         _dominantFreqHz.value = 0f
         _detectedRpm.value = 0
         _detectedDb.value = 0.0f
-        _statusText.value = context.getString(R.string.status_init_mic)
+        _statusText.value = TranslationManager.getString(context, R.string.status_init_mic)
 
         scanCancelled = false
         scanJob = processorScope.launch {
@@ -113,6 +115,7 @@ class EngineSoundProcessor {
             var wavFile: File? = null
             var fileOutputStream: FileOutputStream? = null
             var rawAudioBytesCount: Long = 0
+            var completedSuccessfully = false
 
             try {
                 val scansDir = File(context.filesDir, "engine_scans").apply { mkdirs() }
@@ -149,7 +152,7 @@ class EngineSoundProcessor {
                 }
 
                 audioRecord.startRecording()
-                _statusText.value = context.getString(R.string.status_calibrating)
+                _statusText.value = TranslationManager.getString(context, R.string.status_calibrating)
 
                 val buffer = ShortArray(1024)
                 val durationMs = SCAN_DURATION_MS
@@ -192,10 +195,10 @@ class EngineSoundProcessor {
                     _scanProgress.value = (elapsedMs.toFloat() / durationMs).coerceIn(0f, 1f)
 
                     when {
-                        elapsedMs < 2000 -> _statusText.value = context.getString(R.string.status_isolating)
-                        elapsedMs < 4500 -> _statusText.value = context.getString(R.string.status_analyzing)
-                        elapsedMs < 6500 -> _statusText.value = context.getString(R.string.status_evaluating)
-                        else -> _statusText.value = context.getString(R.string.status_computing)
+                        elapsedMs < 2000 -> _statusText.value = TranslationManager.getString(context, R.string.status_isolating)
+                        elapsedMs < 4500 -> _statusText.value = TranslationManager.getString(context, R.string.status_analyzing)
+                        elapsedMs < 6500 -> _statusText.value = TranslationManager.getString(context, R.string.status_evaluating)
+                        else -> _statusText.value = TranslationManager.getString(context, R.string.status_computing)
                     }
 
                     if (readSize > 0) {
@@ -321,15 +324,15 @@ class EngineSoundProcessor {
                 val avgHighPct = if (frameCount > 0) ((highBandSum / frameCount) * 100).toInt() else 0
 
                 val dspSummary = buildString {
-                    append("Avg Sound: ${"%.1f".format(avgDb)} dB")
-                    append(" | Peak: ${"%.1f".format(maxDbObserved)} dB")
+                    append("Avg Sound: ${String.format(Locale.US, "%.1f", avgDb)} dB")
+                    append(" | Peak: ${String.format(Locale.US, "%.1f", maxDbObserved)} dB")
                     if (avgRpm > 0) append(" | Est. RPM: $avgRpm RPM")
                     if (avgDomHz > 0f) append(" | Peak Freq: ${avgDomHz.toInt()} Hz")
                     append(" | Spectrum L/M/H: $avgLowPct%/$avgMidPct%/$avgHighPct%")
-                    append(" | Crest: ${"%.2f".format(avgCrest)}")
+                    append(" | Crest: ${String.format(Locale.US, "%.2f", avgCrest)}")
                 }
 
-                _statusText.value = context.getString(R.string.status_finalizing)
+                _statusText.value = TranslationManager.getString(context, R.string.status_finalizing)
 
                 val captured = CapturedEngineAudio(
                     wavFile = wavFile,
@@ -342,6 +345,7 @@ class EngineSoundProcessor {
                     dspSummary = dspSummary
                 )
 
+                completedSuccessfully = true
                 withContext(Dispatchers.Main) {
                     _isScanning.value = false
                     _spectrumBands.value = List(AcousticSpectrumAnalyzer.BAND_COUNT) { 0.06f }
@@ -351,19 +355,31 @@ class EngineSoundProcessor {
                 throw e
             } catch (e: Exception) {
                 Log.e("EngineSound", "Scan process failure", e)
-                try {
-                    audioRecord?.release()
-                } catch (_: Exception) {}
-                try {
-                    fileOutputStream?.close()
-                } catch (_: Exception) {}
-                try {
-                    wavFile?.delete()
-                } catch (_: Exception) {}
                 withContext(Dispatchers.Main) {
                     _isScanning.value = false
                     _spectrumBands.value = List(AcousticSpectrumAnalyzer.BAND_COUNT) { 0.06f }
                     onError(e.message ?: "Unable to capture engine audio from microphone.")
+                }
+            } finally {
+                audioRecord?.let { record ->
+                    try {
+                        if (record.recordingState == AudioRecord.RECORDSTATE_RECORDING) {
+                            record.stop()
+                        }
+                    } catch (_: Exception) {}
+                    try {
+                        record.release()
+                    } catch (_: Exception) {}
+                }
+                audioRecord = null
+                try {
+                    fileOutputStream?.close()
+                } catch (_: Exception) {}
+                fileOutputStream = null
+                if (!completedSuccessfully) {
+                    try {
+                        wavFile?.delete()
+                    } catch (_: Exception) {}
                 }
             }
         }
@@ -373,9 +389,11 @@ class EngineSoundProcessor {
         if (!_isScanning.value) return
         scanCancelled = true
         _isScanning.value = false
+        _amplitudeFlow.value = 0.0f
+        _scanProgress.value = 0.0f
         _spectrumBands.value = List(AcousticSpectrumAnalyzer.BAND_COUNT) { 0.06f }
         scanJob?.cancel()
-        _statusText.value = context?.getString(R.string.status_cancelled) ?: ""
+        _statusText.value = context?.let { TranslationManager.getString(it, R.string.status_cancelled) } ?: ""
     }
 
     private fun writeWavHeaderAtStart(file: File, rawAudioBytesCount: Long) {
