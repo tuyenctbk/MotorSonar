@@ -1,5 +1,10 @@
 package com.soloprono.motorsonar
 
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.compose.foundation.layout.Box
+import com.soloprono.motorsonar.update.InAppUpdateController
+import com.soloprono.motorsonar.update.InAppUpdateHost
+
 import android.content.Intent
 import android.os.Bundle
 import androidx.activity.ComponentActivity
@@ -22,11 +27,23 @@ import com.soloprono.motorsonar.ui.theme.MyApplicationTheme
 import com.soloprono.motorsonar.util.MaintenanceAlertManager
 
 class MainActivity : ComponentActivity() {
+    private lateinit var inAppUpdateController: InAppUpdateController
+
+    private val inAppUpdateLauncher = registerForActivityResult(
+        ActivityResultContracts.StartIntentSenderForResult()
+    ) { result ->
+        inAppUpdateController.handleActivityResult(result.resultCode)
+    }
+
 
     private lateinit var viewModel: EngineSoundViewModel
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
+        inAppUpdateController = InAppUpdateController(this).also {
+            it.attach(inAppUpdateLauncher)
+        }
+        inAppUpdateController.checkForUpdates(manual = false, autoLaunchFlow = true)
         enableEdgeToEdge()
 
         val database = AppDatabase.getDatabase(this)
@@ -40,6 +57,8 @@ class MainActivity : ComponentActivity() {
         handleDeepLinkIntent(intent)
 
         setContent {
+            InAppUpdateHost(controller = inAppUpdateController) {
+
             LaunchedEffect(Unit) {
                 viewModel.loadThemeMode(this@MainActivity)
             }
@@ -53,6 +72,8 @@ class MainActivity : ComponentActivity() {
                 ) {
                     DashboardScreen(viewModel = viewModel)
                 }
+            }
+        
             }
         }
     }
@@ -69,5 +90,25 @@ class MainActivity : ComponentActivity() {
             viewModel.openMaintenancePlanner()
             intent.removeExtra(MaintenanceAlertManager.EXTRA_OPEN_DESTINATION)
         }
+    }
+
+    override fun onStart() {
+        super.onStart()
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onStart()
+    }
+
+    override fun onResume() {
+        super.onResume()
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.resumeStalledUpdateIfNeeded()
+    }
+
+    override fun onStop() {
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onStop()
+        super.onStop()
+    }
+
+    override fun onDestroy() {
+        if (::inAppUpdateController.isInitialized) inAppUpdateController.onDestroy()
+        super.onDestroy()
     }
 }

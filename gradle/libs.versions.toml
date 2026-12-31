@@ -1,4 +1,5 @@
 [versions]
+playAppUpdate = "2.1.0"
 agp = "8.7.3"
 kotlin = "2.0.21"
 ksp = "2.0.21-1.0.27"
@@ -28,6 +29,8 @@ material = "1.12.0"
 workRuntime = "2.10.0"
 
 [libraries]
+play-app-update = { group = "com.google.android.play", name = "app-update", version.ref = "playAppUpdate" }
+play-app-update-ktx = { group = "com.google.android.play", name = "app-update-ktx", version.ref = "playAppUpdate" }
 androidx-activity-compose = { group = "androidx.activity", name = "activity-compose", version.ref = "activityCompose" }
 androidx-camera-camera2 = { group = "androidx.camera", name = "camera-camera2", version.ref = "camerax" }
 androidx-camera-core = { group = "androidx.camera", name = "camera-core", version.ref = "camerax" }

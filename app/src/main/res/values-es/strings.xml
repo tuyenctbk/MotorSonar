@@ -288,4 +288,16 @@
     <string name="engine_125_cvt">125–150cc CVT</string>
     <string name="engine_maxi_scooter">Maxi escúter</string>
     <string name="engine_electric">Eléctrico</string>
+
+    <!-- Google Play In-App Updates -->
+    <string name="in_app_update_available_title">Actualización disponible</string>
+    <string name="in_app_update_available_desc">Hay una nueva versión disponible en Google Play.</string>
+    <string name="in_app_update_btn_update">Actualizar ahora</string>
+    <string name="in_app_update_downloading">Descargando actualización…</string>
+    <string name="in_app_update_downloading_progress">Descargando actualización (%1$d%%)…</string>
+    <string name="in_app_update_ready_title">Actualización lista para instalar</string>
+    <string name="in_app_update_ready_desc">Reinicia la aplicación para completar la actualización.</string>
+    <string name="in_app_update_btn_restart">Reiniciar</string>
+    <string name="in_app_update_btn_dismiss">Cerrar</string>
+    <string name="in_app_update_installing">Instalando actualización…</string>
 </resources>
